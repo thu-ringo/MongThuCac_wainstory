@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import { AuthProvider } from '@/components/auth-provider';
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+import { PrivacyControls } from '@/components/tracking';
+import { ChatDock } from '@/components/chat-dock';
+import { MusicPlayer } from '@/components/music-player';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/500-italic.css';
+import './globals.css';
+import './readability.css';
+import './editorial.css';
+import './profile-music.css';
+import './moon.css';
+import './workspaces.css';
+import './reader-center.css';
+import './account-pavilion.css';
+import './home-catalog.css';
+import './writing-moon.css';
+export const metadata: Metadata = {
+  title: {
+    default: 'Mộng Thư Các — Không gian đọc truyện và sáng tác',
+    template: '%s · Mộng Thư Các',
+  },
+  description:
+    'Khám phá những câu chuyện, đọc theo cách của bạn và bắt đầu hành trình sáng tác cùng Mộng Thư Các.',
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="vi" data-scroll-behavior="smooth">
+      <body>
+        <AuthProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <PrivacyControls />
+          <MusicPlayer />
+          <ChatDock />
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}

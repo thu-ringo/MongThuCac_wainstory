@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="150" viewBox="0 0 340 150" fill="none">
+  <defs>
+    <radialGradient id="petal"><stop stop-color="#e996ba"/><stop offset=".6" stop-color="#f5cada"/><stop offset="1" stop-color="#fff0ec"/></radialGradient>
+    <g id="flower">
+      <ellipse cy="-9" rx="7" ry="11" fill="url(#petal)"/><ellipse cy="-9" rx="7" ry="11" transform="rotate(72)" fill="url(#petal)"/><ellipse cy="-9" rx="7" ry="11" transform="rotate(144)" fill="url(#petal)"/><ellipse cy="-9" rx="7" ry="11" transform="rotate(216)" fill="url(#petal)"/><ellipse cy="-9" rx="7" ry="11" transform="rotate(288)" fill="url(#petal)"/>
+      <circle r="3" fill="#bd6b8f"/><circle cx="-3" cy="-4" r="1" fill="#c79463"/><circle cx="4" cy="-2" r="1" fill="#c79463"/><circle cx="2" cy="4" r="1" fill="#c79463"/>
+    </g>
+  </defs>
+  <path d="M-8 8C37 30 67 72 124 63C168 56 205 35 256 47M22 35C55 35 77 19 95 1M66 65C62 95 85 118 117 133M122 63C132 84 156 99 183 100M187 50C190 28 210 20 226 13" stroke="#875667" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 3C45 29 73 63 124 61M65 61C63 90 82 111 104 122" stroke="#b98994" stroke-width="1.5"/>
+  <use href="#flower" transform="translate(30 31) rotate(-20)"/><use href="#flower" transform="translate(66 58) scale(.8)"/><use href="#flower" transform="translate(91 31) rotate(25)"/><use href="#flower" transform="translate(122 64)"/><use href="#flower" transform="translate(165 53) scale(.7)"/><use href="#flower" transform="translate(203 30) scale(.65)"/><use href="#flower" transform="translate(229 45) scale(.9)"/><use href="#flower" transform="translate(81 108) scale(.8)"/>
+  <ellipse cx="116" cy="129" rx="4" ry="8" fill="#d58bad" transform="rotate(-38 116 129)"/><ellipse cx="180" cy="99" rx="4" ry="7" fill="#d58bad" transform="rotate(-60 180 99)"/><ellipse cx="264" cy="47" rx="4" ry="7" fill="#d58bad" transform="rotate(65 264 47)"/>
+  <path d="M151 115q10 5 4 12q-9-2-4-12M291 80q10 4 5 11q-10-3-5-11M243 115q7 4 3 10q-7-2-3-10" fill="#edc3d4"/>
+</svg>

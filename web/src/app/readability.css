@@ -1,0 +1,275 @@
+body {
+  font-size: 16px;
+}
+.main-nav,
+.main-nav a {
+  font-size: 14px;
+}
+.button,
+.button-small {
+  font-size: 14px;
+}
+.field label,
+.field input,
+.field textarea,
+.field select {
+  font-size: 14px;
+}
+.small {
+  font-size: 13px;
+}
+.eyebrow {
+  font-size: 10px;
+}
+.hero .eyebrow {
+  font-size: 10px;
+}
+.hero-copy > p {
+  font-size: 16px;
+}
+.hero-footnote {
+  font-size: 12px;
+}
+.hero-buttons .button,
+.hero-buttons .text-link {
+  font-size: 14px;
+}
+.text-link {
+  font-size: 14px;
+}
+.search-form input {
+  font-size: 16px;
+}
+.search-form button {
+  font-size: 14px;
+}
+.genre-tabs a {
+  font-size: 14px;
+}
+.card-genre,
+.card-author,
+.card-meta,
+.card-meta span,
+.cover-badge {
+  font-size: 12px;
+}
+.card-meta span {
+  width: auto;
+}
+.story-card h3 {
+  font-size: 18px;
+}
+.scene-label,
+.scene-actions .button {
+  font-size: 12px;
+}
+.scene-label {
+  min-height: 22px;
+}
+.hero-caption span {
+  font-size: 10px;
+}
+.hero-caption small {
+  font-size: 12px;
+}
+.collection-note {
+  font-size: 12px;
+}
+.writer-banner p {
+  font-size: 14px;
+}
+.footer p,
+.footer-links,
+.footer-note small {
+  font-size: 12px;
+}
+.source-note,
+.breadcrumbs,
+.reader-source,
+.reader-progress {
+  font-size: 12px;
+}
+.tag {
+  font-size: 12px;
+}
+.chapter-row strong,
+.chapter-access {
+  font-size: 14px;
+}
+.chapter-row small {
+  font-size: 12px;
+}
+.comment p,
+.comment-form textarea {
+  font-size: 14px;
+}
+.comment time {
+  font-size: 12px;
+}
+.notice,
+.error-message,
+.success-message {
+  font-size: 13px;
+}
+.package p {
+  font-size: 12px;
+}
+.transaction p {
+  font-size: 14px;
+}
+.transaction small {
+  font-size: 12px;
+}
+.reader-toolbar > a {
+  font-size: 13px;
+}
+.reader-kicker {
+  font-size: 12px;
+}
+.reader-aside .chapter-row strong {
+  font-size: 14px;
+}
+.note-card p,
+.note-card blockquote {
+  font-size: 14px;
+}
+.studio-sidebar h3,
+.studio-story,
+.draft-chapters button {
+  font-size: 13px;
+}
+.studio-story small,
+.draft-chapters small,
+.save-line {
+  font-size: 12px;
+}
+.draft-policy {
+  font-size: 14px;
+}
+.auth-note {
+  font-size: 12px;
+}
+.upload-tile p {
+  font-size: 13px;
+}
+.upload-tile strong {
+  font-size: 14px;
+}
+.form-tabs button {
+  font-size: 14px;
+}
+.coin-pill {
+  font-size: 14px;
+}
+.intro-page p {
+  font-size: 12px;
+}
+.selection-toolbar span {
+  font-size: 13px;
+}
+.loading-line {
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .main-nav,
+  .main-nav a {
+    font-size: 12px;
+  }
+  .main-nav {
+    gap: 15px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .header-inner {
+    gap: 18px;
+  }
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .main-nav.is-open a {
+    font-size: 16px;
+  }
+  .reader-toolbar > a {
+    font-size: 12px;
+  }
+  .hero .eyebrow {
+    font-size: 9px;
+  }
+  .hero-caption {
+    bottom: -5px;
+  }
+  .writer-banner .eyebrow {
+    font-size: 9px;
+  }
+}
+@media (max-width: 560px) {
+  .hero .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+  }
+  .hero-copy > p {
+    font-size: 15px;
+  }
+  .hero-buttons .button,
+  .hero-buttons .text-link {
+    font-size: 12px;
+  }
+  .header-actions .button {
+    font-size: 12px;
+  }
+  .genre-tabs a {
+    font-size: 13px;
+  }
+  .scene-actions .button {
+    font-size: 12px;
+  }
+  .card-genre {
+    font-size: 10px;
+  }
+  .card-author,
+  .card-meta,
+  .card-meta span,
+  .cover-badge {
+    font-size: 11px;
+  }
+  .chapter-row strong,
+  .chapter-access {
+    font-size: 13px;
+  }
+  .chapter-row small {
+    font-size: 12px;
+  }
+  .packages .button {
+    font-size: 12px;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    font-size: 16px;
+  }
+  .reader-bottom .button {
+    font-size: 12px;
+  }
+  .selection-toolbar {
+    gap: 8px;
+  }
+  .selection-toolbar span,
+  .selection-toolbar .button {
+    font-size: 12px;
+  }
+  .hero-art {
+    margin-top: 20px;
+  }
+  .footer-links {
+    font-size: 12px;
+  }
+  .button {
+    white-space: normal;
+  }
+  .hero-buttons .button {
+    white-space: nowrap;
+  }
+}

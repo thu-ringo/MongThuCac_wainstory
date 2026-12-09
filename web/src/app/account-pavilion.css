@@ -1,0 +1,396 @@
+/* One frame and banner language for every account destination. */
+:root {
+  --account-frame-border: 3px double #c9a16f;
+  --account-frame-background: linear-gradient(140deg, #523448ee, #35273ce8);
+  --account-frame-shadow: inset 0 0 25px #b27b6c14, 0 6px 22px #24132720;
+  --account-gold: #f6dfb9;
+  --account-ink: #f7e7d6;
+  --account-muted: #d8bdce;
+}
+.wallet-ornate,
+.account-night .ornate-panel,
+.account-night .profile-cover {
+  border: var(--account-frame-border);
+  border-radius: 22px;
+  background: var(--account-frame-background);
+  box-shadow: var(--account-frame-shadow);
+  color: var(--account-ink);
+}
+.account-night .center-banner {
+  margin-bottom: 24px;
+}
+.account-night .center-sidebar nav a:hover {
+  background: #c79ab425;
+}
+.account-night .center-sidebar nav a.selected {
+  background: linear-gradient(110deg, #7d5378, #a07191);
+  color: #fff1da;
+}
+.account-night .center-sidebar nav a.selected svg {
+  color: #f2d9b7;
+}
+.account-night .ornate-panel:after {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.account-night .support-categories.ornate-panel:after {
+  display: none;
+}
+.account-night .ornate-panel > h2,
+.account-night .ornate-heading > h2 {
+  font: 600 23px/1.4 var(--serif);
+  color: var(--account-gold);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #c49d733d;
+  margin-bottom: 20px;
+}
+.account-night .ornate-panel h2 svg {
+  color: #e6c799;
+}
+.account-night .ornate-heading a,
+.account-night .ornate-heading button,
+.account-night .ornate-heading > a {
+  color: var(--account-gold);
+}
+.account-night .center-tabs {
+  border-color: #cba77540;
+}
+.account-night .center-tabs button {
+  color: #f2dfc7;
+  border-color: #b58d9c55;
+}
+.account-night .center-tabs button[aria-pressed='true'] {
+  color: #4a2842;
+  background: linear-gradient(110deg, #f5d9ae, #e8bba4);
+  border-color: #d4b27b;
+}
+.account-night .center-toolbar select,
+.account-night .view-switch,
+.account-night .admin-search {
+  background: #38263fbd;
+  border-color: #bc969f;
+  color: var(--account-ink);
+}
+.account-night .center-toolbar select option {
+  background: #422d49;
+  color: #f7e5d0;
+}
+.account-night .admin-search input {
+  color: var(--account-ink);
+}
+.account-night .admin-search input::placeholder {
+  color: #d1b7c7;
+}
+.account-night .view-switch button {
+  color: #edcdaa;
+}
+.account-night .view-switch button[aria-pressed='true'] {
+  background: #9b7092;
+  color: #fff2d9;
+}
+.account-night .admin-badge {
+  background: #9a719b66;
+  border: 1px solid #c49eb85c;
+  color: #f5deed;
+}
+.account-night .admin-badge.green {
+  background: #697d565c;
+  color: #dce8ca;
+  border-color: #a9b18b77;
+}
+.account-night .personal-book h2 {
+  border: 0;
+  padding: 0;
+  margin: 0 0 9px;
+  color: #ffe5bd;
+  font: 600 19px/1.5 var(--serif);
+}
+.account-night .personal-book .book-byline,
+.account-night .personal-book small,
+.account-night .last-chapter {
+  color: var(--account-muted);
+}
+.account-night .book-progress {
+  background: #ac8da33d;
+}
+.account-night .book-progress i {
+  background: linear-gradient(90deg, #dfb87a, #f5d9ad);
+}
+.account-night .personal-book-actions .icon-button {
+  border-color: #be98a8;
+  background: #69456266;
+  color: #f2d7bb;
+}
+.account-night .personal-book-actions .button {
+  border: 1px solid #c69d79;
+  background: linear-gradient(110deg, #71436e, #a36d8d);
+  color: #fff0db;
+}
+.account-night .admin-pagination {
+  color: #e4c5b8;
+}
+.account-night .admin-pagination > span {
+  color: #d2afc1;
+}
+.account-night .admin-pagination button {
+  border-color: #b58c9f;
+  background: #69456166;
+  color: #f5dfba;
+}
+.account-night .admin-pagination strong {
+  border: 1px solid #c6a47d;
+  color: #f8dfb8;
+  background: #7e5475;
+}
+.account-night .empty-state :is(h2, h3) {
+  color: var(--account-gold);
+}
+.account-night .empty-state p,
+.account-night .workspace-empty {
+  color: var(--account-muted);
+}
+.account-night .profile-cover {
+  background-size: cover;
+  background-position: center;
+  padding: 26px;
+  margin: 0 0 22px;
+  min-height: 180px;
+}
+.account-night .profile-cover h1 {
+  color: #f6dfb9;
+  font-size: 32px;
+}
+.account-night .profile-cover p,
+.account-night .profile-cover blockquote {
+  color: #e3c5d4;
+}
+.account-night .profile-cover-avatar {
+  border-color: #d8b77e;
+  background: #754d76;
+  color: #f5dfbf;
+}
+.account-night .profile-edit-link {
+  background: linear-gradient(110deg, #704468, #a26b88);
+  border-color: #d2ad7a;
+  color: #ffecd1;
+}
+.account-night .basic-info dt {
+  color: #d9b8ce;
+}
+.account-night .basic-info dd {
+  color: #f6e5d3;
+}
+.account-night .basic-info dl > div {
+  border-color: #d2a28135;
+}
+.account-night .profile-stat-tiles > div {
+  background: linear-gradient(120deg, #845777, #624463);
+  border: 1px solid #b794a4;
+  color: #fff1db;
+}
+.account-night .achievement-heading {
+  color: #edcba2;
+}
+.account-night .achievement-list strong {
+  color: #f4dfc7;
+}
+.account-night .achievement-list :is(small, span) {
+  color: #d1b3c8;
+}
+.account-night .achievement-list svg {
+  color: #d6b58e;
+}
+.account-night .achievement-list .earned svg {
+  color: #f7cc83;
+}
+.account-night .profile-work {
+  border-color: #cb9e7c3d;
+}
+.account-night .profile-work h3 {
+  color: #f9dfbb;
+}
+.account-night .profile-work p,
+.account-night .history-row span {
+  color: #d0b1c5;
+}
+.account-night .history-row {
+  border-color: #c7987e40;
+  color: #f5e0d0;
+}
+.account-night .history-row p {
+  color: #d7bbce;
+}
+.account-night .interest-summary span {
+  border-color: #b593a6;
+  background: #83547766;
+  color: #f2d6e6;
+}
+.account-night .notification-panel .ornate-heading {
+  border-bottom: 1px solid #c49d733d;
+  padding-bottom: 16px;
+}
+.account-night .notification-panel .ornate-heading > h2 {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.account-night .notification-list article {
+  background: #4a3048a8;
+  border-color: #bc929e68;
+}
+.account-night .notification-list article.is-unread {
+  background: linear-gradient(110deg, #79517588, #63425f);
+  border-color: #d2ad82;
+}
+.account-night .notification-list strong {
+  color: #fff0db;
+}
+.account-night .notification-list p,
+.account-night .notification-list time {
+  color: #ddc1d0;
+}
+.account-night .notification-list .notice-symbol,
+.account-night .notification-list .icon-button {
+  color: #f0cc99;
+}
+.account-night .unread-dot {
+  background: #ecc890;
+}
+.account-night .support-page {
+  background: none;
+  color: var(--account-ink);
+  padding: 0;
+}
+.account-night .support-search-strip {
+  margin: 0 0 24px;
+}
+.account-night .support-search {
+  background: #3e2a46c9;
+  border-color: #b999a8;
+  color: #e4bf95;
+  max-width: none;
+}
+.account-night .support-search input {
+  color: #faead8;
+}
+.account-night .support-search input::placeholder {
+  color: #cdb1c6;
+}
+.account-night .support-columns {
+  padding: 0;
+  grid-template-columns: 210px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.account-night .support-categories button {
+  color: #ecd7c7;
+  font-size: 13px;
+}
+.account-night .support-categories button[aria-pressed='true'] {
+  background: linear-gradient(110deg, #986f8c, #7e5378);
+  color: #fff1d7;
+}
+.account-night .support-faq details,
+.account-night .support-history details {
+  background: #3e2b44bd;
+  border-color: #b1899e88;
+}
+.account-night .support-faq summary,
+.account-night .support-history summary {
+  color: #f5ddbc;
+}
+.account-night .support-faq details[open] summary {
+  background: #835b7d77;
+}
+.account-night .support-faq details p,
+.account-night .support-history details p {
+  color: #e6cedb;
+}
+.account-night .support-form > p {
+  color: #d9bfd1;
+}
+.account-night .support-form form label {
+  color: #f0d8bc;
+}
+.account-night .support-form input,
+.account-night .support-form textarea {
+  background: #38263e9e;
+  color: #f7e6d5;
+  border-color: #b48f9e;
+}
+.account-night .support-form input::placeholder,
+.account-night .support-form textarea::placeholder {
+  color: #c8aabf;
+}
+.account-night .support-form small,
+.account-night .support-history details small {
+  color: #cfadbf;
+}
+.account-night .support-history {
+  margin: 22px 0 0;
+}
+.account-night .support-history > p {
+  color: #d5bbcd;
+}
+.account-night .support-form .button {
+  background: linear-gradient(110deg, #825274, #ac7291);
+  color: #fff1d8;
+  border: 1px solid #cba572;
+}
+@media (max-width: 1300px) {
+  .account-night .support-columns {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1000px) {
+  .account-night .support-columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .account-night .support-columns > * {
+    width: 100%;
+  }
+  .account-night .support-categories {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .account-night .support-categories h2 {
+    width: 100%;
+  }
+  .account-night .support-categories button {
+    width: auto;
+  }
+  .account-night .profile-cover {
+    padding: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .account-night .center-banner {
+    margin-bottom: 20px;
+  }
+  .account-night .ornate-panel > h2 {
+    font-size: 21px;
+  }
+  .account-night .profile-cover {
+    padding: 18px;
+    gap: 14px;
+  }
+  .account-night .profile-cover h1 {
+    font-size: 25px;
+  }
+  .account-night .personal-book h2 {
+    font-size: 18px;
+  }
+  .account-night .support-columns {
+    padding: 0;
+  }
+  .account-night .support-categories button {
+    font-size: 11px;
+    padding: 10px 8px;
+  }
+  .account-night .center-tabs button {
+    font-size: 12px;
+  }
+  .account-night .notification-panel .ornate-heading > h2 {
+    font-size: 20px;
+  }
+}

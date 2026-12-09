@@ -1,0 +1,2126 @@
+.pavilion-workspace {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  min-height: calc(100svh - 73px);
+  background: #fcf3e8;
+  color: #3d273d;
+  isolation: isolate;
+}
+.workspace-sidebar {
+  position: relative;
+  padding: 26px 16px 220px;
+  background:
+    linear-gradient(180deg, #38243ef5, #4a3245f0),
+    url('/thu-cac-dem-trang.webp') center/cover;
+  color: #fff1dd;
+  border-right: 2px solid #c2a07e;
+}
+.workspace-sidebar:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: url('/ho-cung-dien-trang-tim.webp') 0 100% / auto 320px;
+  mask-image: linear-gradient(transparent, black);
+  pointer-events: none;
+}
+.workspace-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.workspace-sidebar > p {
+  text-align: center;
+  margin: 12px 0 28px;
+  font: 15px var(--serif);
+}
+.workspace-sidebar nav {
+  display: grid;
+  gap: 7px;
+  position: sticky;
+  top: 95px;
+}
+.workspace-sidebar nav a {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  font: 500 16px var(--serif);
+  color: inherit;
+}
+.workspace-sidebar nav a:first-child {
+  background: linear-gradient(115deg, #f7dec2, #e9c5a9);
+  color: #482a42;
+  border: 1px solid #cfab74;
+}
+.workspace-sidebar nav a:hover {
+  background: #ffffff19;
+}
+.workspace-content {
+  min-width: 0;
+  padding: 0 22px 42px;
+  background:
+    linear-gradient(180deg, #f7e9df70, #fff7ed),
+    url('/ho-cung-dien-trang-tim.webp') top/100% auto no-repeat;
+}
+.ornate-panel {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(135deg, #fffaf1ed, #fceae5df);
+  border: 1px solid #dfbfb0;
+  border-radius: 19px;
+  padding: 22px;
+  box-shadow:
+    inset 0 0 0 3px #fff8ee,
+    0 4px 14px #7d4e5a0c;
+  scroll-margin-top: 100px;
+}
+.ornate-panel:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 86px;
+  height: 62px;
+  background: url('/auth-blossom-frame.webp') right top/360px auto no-repeat;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.ornate-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 23px/1.25 var(--serif);
+  margin: 0 0 20px;
+  color: #572940;
+  letter-spacing: 0;
+}
+.ornate-panel h2 svg {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+.ornate-heading {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ornate-heading > a {
+  font: 13px var(--serif);
+  color: #75455f;
+  text-decoration: underline;
+}
+.workspace-pill {
+  display: inline-block;
+  border: 1px solid #d0b18c;
+  border-radius: 20px;
+  background: #ead7be;
+  color: #60405a;
+  font: 12px var(--sans);
+  padding: 5px 12px;
+}
+.workspace-empty {
+  padding: 20px 0;
+  color: #775c6c;
+  font-size: 14px;
+}
+.workspace-empty a {
+  text-decoration: underline;
+}
+.admin-cover {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 22px 45px;
+  margin: 0 -22px 18px;
+  background:
+    linear-gradient(90deg, #3d294ac9, #43344a40),
+    url('/ho-cung-dien-trang-tim.webp') center 30% / cover;
+  color: #fff2de;
+}
+.admin-cover > svg {
+  width: 42px;
+  height: 42px;
+}
+.admin-cover h1 {
+  font: 500 34px var(--serif);
+  letter-spacing: 0;
+  margin: 0;
+}
+.admin-cover p {
+  font: 15px var(--serif);
+  margin: 6px 0 0;
+}
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.admin-stat {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 21px 15px;
+}
+.admin-stat > svg {
+  width: 37px;
+  height: 37px;
+  padding: 7px;
+  box-sizing: content-box;
+  background: #f2dce5;
+  border: 1px solid #e0b8c7;
+  border-radius: 50%;
+  color: #814265;
+}
+.admin-stat span {
+  display: block;
+  font: 15px var(--serif);
+}
+.admin-stat strong {
+  display: block;
+  font: 500 29px var(--serif);
+  margin: 5px 0;
+}
+.admin-stat small {
+  font-size: 11px;
+  color: #7a5f6b;
+}
+.admin-summary-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.admin-bars {
+  display: grid;
+  gap: 17px;
+}
+.admin-bars > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1fr) 35px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.admin-bars > div > div {
+  height: 13px;
+  background: #e9d8df;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.admin-bars i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #bd8eac, #825078);
+  border-radius: inherit;
+}
+.admin-quick > a {
+  display: block;
+  text-align: center;
+  border: 1px solid #d4aeba;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+  color: #64334e;
+  background: #fff6ed;
+  font: 15px var(--serif);
+}
+.admin-quick > a:first-of-type {
+  background: #80516f;
+  color: #fff1dd;
+}
+.review-queue .review-card {
+  background: #fffbf5;
+  border-color: #dec4be;
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 20px;
+}
+.review-queue .review-preview {
+  max-height: 340px;
+  overflow: auto;
+  background: #fcf1e8;
+}
+.review-queue .empty-state {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.profile-workspace .workspace-sidebar {
+  background:
+    linear-gradient(180deg, #fff3e5ed, #f9e8d7f0),
+    url('/ho-cung-dien-trang-tim.webp') center/cover;
+  color: #4c2d43;
+}
+.profile-workspace .workspace-sidebar .workspace-logo {
+  display: none;
+}
+.profile-workspace .workspace-sidebar > p {
+  font: 500 24px var(--serif);
+  margin: 20px 0 35px;
+}
+.profile-workspace .workspace-sidebar nav a:first-child {
+  background: #75445f;
+  color: #fff1de;
+}
+.profile-workspace .workspace-sidebar nav a:hover {
+  background: #e9cfce;
+  color: #54334c;
+}
+.profile-cover {
+  position: relative;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  min-height: 236px;
+  margin: 0 -22px 22px;
+  padding: 32px;
+  background:
+    linear-gradient(90deg, #37233dcc, #43324a30),
+    url('/ho-cung-dien-trang-tim.webp') center 25% / cover;
+  color: #fff2e0;
+}
+.profile-cover-avatar {
+  width: 132px;
+  height: 132px;
+  border: 4px solid #fff3d8;
+  box-shadow: 0 0 0 2px #bd9b86;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ad8199;
+  flex: none;
+  overflow: hidden;
+}
+.profile-cover-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-cover h1 {
+  font: 500 37px var(--serif);
+  letter-spacing: 0;
+  margin: 0 0 5px;
+}
+.profile-cover p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.profile-cover blockquote {
+  font: italic 15px/1.6 var(--serif);
+  margin: 12px 0 0;
+  max-width: 550px;
+}
+.profile-edit-link {
+  margin-left: auto;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: 1px solid #e7c89b;
+  background: #5c3b58cc;
+  color: #fff2dd;
+  border-radius: 24px;
+  padding: 9px 16px;
+  font-size: 13px;
+}
+.profile-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+}
+.basic-info dl {
+  margin: 0;
+}
+.basic-info dl > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #ead7ce;
+  font: 14px/1.6 var(--serif);
+}
+.basic-info dt {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.basic-info dt svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: #84425f;
+}
+.basic-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.basic-info dl > div:last-child {
+  border-bottom: 0;
+}
+.profile-stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.profile-stat-tiles > div {
+  display: grid;
+  justify-items: center;
+  padding: 16px 8px;
+  background: linear-gradient(140deg, #8a5675, #65415e);
+  color: #fff2de;
+  border: 1px solid #ba93a2;
+  border-radius: 13px;
+}
+.profile-stat-tiles svg {
+  width: 25px;
+  height: 25px;
+}
+.profile-stat-tiles strong {
+  font: 500 29px var(--serif);
+}
+.profile-stat-tiles span {
+  font-size: 12px;
+  text-align: center;
+}
+.interest-summary {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.interest-summary span {
+  padding: 5px 10px;
+  border: 1px solid #dfc2c5;
+  background: #f5e1e8;
+  border-radius: 18px;
+  font-size: 12px;
+}
+.mini-library {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.mini-library img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  border: 2px solid #d1b199;
+  border-radius: 7px;
+  box-shadow: 3px 4px 8px #54324222;
+}
+.mini-library span {
+  font: 13px var(--serif);
+  display: block;
+  margin-top: 6px;
+}
+.profile-work {
+  display: flex;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6cdc2;
+}
+.profile-work:last-child {
+  border: 0;
+}
+.profile-work img {
+  width: 62px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cfac92;
+}
+.profile-work h3 {
+  font: 500 20px var(--serif);
+  margin: 0;
+}
+.profile-work p {
+  font-size: 12px;
+  margin: 7px 0;
+}
+.profile-edit {
+  margin-top: 20px;
+  scroll-margin-top: 95px;
+}
+.profile-edit > summary {
+  cursor: pointer;
+  font: 500 23px var(--serif);
+  color: #65384e;
+  padding: 0 0 8px;
+}
+.profile-edit .profile-layout {
+  padding-top: 20px;
+  margin: 0;
+}
+.profile-edit .panel {
+  background: #fff8ef;
+  border: 1px solid #e0c4bb;
+  border-radius: 13px;
+  box-shadow: none;
+}
+.studio-workspace {
+  background:
+    linear-gradient(#fff6ece0, #fcf0e8f5),
+    url('/ho-cung-dien-trang-tim.webp') top/cover;
+  padding-bottom: 40px !important;
+}
+.studio-workspace .page-header {
+  background: none !important;
+  color: #523047 !important;
+  border: 0;
+  margin: 0;
+  padding: 24px 12px 22px !important;
+}
+.studio-workspace .page-header h1 {
+  font:
+    500 42px 'Dancing Script',
+    cursive;
+  color: #572d48 !important;
+  letter-spacing: 0;
+}
+.studio-workspace .page-header p {
+  font: italic 15px var(--serif);
+  color: #79556b !important;
+  margin: 4px 0;
+}
+.studio-workspace .studio-layout {
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 15px;
+}
+.studio-workspace .studio-sidebar {
+  background: linear-gradient(#fff7ebed, #f7e6d7ed);
+  border: 3px double #d9b995;
+  border-radius: 16px;
+  padding: 18px 14px;
+}
+.studio-workspace .studio-sidebar h3 {
+  font: 500 16px var(--serif);
+  letter-spacing: 0;
+  color: #6b3d55;
+}
+.studio-workspace .studio-story {
+  background: transparent;
+  border-bottom: 1px solid #dfc7ba;
+  border-radius: 0;
+  padding: 16px 8px;
+}
+.studio-workspace .studio-story.selected {
+  border-radius: 10px;
+  background: #eddae1;
+  color: #4e2d47;
+}
+.studio-workspace .studio-desk {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+.studio-workspace .studio-toolbar {
+  background: none !important;
+  color: #58364b !important;
+  padding: 10px 14px !important;
+  margin-bottom: 12px;
+}
+.studio-selected {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.studio-selected img {
+  width: 38px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.studio-workspace .studio-toolbar h2 {
+  color: #58364b !important;
+  font: 500 23px var(--serif);
+}
+.studio-workspace .draft-layout {
+  grid-template-columns: 175px minmax(0, 1fr);
+  gap: 15px;
+}
+.studio-workspace .draft-chapters {
+  background: #fff4e9;
+  border: 3px double #dfbf9f;
+  border-radius: 14px;
+  padding: 15px 10px;
+}
+.studio-workspace .draft-chapters h3 {
+  font: 500 16px var(--serif);
+  margin: 0 0 15px;
+}
+.studio-workspace .draft-chapters button {
+  padding: 13px 9px;
+  border-radius: 9px;
+  border-bottom: 1px solid #e5cfc4;
+  font: 14px var(--serif);
+}
+.studio-workspace .draft-chapters small {
+  font-size: 11px;
+}
+.studio-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 215px;
+  gap: 15px;
+  align-items: start;
+}
+.studio-manuscript,
+.studio-settings {
+  min-width: 0;
+}
+.studio-manuscript .editor-area {
+  position: relative;
+  border: 3px double #dabb9e;
+  border-radius: 13px;
+  background:
+    linear-gradient(#fffaf1e8, #fff5ebed),
+    url('/ho-cung-dien-trang-tim.webp') bottom/cover;
+  overflow: hidden;
+}
+.studio-manuscript .editor-toolbar {
+  padding: 8px;
+  background: #f9eee5;
+  border-bottom: 1px solid #dbc4b4;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.studio-manuscript .tiptap {
+  font: 18px/1.95 var(--serif);
+  min-height: 470px;
+  padding: 30px 35px;
+  color: #3e2937;
+}
+.studio-manuscript .save-line {
+  background: #fff6ec;
+  border: 1px solid #e0c6b4;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.studio-settings {
+  padding: 18px 14px;
+  border: 3px double #dbbb9e;
+  border-radius: 15px;
+  background: #fff5eb;
+}
+.studio-settings h3 {
+  font: 500 18px var(--serif);
+  color: #63354d;
+  margin: 0 0 14px;
+}
+.chapter-status {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e5cabc;
+}
+.studio-settings .draft-policy {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 20px;
+}
+.studio-settings .draft-policy select {
+  max-width: 100%;
+  width: 100%;
+  font-size: 12px;
+}
+.studio-settings .story-actions {
+  display: grid;
+  gap: 10px;
+}
+.studio-settings .story-actions button {
+  justify-content: center;
+  font-size: 13px;
+  padding: 10px;
+}
+.studio-settings .small {
+  font-size: 12px;
+}
+@media (min-width: 1600px) {
+  .studio-workspace .studio-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .studio-workspace .draft-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .studio-editor-grid {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+}
+@media (max-width: 1250px) {
+  .studio-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .studio-settings > p {
+    grid-column: 1/-1;
+  }
+  .admin-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-cover {
+    flex-wrap: wrap;
+  }
+  .profile-edit-link {
+    margin-left: 0;
+  }
+}
+@media (max-width: 950px) {
+  .pavilion-workspace {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .workspace-sidebar {
+    padding-inline: 10px;
+  }
+  .workspace-sidebar nav a {
+    font-size: 14px;
+  }
+  .profile-dashboard-grid,
+  .admin-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-workspace .studio-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .studio-workspace .draft-layout {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .profile-cover-avatar {
+    width: 95px;
+    height: 95px;
+  }
+  .profile-cover h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 700px) {
+  .pavilion-workspace {
+    grid-template-columns: 1fr;
+  }
+  .workspace-sidebar {
+    padding: 12px;
+    background: #4a3047 !important;
+    color: #fff1df !important;
+    border: 0;
+  }
+  .workspace-sidebar:after,
+  .workspace-logo,
+  .workspace-sidebar > p {
+    display: none;
+  }
+  .workspace-sidebar nav {
+    position: static;
+    display: flex;
+    overflow: auto;
+    gap: 5px;
+  }
+  .workspace-sidebar nav a {
+    white-space: nowrap;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .workspace-content {
+    padding-inline: 12px;
+  }
+  .profile-cover,
+  .admin-cover {
+    margin-inline: -12px;
+    padding: 22px 18px;
+  }
+  .profile-cover {
+    gap: 15px;
+  }
+  .admin-cover h1 {
+    font-size: 27px;
+  }
+  .ornate-panel {
+    padding: 17px;
+  }
+  .ornate-panel h2 {
+    font-size: 21px;
+  }
+  .admin-stat {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .admin-stat > svg {
+    width: 22px;
+    height: 22px;
+    padding: 6px;
+  }
+  .admin-stat strong {
+    font-size: 24px;
+  }
+  .admin-stat span {
+    font-size: 13px;
+  }
+  .basic-info dl > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .studio-workspace .studio-layout,
+  .studio-workspace .draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-workspace .studio-sidebar {
+    padding: 12px;
+  }
+  .studio-workspace .draft-chapters {
+    display: flex;
+    overflow: auto;
+    gap: 8px;
+  }
+  .studio-workspace .draft-chapters h3 {
+    display: none;
+  }
+  .studio-workspace .draft-chapters button {
+    min-width: 140px;
+  }
+  .studio-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-manuscript .tiptap {
+    padding: 20px;
+    min-height: 360px;
+    font-size: 17px;
+  }
+  .studio-workspace .page-header h1 {
+    font-size: 36px;
+  }
+  .mini-library {
+    gap: 8px;
+  }
+  .profile-stat-tiles {
+    gap: 6px;
+  }
+  .profile-stat-tiles span {
+    font-size: 10px;
+  }
+}
+.workspace-sidebar {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .pavilion-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace-sidebar nav {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .profile-cover > div {
+    min-width: 0;
+  }
+  .profile-cover h1 {
+    overflow-wrap: anywhere;
+  }
+}
+.workspace-content {
+  background: #fcf3e8;
+}
+.profile-cover p,
+.profile-cover blockquote {
+  color: #fff0df;
+}
+.workspace-sidebar > p {
+  color: inherit;
+}
+.studio-manuscript .editor-area {
+  background:
+    linear-gradient(145deg, #fffaf1f5, #fff5ecf5),
+    url('/auth-blossom-frame.webp') center/100% 100%;
+  border-color: #ddba9b;
+}
+.studio-workspace {
+  background:
+    linear-gradient(180deg, #fff5e9ed, #fcf1e8),
+    url('/ho-cung-dien-trang-tim.webp') center top/cover;
+}
+@media (max-width: 700px) {
+  .profile-cover {
+    min-height: 220px;
+  }
+}
+.profile-edit-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1160px, calc(100vw - 28px));
+  max-height: 90dvh;
+  padding: 0;
+  border: 3px double #d4b17f;
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, #f9ede4f2, #fff5ecf8),
+    url('/ho-cung-dien-trang-tim.webp') center/cover;
+  color: #47273e;
+  box-shadow: 0 25px 100px #28152b70;
+  overflow: auto;
+}
+.profile-edit-modal::backdrop {
+  background: #26152c88;
+  backdrop-filter: blur(5px);
+}
+.profile-edit-modal > header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  z-index: 2;
+  background: linear-gradient(90deg, #ead6e4, #fff3e5e8);
+  border-bottom: 1px solid #dabb9e;
+}
+.profile-edit-modal h2 {
+  font: 500 26px var(--serif);
+  color: #5a2d49;
+}
+.profile-edit-modal > header h2 {
+  margin: 0 auto;
+  font-size: 33px;
+}
+.profile-edit-modal .profile-layout {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 18px;
+  margin: 0;
+}
+.profile-edit-modal .profile-identity {
+  border: 0;
+  background:
+    linear-gradient(#fff1e3aa, #fae6dc),
+    url('/ho-cung-dien-trang-tim.webp') center/cover;
+  box-shadow: none;
+  padding: 18px 14px;
+}
+.profile-modal-tabs {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.profile-modal-tabs button {
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  text-align: left;
+  padding: 11px;
+  font: 16px var(--serif);
+  color: #61354e;
+}
+.profile-modal-tabs button.selected {
+  background: #e9cedd;
+}
+.profile-edit-modal .profile-fields > .panel {
+  background: #fff9f1;
+  border: 1px solid #ddc0b5;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: none;
+}
+.profile-edit-modal .profile-fields label {
+  font-size: 14px;
+  color: #623c53;
+}
+.profile-edit-modal :is(input, textarea, select) {
+  background: #fffaf6;
+  border-color: #d4b5c2;
+  color: #4a2e40;
+}
+.profile-edit-modal .profile-form-grid label > input,
+.profile-edit-modal .profile-form-grid label > select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.profile-edit-modal .profile-extra label {
+  display: block;
+}
+.profile-edit-modal .profile-extra textarea {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+}
+.profile-edit-modal .profile-save {
+  position: sticky;
+  bottom: -1px;
+  background: #fff4e8;
+  padding: 16px;
+  border-top: 1px solid #ddbd9e;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  z-index: 1;
+}
+.profile-edit-modal .profile-save > span {
+  display: none;
+}
+.profile-tab-author .profile-fields > .panel:not(.profile-extra),
+.profile-tab-social .profile-fields > .panel:not(.profile-extra),
+.profile-tab-security .profile-fields > .panel:not(.profile-extra) {
+  display: none;
+}
+.profile-edit-modal .profile-identity > .text-link {
+  display: none;
+}
+.profile-stat-tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.achievement-heading {
+  font: 500 23px var(--serif);
+  margin: 24px 0 16px;
+  color: #65344e;
+}
+.achievement-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+.achievement-list > div {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font: 12px var(--serif);
+  opacity: 0.55;
+}
+.achievement-list .earned {
+  opacity: 1;
+}
+.achievement-list svg {
+  box-sizing: content-box;
+  padding: 10px;
+  color: #efd4a3;
+  background: linear-gradient(140deg, #986c91, #593951);
+  border: 3px double #d8b582;
+  border-radius: 50%;
+}
+.achievement-list strong {
+  font-weight: 500;
+}
+.achievement-list small,
+.achievement-list span {
+  font-size: 11px;
+}
+.profile-secondary {
+  margin-top: 18px;
+}
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #e3cfc3;
+  font: 14px var(--serif);
+}
+.history-row p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.studio-story-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.studio-story-summary img {
+  width: 72px;
+  height: 128px;
+  object-fit: cover;
+  border: 3px double #d0a888;
+  border-radius: 7px;
+}
+.studio-story-summary h2 {
+  font: 500 19px var(--serif);
+  margin: 0 0 9px;
+}
+.studio-story-summary p {
+  font-size: 12px;
+}
+.studio-sections {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e1c4b2;
+}
+.studio-sections button {
+  text-align: left;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: 16px var(--serif);
+  color: #593047;
+}
+.studio-sections button.selected {
+  background: #edd3c5;
+}
+.story-workspace-panel label {
+  display: block;
+  margin: 18px 0;
+  font-size: 14px;
+}
+.story-workspace-panel :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  background: #fffaf4;
+  border: 1px solid #d6b8bb;
+  border-radius: 10px;
+  font: 15px var(--sans);
+  color: #4e3346;
+}
+.story-workspace-panel textarea {
+  min-height: 150px;
+}
+.story-workspace-panel .character-notes {
+  min-height: 390px;
+}
+.workspace-cover-preview {
+  width: 160px;
+  height: 284px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 20px;
+}
+.ranking-page {
+  padding-block: 30px 60px;
+  background: linear-gradient(#fff5ebe0, #fff8f1);
+}
+.ranking-page > header {
+  text-align: center;
+  padding: 15px 0 28px;
+  color: #5d304e;
+}
+.ranking-page > header > svg {
+  width: 42px;
+  height: 42px;
+  color: #b48240;
+}
+.ranking-page h1 {
+  font:
+    500 43px 'Dancing Script',
+    cursive;
+  margin: 10px;
+}
+.ranking-page > header p {
+  font: 17px var(--serif);
+}
+.ranking-filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 auto 22px;
+  max-width: 1150px;
+}
+.ranking-filters > div {
+  display: flex;
+  gap: 6px;
+  border: 1px solid #dbbdb8;
+  border-radius: 25px;
+  padding: 4px;
+  background: #fff6eb;
+}
+.ranking-filters a {
+  border-radius: 23px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.ranking-filters a[aria-current='page'] {
+  background: #7a4b68;
+  color: #fff3df;
+}
+.ranking-list {
+  display: grid;
+  gap: 13px;
+  max-width: 1150px;
+  margin: auto;
+}
+.ranking-row {
+  display: grid;
+  grid-template-columns: 45px 80px minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 22px;
+}
+.ranking-row h2 {
+  margin: 0;
+}
+.ranking-row img {
+  width: 80px;
+  height: 142px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.ranking-place {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  color: #ab7b3f;
+  font: 500 24px var(--serif);
+}
+.ranking-place svg {
+  width: 30px;
+  height: 30px;
+}
+.ranking-row p {
+  font-size: 14px;
+  color: #735465;
+}
+.ranking-score {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #77485e;
+}
+.ranking-score strong {
+  font: 500 25px var(--serif);
+}
+.ranking-method {
+  font-size: 12px;
+  color: #7c6570;
+  max-width: 1100px;
+  margin: 22px auto;
+}
+.chat-window {
+  width: min(410px, calc(100vw - 20px));
+}
+.chat-window .ai-assistant {
+  min-height: 210px;
+  padding: 8px 16px 20px;
+}
+.chat-window .chat-fox {
+  width: 72px;
+  height: 84px;
+  margin-right: 10px;
+}
+.chat-window .ai-heading h2 {
+  font-size: 21px;
+}
+.chat-compose {
+  position: relative;
+  clear: both;
+}
+.chat-window .chat-compose textarea {
+  padding-right: 55px;
+  font: 14px var(--sans);
+  resize: vertical;
+  min-height: 65px;
+  width: 100%;
+}
+.chat-send {
+  position: absolute;
+  right: 8px;
+  bottom: 11px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #c7a7b8;
+  background: #885171;
+  color: #fff1df;
+}
+.chat-window .consent-check {
+  font-size: 11px;
+  margin-top: 10px;
+}
+.music-panel .modal-top {
+  display: block;
+  padding: 22px 34px 39px;
+}
+.music-panel h3 {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+  font:
+    600 25px/1.3 'Dancing Script',
+    cursive;
+}
+.music-panel h3 svg {
+  display: none;
+}
+.music-panel .modal-top > button {
+  position: absolute;
+  right: 4px;
+  top: 8px;
+  width: 25px;
+  height: 25px;
+}
+@media (max-width: 700px) {
+  .profile-edit-modal .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-edit-modal .profile-identity {
+    padding: 12px;
+  }
+  .profile-modal-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile-modal-tabs button {
+    font-size: 13px;
+  }
+  .profile-edit-modal .profile-picture {
+    width: 100px;
+    height: 100px;
+  }
+  .profile-edit-modal > header h2 {
+    font-size: 26px;
+  }
+  .profile-stat-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .achievement-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ranking-row {
+    grid-template-columns: 24px 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .ranking-row img {
+    width: 58px;
+    height: 103px;
+  }
+  .ranking-score {
+    grid-column: 3;
+    display: flex;
+    justify-content: start;
+  }
+  .ranking-description {
+    display: none;
+  }
+  .ranking-row h2 {
+    font-size: 19px;
+  }
+  .history-row {
+    flex-wrap: wrap;
+  }
+  .music-panel h3 {
+    font-size: 24px;
+  }
+}
+.workspace-sidebar nav button {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  font: 500 16px var(--serif);
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+.profile-edit-modal .profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.profile-edit-modal .profile-modal-tabs {
+  order: 10;
+  width: 100%;
+  margin-top: 18px;
+}
+.profile-tab-cover .profile-fields > .panel:not(.profile-extra) {
+  display: none;
+}
+.profile-cover-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.profile-cover-presets button {
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #fff5e8;
+}
+.profile-cover-presets button[aria-pressed='true'] {
+  border-color: #8e5c7a;
+}
+.profile-cover-presets img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+@media (max-width: 700px) {
+  .workspace-sidebar nav button {
+    white-space: nowrap;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .profile-edit-modal .profile-modal-tabs {
+    order: 0;
+  }
+  .profile-cover-presets {
+    grid-template-columns: 1fr;
+  }
+}
+.profile-edit-modal .profile-shortcuts {
+  display: none;
+}
+.profile-edit-modal .avatar-presets {
+  order: 11;
+  margin-top: 18px;
+}
+.profile-edit-modal .profile-identity > p.small {
+  order: 12;
+}
+.profile-edit-modal .profile-modal-tabs {
+  order: 5;
+}
+.profile-edit-modal .profile-identity h2 {
+  font-size: 23px;
+}
+.profile-edit-modal .profile-picture {
+  width: 125px;
+  height: 125px;
+}
+.profile-edit-modal .profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-edit-modal .profile-modal-tabs {
+  position: static;
+}
+
+/* Shared administrative pavilion. */
+.admin-workspace {
+  grid-template-columns: 218px minmax(0, 1fr);
+}
+.admin-workspace .workspace-content {
+  padding: 0 16px 30px;
+  background:
+    linear-gradient(#f8e8e1b0, #fff6e9 350px),
+    url('/ho-cung-dien-trang-tim.webp') top/100% auto no-repeat;
+}
+.admin-workspace .workspace-sidebar {
+  padding: 26px 12px 245px;
+  background:
+    linear-gradient(#35213de8, #50394be8),
+    url('/thu-cac-dem-trang.webp') center/cover;
+  border-right: 1px solid #cfa979;
+}
+.admin-workspace .workspace-sidebar:after {
+  background: url('/auth-blossom-frame.webp') bottom left/240px auto no-repeat;
+  mask-image: linear-gradient(transparent, black 30%);
+  height: 250px;
+}
+.admin-workspace .workspace-sidebar nav {
+  gap: 6px;
+  position: relative;
+  top: 0;
+}
+.admin-workspace .workspace-sidebar nav a:first-child {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+.admin-workspace .workspace-sidebar nav a {
+  font-size: 14px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+}
+.admin-workspace .workspace-sidebar nav a[aria-current='page'] {
+  background: linear-gradient(110deg, #ffebcb, #e9c5a8);
+  color: #49283e;
+  border: 1px solid #d0aa77;
+  box-shadow:
+    inset 0 0 0 2px #fff5de70,
+    0 3px 12px #160e2520;
+}
+.admin-workspace nav details {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.admin-workspace nav summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 8px;
+  cursor: pointer;
+  font: 500 14px var(--serif);
+  list-style: none;
+}
+.admin-workspace nav summary > svg:last-child {
+  margin-left: auto;
+}
+.admin-workspace nav details > div {
+  padding-left: 15px;
+  display: grid;
+  gap: 3px;
+}
+.admin-workspace nav details a {
+  font-size: 12px;
+  padding: 9px 7px;
+  gap: 7px;
+}
+.admin-workspace nav a svg,
+.admin-workspace nav summary svg {
+  flex-shrink: 0;
+  color: #edcba1;
+}
+.admin-workspace nav a[aria-current='page'] svg {
+  color: #6c3c61;
+}
+.admin-console {
+  padding-bottom: 20px;
+}
+.admin-console .admin-cover {
+  min-height: 150px;
+  margin: 0 -16px 16px;
+  padding: 30px 28px;
+  background:
+    linear-gradient(90deg, #32213ccd, #37244430),
+    url('/ho-cung-dien-trang-tim.webp') center 30% / cover;
+  border-radius: 0;
+  color: #fff2db;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-console .admin-cover > svg {
+  width: 42px;
+  height: 42px;
+  color: #e6c99a;
+}
+.admin-console h1 {
+  font: 600 clamp(24px, 2.1vw, 34px) var(--serif);
+  color: inherit;
+  margin: 0 0 8px;
+}
+.admin-console .admin-cover p {
+  font-size: 13px;
+  margin: 0;
+  color: #fff1df;
+}
+.admin-console .admin-cover > .button {
+  margin-left: auto;
+}
+.admin-console .ornate-panel {
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    inset 0 0 0 3px #fffaf070,
+    0 6px 18px #8755690b;
+  margin-bottom: 16px;
+}
+.admin-console .ornate-panel h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+.admin-console .admin-stat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 2px;
+}
+.admin-console .admin-stat {
+  gap: 13px;
+  padding: 20px 15px;
+  align-items: center;
+}
+.admin-console .admin-stat > svg {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 1px solid #e9c6ca;
+  background: #eed9e59c;
+  border-radius: 50%;
+  color: #864873;
+  flex: none;
+}
+.admin-console .admin-stat strong {
+  font: 600 clamp(24px, 2vw, 32px) var(--serif);
+  display: block;
+  margin: 7px 0;
+  color: #49213f;
+}
+.admin-console .admin-stat span {
+  font: 600 13px var(--serif);
+}
+.admin-console .admin-stat small {
+  font-size: 11px;
+  color: #816b72;
+}
+.admin-charts-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+.admin-read-chart svg {
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+}
+.admin-chart-caption {
+  font-size: 11px;
+  color: #7a5b6f;
+  text-align: center;
+}
+.admin-genre-chart {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 24px;
+  min-height: 190px;
+}
+.admin-donut {
+  width: 155px;
+  height: 155px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.admin-donut > span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 100px;
+  height: 100px;
+  background: #fff4eb;
+  border-radius: 50%;
+  font: 14px var(--serif);
+  color: #572747;
+}
+.admin-donut strong {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+.admin-genre-chart ul {
+  list-style: none;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
+.admin-genre-chart li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 13px var(--serif);
+  margin: 12px 0;
+}
+.admin-genre-chart li > i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.admin-genre-chart li > b {
+  margin-left: auto;
+}
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dfbfcc;
+  border-radius: 9px;
+  background: #fffaf7;
+  min-width: 200px;
+  width: min(380px, 100%);
+  padding: 0 12px;
+}
+.admin-search input {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 12px;
+  border-radius: 0;
+}
+.admin-search input:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.admin-search:focus-within {
+  outline: 2px solid #a17a9e;
+  outline-offset: 2px;
+}
+.admin-toolbar select {
+  width: auto;
+  min-width: 160px;
+  background: #fff8f0;
+  padding: 10px 12px;
+  border-color: #dfbfcc;
+  font-size: 12px;
+}
+.admin-table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+.admin-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font: 12px/1.5 var(--serif);
+  white-space: nowrap;
+}
+.admin-data-table th {
+  background: #eed7d2;
+  color: #51233e;
+  font-weight: 600;
+  padding: 10px 12px;
+  border: 0;
+}
+.admin-data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ead0c580;
+  max-width: 300px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #47243c;
+}
+.admin-data-table tr:hover td {
+  background: #f6e7e480;
+}
+.admin-table-cover {
+  height: 56px;
+  width: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #d8b790;
+  box-shadow: 2px 2px 4px #7b526b25;
+  max-width: none;
+}
+.admin-badge {
+  display: inline-block;
+  background: #e8d1e9;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #663571;
+}
+.admin-badge.green {
+  background: #dce9ce;
+  color: #34562f;
+}
+.admin-text-link {
+  color: #7b3c6b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  font: 12px var(--serif);
+}
+.admin-pagination > span {
+  margin-right: 8px;
+  color: #795667;
+}
+.admin-pagination button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid #dfc4b8;
+  border-radius: 7px;
+  background: #fff6ef;
+  display: grid;
+  place-items: center;
+  color: #71385e;
+}
+.admin-pagination strong {
+  background: #795176;
+  color: #fff6e5;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.admin-split {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.8fr) minmax(0, 1.6fr);
+  gap: 28px;
+  min-height: 310px;
+}
+.admin-split > div:first-child {
+  border-right: 1px solid #e3c6b9;
+  padding-right: 20px;
+}
+.admin-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #ecd6ca;
+  padding: 13px 12px;
+  background: transparent;
+  text-align: left;
+  color: #572c4a;
+  font: 14px var(--serif);
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+.admin-choice.selected {
+  background: linear-gradient(110deg, #e4c7de, #efdfec);
+  color: #58284d;
+}
+.admin-choice:hover {
+  background: #f2e0e5;
+}
+.admin-permissions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  background: #f8eae5;
+  border: 1px solid #e9cdc2;
+  border-radius: 10px;
+  padding: 20px;
+  font: 14px var(--serif);
+}
+.admin-permissions label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.admin-permissions svg {
+  color: #8b5683;
+  flex: none;
+}
+.admin-footnote {
+  font-size: 12px;
+  color: #806374;
+  margin: 16px 0;
+}
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.admin-tabs button {
+  border: 1px solid #ddbccb;
+  border-radius: 20px;
+  background: #f8e9ee;
+  padding: 8px 18px;
+  color: #63334e;
+  font: 13px var(--serif);
+}
+.admin-tabs button[aria-pressed='true'] {
+  background: linear-gradient(110deg, #714376, #9b6b91);
+  color: #fff6e8;
+}
+.admin-top-story {
+  display: flex;
+  gap: 15px;
+  padding: 13px 8px;
+  border-bottom: 1px solid #e9cfc1;
+  font: 14px var(--serif);
+}
+.admin-top-story > b {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f3ddc8;
+  display: grid;
+  place-items: center;
+}
+.admin-top-story strong {
+  margin-left: auto;
+}
+.admin-empty-panel {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 15px;
+}
+.admin-empty-panel > svg {
+  color: #9d7793;
+}
+.admin-empty-panel p {
+  font-size: 14px;
+  max-width: 500px;
+  line-height: 1.8;
+}
+.admin-settings-list {
+  display: grid;
+  gap: 12px;
+}
+.admin-settings-list > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #e9d0c1;
+  background: #fff7ee;
+  border-radius: 10px;
+  padding: 18px;
+  font-size: 14px;
+}
+.admin-settings-list strong {
+  margin-left: auto;
+  font-size: 13px;
+  color: #6a5267;
+  font-weight: 500;
+}
+.profile-edit-modal .handle-input {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border: 1px solid #dab4bf;
+  border-radius: 9px;
+  background: #fffaf6;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+.profile-edit-modal .handle-input > span {
+  position: static;
+  transform: none;
+  padding: 0 13px;
+  flex: none;
+  color: #825374;
+  line-height: 1;
+}
+.profile-edit-modal .handle-input input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  padding: 13px 10px 13px 0;
+  margin: 0;
+  border-radius: 0;
+}
+.profile-edit-modal .handle-input:focus-within {
+  outline: 2px solid #a7809f;
+  outline-offset: 2px;
+}
+:root {
+  --reading-widget-width: min(410px, calc(100vw - 24px));
+  --reading-widget-height: min(580px, calc(100dvh - 110px));
+}
+.chat-window,
+.music-widget .music-panel {
+  box-sizing: border-box;
+  width: var(--reading-widget-width);
+  height: var(--reading-widget-height);
+  min-height: 0;
+  max-height: var(--reading-widget-height);
+  overflow: auto;
+  padding: 0;
+  border: 3px double #dab592;
+  border-radius: 23px;
+  background: linear-gradient(140deg, #fff7ef, #f9e4df);
+  scrollbar-width: thin;
+  scrollbar-color: #c8a2b7 transparent;
+}
+.chat-window > header,
+.music-panel .modal-top {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100px;
+  margin: 0;
+  padding: 22px 48px 32px;
+  background:
+    linear-gradient(0deg, #fff2e9, transparent 75%),
+    url('/ho-cung-dien-trang-tim.webp') center 28% / cover;
+}
+.chat-window > header strong,
+.music-panel .modal-top h3 {
+  font:
+    600 27px/1.3 'Dancing Script',
+    cursive;
+  text-align: center;
+  white-space: nowrap;
+  display: block;
+  margin: 0;
+  color: #fff3dd;
+  text-shadow: 0 2px 4px #322039;
+  width: 100%;
+}
+.chat-window > header button,
+.music-panel .modal-top > button {
+  position: absolute;
+  right: 10px;
+  top: 16px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #d5b792;
+  background: #57384f;
+  color: #fff1df;
+}
+.chat-window > header button svg,
+.music-panel .modal-top > button svg {
+  width: 20px;
+  height: 20px;
+}
+.music-panel .music-track-list {
+  margin: 10px 18px 14px;
+}
+.music-panel .music-now {
+  margin: 12px 18px;
+  padding: 14px 0;
+}
+.music-panel .music-skip {
+  margin: 10px 18px;
+}
+.music-panel .music-volume {
+  margin: 14px 18px 22px;
+}
+.music-panel .error-message {
+  margin: 10px 18px;
+}
+.music-panel .music-track-list strong {
+  white-space: nowrap;
+  font-size: 16px;
+}
+@media (max-width: 1100px) {
+  .admin-workspace {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .admin-console .admin-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-genre-chart {
+    justify-content: flex-start;
+  }
+  .admin-split {
+    grid-template-columns: 1fr 1.3fr;
+  }
+  .admin-permissions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .admin-workspace {
+    display: block;
+  }
+  .admin-workspace .workspace-sidebar {
+    padding: 14px 12px;
+    border-right: 0;
+  }
+  .admin-workspace .workspace-sidebar:after,
+  .admin-workspace .workspace-logo,
+  .admin-workspace .workspace-sidebar > p {
+    display: none;
+  }
+  .admin-workspace .workspace-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 5px;
+  }
+  .admin-workspace nav details {
+    flex: 1 1 160px;
+  }
+  .admin-workspace nav details > div {
+    padding-left: 4px;
+  }
+  .admin-workspace .workspace-sidebar nav a {
+    font-size: 12px;
+  }
+  .admin-console .admin-cover {
+    min-height: 115px;
+    flex-wrap: wrap;
+  }
+  .admin-console .admin-stat-grid {
+    gap: 8px;
+  }
+  .admin-console .admin-stat {
+    padding: 14px 10px;
+    gap: 8px;
+  }
+  .admin-console .admin-stat > svg {
+    width: 33px;
+    height: 33px;
+    padding: 6px;
+  }
+  .admin-console .admin-stat span {
+    font-size: 11px;
+  }
+  .admin-console .admin-stat strong {
+    font-size: 25px;
+  }
+  .admin-console .ornate-panel {
+    padding: 14px;
+  }
+  .admin-split {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .admin-split > div:first-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .admin-genre-chart {
+    gap: 16px;
+  }
+  .admin-donut {
+    width: 125px;
+    height: 125px;
+  }
+  .admin-donut > span {
+    width: 80px;
+    height: 80px;
+  }
+  .admin-settings-list > div {
+    flex-wrap: wrap;
+  }
+  .admin-settings-list strong {
+    margin-left: 0;
+    width: 100%;
+  }
+  .chat-window > header strong,
+  .music-panel .modal-top h3 {
+    font-size: 24px;
+  }
+  .chat-window > header,
+  .music-panel .modal-top {
+    padding-left: 36px;
+    padding-right: 43px;
+  }
+}
