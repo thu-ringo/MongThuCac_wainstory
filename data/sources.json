@@ -1,0 +1,120 @@
+[
+  {
+    "story_id": "hai-dua-tre",
+    "title": "Hai đứa trẻ",
+    "author": "Thạch Lam",
+    "source_url": "https://vi.wikisource.org/wiki/Hai_%C4%91%E1%BB%A9a_tr%E1%BA%BB",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=205784",
+    "source_revision_id": 205784,
+    "retrieved_date": "2026-12-08",
+    "source_api": "https://vi.wikisource.org/w/api.php",
+    "raw_snapshot_sha256": "dd3f2551726bc2e73fc3a3b6e1a5b949600c48f697a50a496b20161b6afc4d61",
+    "source_rights_templates": [
+      "PVCC-Việt Nam"
+    ],
+    "author_death_year": 1942,
+    "author_source_url": "https://vi.wikisource.org/wiki/T%C3%A1c_gia:Th%E1%BA%A1ch_Lam",
+    "changes": [
+      "Removed navigation, source header and license banners from reading content; kept provenance here.",
+      "Normalized whitespace and Unicode NFC; converted source paragraphs to stable blocks.",
+      "Preserved footnote markers and separate footnote text.",
+      "Added separate five-part demo segmentation; original short stories have no added original chapters.",
+      "No translation and no new plot text; no external cover images copied."
+    ],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "story_id": "gio-lanh-dau-mua",
+    "title": "Gió lạnh đầu mùa",
+    "author": "Thạch Lam",
+    "source_url": "https://vi.wikisource.org/wiki/Gi%C3%B3_l%E1%BA%A1nh_%C4%91%E1%BA%A7u_m%C3%B9a",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=206673",
+    "source_revision_id": 206673,
+    "retrieved_date": "2026-12-08",
+    "source_api": "https://vi.wikisource.org/w/api.php",
+    "raw_snapshot_sha256": "6ddd4b794e389d40a19f5e1e207a5274b369d609607071a647868c31db5631d6",
+    "source_rights_templates": [
+      "PVCC-Việt Nam"
+    ],
+    "author_death_year": 1942,
+    "author_source_url": "https://vi.wikisource.org/wiki/T%C3%A1c_gia:Th%E1%BA%A1ch_Lam",
+    "changes": [
+      "Removed navigation, source header and license banners from reading content; kept provenance here.",
+      "Normalized whitespace and Unicode NFC; converted source paragraphs to stable blocks.",
+      "Preserved footnote markers and separate footnote text.",
+      "Added separate five-part demo segmentation; original short stories have no added original chapters.",
+      "No translation and no new plot text; no external cover images copied."
+    ],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "story_id": "duoi-bong-hoang-lan",
+    "title": "Dưới bóng hoàng lan",
+    "author": "Thạch Lam",
+    "source_url": "https://vi.wikisource.org/wiki/D%C6%B0%E1%BB%9Bi_b%C3%B3ng_ho%C3%A0ng_lan",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=205716",
+    "source_revision_id": 205716,
+    "retrieved_date": "2026-12-08",
+    "source_api": "https://vi.wikisource.org/w/api.php",
+    "raw_snapshot_sha256": "b6ab1c2dff5d95a3200ba8f5f2ec9be41cfd61e0fe9a70b2ab899ea969147e32",
+    "source_rights_templates": [
+      "PVCC-Việt Nam"
+    ],
+    "author_death_year": 1942,
+    "author_source_url": "https://vi.wikisource.org/wiki/T%C3%A1c_gia:Th%E1%BA%A1ch_Lam",
+    "changes": [
+      "Removed navigation, source header and license banners from reading content; kept provenance here.",
+      "Normalized whitespace and Unicode NFC; converted source paragraphs to stable blocks.",
+      "Preserved footnote markers and separate footnote text.",
+      "Added separate five-part demo segmentation; original short stories have no added original chapters.",
+      "No translation and no new plot text; no external cover images copied."
+    ],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "story_id": "nha-me-le",
+    "title": "Nhà mẹ Lê",
+    "author": "Thạch Lam",
+    "source_url": "https://vi.wikisource.org/wiki/Nh%C3%A0_m%E1%BA%B9_L%C3%AA",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=203168",
+    "source_revision_id": 203168,
+    "retrieved_date": "2026-12-08",
+    "source_api": "https://vi.wikisource.org/w/api.php",
+    "raw_snapshot_sha256": "ae4cf475160479d4bbaff2b19927e90c17f7214918350297da627b326fbe9b0f",
+    "source_rights_templates": [],
+    "author_death_year": 1942,
+    "author_source_url": "https://vi.wikisource.org/wiki/T%C3%A1c_gia:Th%E1%BA%A1ch_Lam",
+    "changes": [
+      "Removed navigation, source header and license banners from reading content; kept provenance here.",
+      "Normalized whitespace and Unicode NFC; converted source paragraphs to stable blocks.",
+      "Preserved footnote markers and separate footnote text.",
+      "Added separate five-part demo segmentation; original short stories have no added original chapters.",
+      "No translation and no new plot text; no external cover images copied."
+    ],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "story_id": "song-chet-mac-bay",
+    "title": "Sống chết mặc bay",
+    "author": "Phạm Duy Tốn",
+    "source_url": "https://vi.wikisource.org/wiki/S%E1%BB%91ng_ch%E1%BA%BFt_m%E1%BA%B7c_bay",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=203701",
+    "source_revision_id": 203701,
+    "retrieved_date": "2026-12-08",
+    "source_api": "https://vi.wikisource.org/w/api.php",
+    "raw_snapshot_sha256": "46a0ba078ceebac17e33b5bf926509f7bbb4c40b63998af4dd69209de04536a4",
+    "source_rights_templates": [
+      "PVCC-cũ"
+    ],
+    "author_death_year": 1924,
+    "author_source_url": "https://vi.wikisource.org/wiki/T%C3%A1c_gia:Ph%E1%BA%A1m_Duy_T%E1%BB%91n",
+    "changes": [
+      "Removed navigation, source header and license banners from reading content; kept provenance here.",
+      "Normalized whitespace and Unicode NFC; converted source paragraphs to stable blocks.",
+      "Preserved footnote markers and separate footnote text.",
+      "Added separate five-part demo segmentation; original short stories have no added original chapters.",
+      "No translation and no new plot text; no external cover images copied."
+    ],
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

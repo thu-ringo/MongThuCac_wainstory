@@ -1,0 +1,162 @@
+[
+  {
+    "id": "hai-dua-tre",
+    "title": "Hai đứa trẻ",
+    "author": "Thạch Lam",
+    "language": "vi",
+    "publication_year": 1938,
+    "genre": [
+      "Truyện ngắn",
+      "Văn học Việt Nam"
+    ],
+    "synopsis": "Một buổi chiều và đêm ở phố huyện qua cảm nhận của hai chị em Liên và An.",
+    "cover_url": null,
+    "status": "COMPLETED",
+    "access_policy": "PUBLIC",
+    "coin_price": 0,
+    "canonical_chapter_count": 1,
+    "demo_section_count": 5,
+    "source_url": "https://vi.wikisource.org/wiki/Hai_%C4%91%E1%BB%A9a_tr%E1%BA%BB",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=205784",
+    "source_revision_id": 205784,
+    "source_quality": "Community transcription; not independently collated against a printed edition.",
+    "synopsis_origin": "Written for this sample dataset; not copied from source descriptions.",
+    "attribution": "Hai đứa trẻ — Thạch Lam. Bản chép: Wikisource tiếng Việt và những người đóng góp. Nguồn: https://vi.wikisource.org/w/index.php?oldid=205784.",
+    "rights": {
+      "original_work": "Historical original text; source public-domain tags and author dates recorded in sources.json.",
+      "transcription_license": "CC BY-SA 4.0 where applicable; underlying public-domain rights are unaffected.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "char_count": 12722,
+    "utf8_bytes": 16746,
+    "paragraph_count": 63
+  },
+  {
+    "id": "gio-lanh-dau-mua",
+    "title": "Gió lạnh đầu mùa",
+    "author": "Thạch Lam",
+    "language": "vi",
+    "publication_year": 1937,
+    "genre": [
+      "Truyện ngắn",
+      "Văn học Việt Nam"
+    ],
+    "synopsis": "Một chiếc áo cũ trong ngày trở lạnh gợi câu chuyện về sự sẻ chia giữa những đứa trẻ.",
+    "cover_url": null,
+    "status": "COMPLETED",
+    "access_policy": "PUBLIC",
+    "coin_price": 0,
+    "canonical_chapter_count": 1,
+    "demo_section_count": 5,
+    "source_url": "https://vi.wikisource.org/wiki/Gi%C3%B3_l%E1%BA%A1nh_%C4%91%E1%BA%A7u_m%C3%B9a",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=206673",
+    "source_revision_id": 206673,
+    "source_quality": "Community transcription; not independently collated against a printed edition.",
+    "synopsis_origin": "Written for this sample dataset; not copied from source descriptions.",
+    "attribution": "Gió lạnh đầu mùa — Thạch Lam. Bản chép: Wikisource tiếng Việt và những người đóng góp. Nguồn: https://vi.wikisource.org/w/index.php?oldid=206673.",
+    "rights": {
+      "original_work": "Historical original text; source public-domain tags and author dates recorded in sources.json.",
+      "transcription_license": "CC BY-SA 4.0 where applicable; underlying public-domain rights are unaffected.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "char_count": 8351,
+    "utf8_bytes": 11041,
+    "paragraph_count": 77
+  },
+  {
+    "id": "duoi-bong-hoang-lan",
+    "title": "Dưới bóng hoàng lan",
+    "author": "Thạch Lam",
+    "language": "vi",
+    "publication_year": null,
+    "genre": [
+      "Truyện ngắn",
+      "Văn học Việt Nam"
+    ],
+    "synopsis": "Thanh trở về ngôi nhà của bà và gặp lại những ký ức dịu nhẹ cùng người bạn thuở nhỏ.",
+    "cover_url": null,
+    "status": "COMPLETED",
+    "access_policy": "PUBLIC",
+    "coin_price": 0,
+    "canonical_chapter_count": 1,
+    "demo_section_count": 5,
+    "source_url": "https://vi.wikisource.org/wiki/D%C6%B0%E1%BB%9Bi_b%C3%B3ng_ho%C3%A0ng_lan",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=205716",
+    "source_revision_id": 205716,
+    "source_quality": "Community transcription; not independently collated against a printed edition.",
+    "synopsis_origin": "Written for this sample dataset; not copied from source descriptions.",
+    "attribution": "Dưới bóng hoàng lan — Thạch Lam. Bản chép: Wikisource tiếng Việt và những người đóng góp. Nguồn: https://vi.wikisource.org/w/index.php?oldid=205716.",
+    "rights": {
+      "original_work": "Historical original text; source public-domain tags and author dates recorded in sources.json.",
+      "transcription_license": "CC BY-SA 4.0 where applicable; underlying public-domain rights are unaffected.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "char_count": 9334,
+    "utf8_bytes": 12042,
+    "paragraph_count": 74
+  },
+  {
+    "id": "nha-me-le",
+    "title": "Nhà mẹ Lê",
+    "author": "Thạch Lam",
+    "language": "vi",
+    "publication_year": null,
+    "genre": [
+      "Truyện ngắn",
+      "Văn học Việt Nam"
+    ],
+    "synopsis": "Cuộc sống của mẹ Lê cùng đàn con ở phố chợ nghèo, giữa đói rét và sự bất trắc.",
+    "cover_url": null,
+    "status": "COMPLETED",
+    "access_policy": "PUBLIC",
+    "coin_price": 0,
+    "canonical_chapter_count": 1,
+    "demo_section_count": 5,
+    "source_url": "https://vi.wikisource.org/wiki/Nh%C3%A0_m%E1%BA%B9_L%C3%AA",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=203168",
+    "source_revision_id": 203168,
+    "source_quality": "Community transcription; not independently collated against a printed edition.",
+    "synopsis_origin": "Written for this sample dataset; not copied from source descriptions.",
+    "attribution": "Nhà mẹ Lê — Thạch Lam. Bản chép: Wikisource tiếng Việt và những người đóng góp. Nguồn: https://vi.wikisource.org/w/index.php?oldid=203168.",
+    "rights": {
+      "original_work": "Historical original text; source public-domain tags and author dates recorded in sources.json.",
+      "transcription_license": "CC BY-SA 4.0 where applicable; underlying public-domain rights are unaffected.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "char_count": 9740,
+    "utf8_bytes": 12858,
+    "paragraph_count": 37
+  },
+  {
+    "id": "song-chet-mac-bay",
+    "title": "Sống chết mặc bay",
+    "author": "Phạm Duy Tốn",
+    "language": "vi",
+    "publication_year": 1918,
+    "genre": [
+      "Truyện ngắn",
+      "Văn học Việt Nam"
+    ],
+    "synopsis": "Cảnh người dân chống đê trong đêm mưa được đặt cạnh cuộc đánh bài của viên quan.",
+    "cover_url": null,
+    "status": "COMPLETED",
+    "access_policy": "PUBLIC",
+    "coin_price": 0,
+    "canonical_chapter_count": 1,
+    "demo_section_count": 5,
+    "source_url": "https://vi.wikisource.org/wiki/S%E1%BB%91ng_ch%E1%BA%BFt_m%E1%BA%B7c_bay",
+    "source_revision_url": "https://vi.wikisource.org/w/index.php?oldid=203701",
+    "source_revision_id": 203701,
+    "source_quality": "Community transcription; not independently collated against a printed edition.",
+    "synopsis_origin": "Written for this sample dataset; not copied from source descriptions.",
+    "attribution": "Sống chết mặc bay — Phạm Duy Tốn. Bản chép: Wikisource tiếng Việt và những người đóng góp. Nguồn: https://vi.wikisource.org/w/index.php?oldid=203701.",
+    "rights": {
+      "original_work": "Historical original text; source public-domain tags and author dates recorded in sources.json.",
+      "transcription_license": "CC BY-SA 4.0 where applicable; underlying public-domain rights are unaffected.",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "char_count": 5938,
+    "utf8_bytes": 7784,
+    "paragraph_count": 42
+  }
+]

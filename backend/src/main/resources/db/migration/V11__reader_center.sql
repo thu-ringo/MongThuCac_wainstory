@@ -1,0 +1,13 @@
+CREATE TABLE notification_reads (
+ user_id UUID NOT NULL REFERENCES app_users(id), event_key VARCHAR(180) NOT NULL,
+ read_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id,event_key)
+);
+CREATE TABLE favorite_stories (
+ user_id UUID NOT NULL REFERENCES app_users(id), story_id UUID NOT NULL REFERENCES stories(id),
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id,story_id)
+);
+CREATE TABLE support_tickets (
+ id UUID PRIMARY KEY, user_id UUID NOT NULL REFERENCES app_users(id),
+ subject VARCHAR(180) NOT NULL, body VARCHAR(1000) NOT NULL, category VARCHAR(40) NOT NULL,
+ status VARCHAR(30) NOT NULL DEFAULT 'OPEN', created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

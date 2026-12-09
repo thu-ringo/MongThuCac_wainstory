@@ -1,0 +1,5 @@
+CREATE TABLE login_limits (
+ key_hash VARCHAR(64) PRIMARY KEY,
+ window_start TIMESTAMP WITH TIME ZONE NOT NULL,
+ attempts INTEGER NOT NULL
+);

@@ -1,0 +1,1 @@
+ALTER TABLE stories ADD COLUMN search_text VARCHAR(500);

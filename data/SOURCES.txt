@@ -1,0 +1,122 @@
+DU LIEU TRUYEN TIENG VIET VA API MAU
+Ngày thu thập: 08/12/2026. Mục đích: seed dữ liệu và thử giao diện đọc.
+
+1. Bộ dữ liệu
+
+Có toàn văn năm truyện ngắn tiếng Việt, không chỉ tóm tắt:
+- Hai đứa trẻ — Thạch Lam.
+- Gió lạnh đầu mùa — Thạch Lam.
+- Dưới bóng hoàng lan — Thạch Lam.
+- Nhà mẹ Lê — Thạch Lam.
+- Sống chết mặc bay — Phạm Duy Tốn.
+
+data/stories.json: metadata, tác giả, mô tả tự viết, nguồn và quyền sử dụng.
+data/chapters.json: mỗi truyện có một mục Toàn văn, giữ tính chất truyện ngắn
+không chia chương. Có blocks, content_text, content_html và chú thích.
+data/demo_sections.json: mỗi truyện chia thành đúng năm phần đọc ở ranh giới
+đoạn văn để thử phân trang/chuyển phần. Đây KHÔNG phải năm chương gốc.
+data/sources.json: URL, mã revision, ngày lấy, checksum, ghi công, giấy phép
+và các thay đổi xử lý.
+source_snapshots/: phản hồi API Wikisource gốc dùng để truy xuất nguồn.
+
+Không có ảnh bìa thương mại. cover_url là null; bạn dùng bìa tự thiết kế.
+Số từ được ghi là whitespace_token_count: số token tách bằng khoảng trắng,
+không được hiểu là đếm từ tiếng Việt bằng phân tích ngôn ngữ.
+
+2. Chạy API mẫu
+
+Cần Python 3.10 trở lên; server.py chỉ dùng thư viện chuẩn, không cần pip.
+Mở terminal trong thư mục chứa server.py sau khi giải nén.
+
+  python server.py
+
+Mặc định lắng nghe 127.0.0.1:8081, phục vụ năm mục Toàn văn.
+Để thử mỗi truyện có năm phần đọc, dừng bằng Ctrl+C rồi chạy:
+
+  python server.py --demo-sections
+
+Nếu dùng Windows Python Launcher, có thể thay python bằng py.
+Nếu cổng 8081 đang bận, thêm --port 8082 và đổi URL frontend tương ứng.
+Không cần Internet khi chạy server; dữ liệu đã nằm trong gói tải về.
+
+3. Endpoint
+
+GET http://127.0.0.1:8081/health
+GET http://127.0.0.1:8081/api/v1/stories
+GET http://127.0.0.1:8081/api/v1/stories?q=gio%20lanh
+GET http://127.0.0.1:8081/api/v1/stories/hai-dua-tre
+GET http://127.0.0.1:8081/api/v1/stories/hai-dua-tre/chapters
+GET http://127.0.0.1:8081/api/v1/chapters/hai-dua-tre-full/content
+GET http://127.0.0.1:8081/api/v1/sources
+
+Trong chế độ --demo-sections, ID nội dung là:
+  hai-dua-tre-part-01 ... hai-dua-tre-part-05
+Ví dụ:
+GET http://127.0.0.1:8081/api/v1/chapters/hai-dua-tre-part-01/content
+
+GET /stories hỗ trợ page và limit (1..50), tìm có dấu/không dấu theo tên và
+tác giả. Response danh sách có {data,page,limit,total}; chi tiết {data}.
+Content response có data.content_text, data.content_html, data.blocks.
+Danh sách chương chỉ trả metadata, không trả toàn văn cùng lúc.
+
+4. Gọi từ React hoặc Next.js ở phía client
+
+  const response = await fetch('http://127.0.0.1:8081/api/v1/stories');
+  if (!response.ok) throw new Error('Không tải được truyện');
+  const { data } = await response.json();
+
+API cho CORS các origin phát triển localhost hoặc 127.0.0.1 ở cổng 3000
+và 5173. Origin khác cần thêm vào allowed_origins trong server.py.
+Đây là API chỉ đọc công khai để thử dữ liệu; chưa có đăng nhập, ví xu,
+thanh toán, mở khóa, ghi chú server hoặc bảo vệ nội dung tính phí.
+Không triển khai trực tiếp server mẫu này thành backend production.
+
+5. Import vào backend chính
+
+Không cần dùng Python server nếu project đã có backend. Import stories.json
+vào bảng stories; chapters.json vào chapters/chapter_revisions. Trường id
+trong gói là slug dễ đọc; có thể ánh xạ sang UUID khi seed và giữ source ID.
+Nếu dùng demo_sections.json thay chapters.json, giữ division_type và nhãn
+Phần đọc. Không import cả hai bộ như các chương nối tiếp của cùng một truyện.
+
+Giữ nguyên thứ tự blocks và block.id để thử highlight/ghi chú. HTML trong
+gói chỉ được tạo bằng escape văn bản và thẻ p/br; dữ liệu do người dùng
+nhập về sau vẫn cần pipeline kiểm tra/làm sạch riêng trong backend.
+
+6. Nguồn, ghi công và chất lượng
+
+Nguồn văn bản là Wikisource tiếng Việt; xem source_revision_url để mở đúng
+bản đã lấy, source_url để xem trang hiện tại. Phần giới thiệu ngắn trong
+metadata được viết cho gói dữ liệu này, không lấy từ lời giới thiệu NXB.
+
+Các trang nguồn/tiểu sử tác giả có thông tin phạm vi công cộng; bộ gói giữ
+nguyên nhãn nguồn và năm mất tác giả trong sources.json. Bản chép, chú thích
+và đóng góp cộng đồng được ghi công theo điều khoản Wikisource áp dụng:
+  https://creativecommons.org/licenses/by-sa/4.0/
+Giấy phép này không làm mất quyền đối với phần tác phẩm gốc đã ở phạm vi
+công cộng. Khi chia sẻ lại bản dữ liệu có sửa đổi, giữ nguồn, ghi rõ thay đổi
+và tuân thủ điều khoản tương ứng; không tuyên bố tự sở hữu các truyện.
+
+Gợi ý hiển thị cuối trang đọc:
+  [Tên truyện] — [Tác giả]. Bản chép: Wikisource tiếng Việt và những người
+  đóng góp. Nguồn: [source_revision_url]. Chuẩn hóa đoạn văn cho bản demo;
+  giấy phép đóng góp áp dụng: CC BY-SA 4.0.
+
+Các bản chép cộng đồng chưa được gói dữ liệu này đối chiếu độc lập từng câu
+với bản in; có thể có lỗi chính tả hoặc dị bản. Không tự sửa lỗi văn học khi
+chuẩn hóa. Chỉ chuẩn hóa khoảng trắng/Unicode và tách đoạn; giữ chú thích.
+
+Tất cả dữ liệu mẫu mặc định PUBLIC, 0 xu. Bộ truyện này phù hợp thử reader,
+thư viện và tìm kiếm. Thử thu xu bằng nội dung nhóm tự viết hoặc được tác giả
+cho phép rõ; các phần chia cho demo không tạo ra quyền tác giả mới đối với
+nội dung nguồn. Không gọi các phần này là chương nguyên bản của tác giả.
+
+7. Kiểm tra đã thực hiện
+
+Đã kiểm tra đủ 5 truyện, toàn văn không rỗng, 25 phần demo có đủ mọi block
+theo đúng thứ tự, metadata không kèm body, Unicode UTF-8, checksum và các
+endpoint cơ bản. Gói có mã test_api.py để chạy lại bằng:
+  python test_api.py
+
+License cho mã server.py và test_api.py: bạn có thể dùng, sửa và tích hợp
+vào project của mình. Điều kiện của nội dung truyện vẫn theo mục 6.
