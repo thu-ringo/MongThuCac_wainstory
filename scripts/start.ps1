@@ -5,7 +5,7 @@ $cacheRoot=Join-Path $projectRoot '.cache'
 New-Item -ItemType Directory -Force -Path $cacheRoot | Out-Null
 Set-Location -LiteralPath $projectRoot
 $secretFile=Join-Path $projectRoot '.env.local'
-if(Test-Path -LiteralPath $secretFile){foreach($line in Get-Content -LiteralPath $secretFile){if($line -match '^\s*((?:AI_|MAIL_|OTP_|DATABASE_|APP_|DEMO_|PAYMENT_)[A-Z0-9_]+)\s*=(.*)$'){$setting=$Matches[1];$value=$Matches[2].Trim().Trim('"').Trim("'");if($value){[Environment]::SetEnvironmentVariable($setting,$value,'Process')}}}}
+if(Test-Path -LiteralPath $secretFile){foreach($line in Get-Content -LiteralPath $secretFile){if($line -match '^\s*((?:AI_|MAIL_|OTP_|DATABASE_|APP_|DEMO_|PAYMENT_|PAYOUT_)[A-Z0-9_]+)\s*=(.*)$'){$setting=$Matches[1];$value=$Matches[2].Trim().Trim('"').Trim("'");if($value){[Environment]::SetEnvironmentVariable($setting,$value,'Process')}}}}
 foreach($port in @(3000,8090)) {
   if(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { throw "Port $port is already in use. Run stop.cmd for this project or close the conflicting application, then retry." }
 }

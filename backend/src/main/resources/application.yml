@@ -31,6 +31,8 @@ spring:
       max-file-size: 5MB
       max-request-size: 6MB
   jackson:
+    deserialization:
+      accept-float-as-int: false
     serialization:
       write-dates-as-timestamps: false
 management:
@@ -55,6 +57,8 @@ app:
   otp-secret: ${OTP_SECRET:local-development-otp-secret-change-before-deploy}
   demo: ${APP_DEMO:true}
   storage-path: ${STORAGE_PATH:./runtime/covers}
+  payout-mode: ${PAYOUT_MODE:DISABLED}
+  payout-key: ${PAYOUT_ENCRYPTION_KEY:}
   payment-mode: ${PAYMENT_MODE:MOCK}
   sepay:
     webhook-key: ${PAYMENT_SEPAY_WEBHOOK_KEY:}

@@ -5,7 +5,9 @@ if(!(Test-Path -LiteralPath $recordPath)){Write-Host 'No launcher process record
 $records=Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
 foreach($record in $records){
  $process=Get-Process -Id $record.id -ErrorAction SilentlyContinue
- if(!$process -or $process.StartTime.ToUniversalTime().ToString('O') -ne $record.started){continue}
+ if(!$process){continue}
+ $recordStart=if($record.started -is [datetime]){$record.started.ToUniversalTime()}else{[datetime]::Parse([string]$record.started).ToUniversalTime()}
+ if([Math]::Abs(($process.StartTime.ToUniversalTime()-$recordStart).TotalSeconds) -gt 1){continue}
  $owned=Get-CimInstance Win32_Process -Filter "ProcessId=$($record.id)"
  if(!$owned.CommandLine -or !$owned.CommandLine.Contains($projectRoot)){Write-Warning "Skipped process $($record.id): ownership could not be verified.";continue}
  $tree=Get-CimInstance Win32_Process
