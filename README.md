@@ -33,7 +33,15 @@ Website đọc và sáng tác truyện với giao diện tím – vàng – gi�
 | AI | Chat riêng, tìm embeddings và trợ lý OpenAI; cần key/model và consent. Từ khóa vẫn hoạt động khi AI tắt. |
 | Nhạc/tracking | Ba không gian ambient Web Audio, chọn/bật/tắt/âm lượng; tracking có đồng ý, thời gian đọc/cá nhân hóa. |
 
-Trạng thái và giới hạn: [FEATURES.md](docs/FEATURES.md). OAuth Google/Facebook/Apple, lịch tự đăng chương, chia doanh thu và hoàn tiền thật chưa hoàn thiện. Các nút/mẫu giao diện không đồng nghĩa tích hợp dịch vụ ngoài đã hoạt động.
+Trạng thái và giới hạn: [FEATURES.md](docs/FEATURES.md). Đã có thu nhập 70/30 và luồng rút tối thiểu 50 xu, duyệt/đối soát thủ công ở DEMO; xem [WITHDRAWALS.md](docs/WITHDRAWALS.md). OAuth Google/Facebook/Apple, lịch tự đăng chương, chi ngân hàng thật và hoàn tiền chưa hoàn thiện. Các nút/mẫu giao diện không đồng nghĩa tích hợp dịch vụ ngoài đã hoạt động.
+
+## Mốc giao diện nhánh front-end — 10/12/2026
+
+- Giao diện tím/vàng đồng bộ; đăng nhập/đăng ký vừa viewport, hộp sửa hồ sơ cuộn bên trong viền.
+- Tiêu đề Viết truyện/Bảng xếp hạng đồng nhất font và khoảng cách; bình luận tự giãn theo nội dung.
+- Hộp nhạc và chat chung kích thước/vị trí trên nút nhạc. Trang đọc đã bỏ hai công cụ AI và ghi chú cá nhân; hộp AI chung vẫn có ở các trang khác.
+- Mã API ghi chú và dữ liệu cũ vẫn được giữ; highlight/feedback của quản trị khi duyệt bản thảo là chức năng riêng.
+- Luồng rút tiền và giới hạn dịch vụ thật được ghi rõ trong tài liệu bên dưới.
 
 ## Công nghệ và cấu trúc
 
@@ -90,7 +98,7 @@ Không cần MariaDB cho bản source này.
 ## 2. Chạy nhanh trên Windows — khuyến nghị
 
 ```powershell
-git clone https://github.com/thu-ringo/KLTN_MongThuCac.git
+git clone --branch front-end https://github.com/thu-ringo/KLTN_MongThuCac.git
 cd KLTN_MongThuCac
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-config.ps1
 .\start.cmd
@@ -288,6 +296,8 @@ Năm truyện: **Hai đứa trẻ, Gió lạnh đầu mùa, Dưới bóng hoàng
 
 Nguồn văn bản/ghi công: [sources.json](data/sources.json), [SOURCES.txt](data/SOURCES.txt). Bìa: [cover-sources.json](data/cover-sources.json). Không mặc nhiên có quyền thương mại đối với ảnh bìa/tài sản minh họa; cần rà soát trước khi phát hành. Không crawl truyện thương mại vào repo.
 
+- [Thu nhập tác giả và rút tiền](docs/WITHDRAWALS.md)
+- [Sơ đồ use case và actor](docs/BA/use-cases/Use_Case_Mong_Thu_Cac.html)
 - [Trạng thái tính năng](docs/FEATURES.md)
 - [Kiến trúc](docs/ARCHITECTURE.md)
 - [API](docs/API.md)

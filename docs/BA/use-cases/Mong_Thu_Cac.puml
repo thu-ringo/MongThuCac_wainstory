@@ -1,0 +1,137 @@
+@startuml actors
+left to right direction
+skinparam defaultFontName Arial
+skinparam actorStyle awesome
+actor "Người truy cập" as Visitor
+actor "Thành viên / Độc giả" as Reader
+actor "Tác giả" as Author
+actor "Quản trị viên" as Admin
+Visitor <|-- Reader
+Reader <|-- Author
+Reader <|-- Admin
+note right of Admin
+Không kế thừa Tác giả.
+Không có Phòng sáng tác.
+end note
+@enduml
+
+@startuml reading
+left to right direction
+actor "Người truy cập" as Visitor
+actor "Độc giả" as Reader
+actor "Gmail SMTP" as Mail
+actor SePay
+actor OpenAI
+Visitor <|-- Reader
+rectangle "Mộng Thư Các / Đọc truyện" {
+usecase "Khám phá, tìm kiếm và xếp hạng" as Browse
+usecase "Xem bìa 3D và giới thiệu" as Cover
+usecase "Đọc thử 3 chương" as Preview
+usecase "Bật/tắt nhạc" as Music
+usecase "Đăng ký tài khoản" as Register
+usecase "Xác thực OTP email" as OTP
+usecase "Đọc chương" as Read
+usecase "Kiểm tra quyền đọc" as Entitlement
+usecase "Mở khóa chương trả xu" as Unlock
+usecase "Trừ xu, cấp quyền và ghi sổ" as Debit
+usecase "Nạp xu qua QR" as Topup
+usecase "Xác nhận giao dịch ngân hàng" as Webhook
+usecase "Quản lý tủ sách và lịch sử" as Library
+usecase "Hồ sơ, avatar và sở thích" as Profile
+usecase "Bình luận, đánh giá và ghi chú" as Notes
+usecase "Chat AI" as Chat
+usecase "Kiểm tra đồng ý và ngữ cảnh có quyền" as Consent
+usecase "Thông báo và hỗ trợ" as Support
+}
+Visitor -- Browse
+Visitor -- Cover
+Visitor -- Preview
+Visitor -- Music
+Visitor -- Register
+Register .> OTP : <<include>>
+Mail -- OTP
+Reader -- Read
+Reader -- Unlock
+Reader -- Topup
+Reader -- Library
+Reader -- Profile
+Reader -- Notes
+Reader -- Chat
+Reader -- Support
+Read .> Entitlement : <<include>>
+Unlock .> Read : <<extend>>
+[chương có giá, chưa mua]
+Unlock .> Debit : <<include>>
+Topup .> Webhook : <<include>>
+SePay -- Webhook
+Chat .> Consent : <<include>>
+OpenAI -- Chat
+@enduml
+
+@startuml publishing
+left to right direction
+actor "Tác giả" as Author
+actor "Quản trị nội dung" as Reviewer
+rectangle "Mộng Thư Các / Sáng tác" {
+usecase "Quản lý tác phẩm, bìa và nhân vật" as Works
+usecase "Soạn / sửa bản nháp" as Write
+usecase "Lưu nháp có version" as Save
+usecase "Lưu thủ công" as ManualSave
+usecase "Gửi chương để duyệt" as Submit
+usecase "Chụp snapshot bất biến" as Snapshot
+usecase "Duyệt chương" as Review
+usecase "Highlight và nhận xét" as Feedback
+usecase "Công bố bản đã duyệt" as Publish
+usecase "Xem phản hồi, sửa và gửi lại" as Revise
+usecase "Quản lý truyện, taxonomy, người dùng và quyền" as Manage
+}
+Author -- Works
+Author -- Write
+Author -- Submit
+Author -- Revise
+Write .> Save : <<include>>
+ManualSave .> Write : <<extend>>
+[bấm Lưu nháp]
+Submit .> Snapshot : <<include>>
+Reviewer -- Review
+Reviewer -- Feedback
+Reviewer -- Manage
+Feedback .> Review : <<extend>>
+[cần góp ý]
+Publish .> Review : <<extend>>
+[đồng ý duyệt]
+@enduml
+
+@startuml withdrawals
+left to right direction
+actor "Tác giả" as Author
+actor "Quản trị tài chính" as Finance
+rectangle "Mộng Thư Các / Thu nhập" {
+usecase "Xem thu nhập và lịch sử" as Income
+usecase "Quản lý ngân hàng nhận tiền" as Bank
+usecase "Xác minh ngân hàng" as Verify
+usecase "Gửi yêu cầu rút" as Request
+usecase "Kiểm tra điều kiện và giữ tiền" as Reserve
+usecase "Hủy yêu cầu chưa chi" as Cancel
+usecase "Duyệt yêu cầu" as Approve
+usecase "Ghi nhận chi trả và đối soát" as Payout
+usecase "Kiểm tra chứng từ, tiền và mã ngân hàng" as Reconcile
+usecase "Mở hồ sơ tra soát" as Case
+}
+Author -- Income
+Author -- Bank
+Author -- Request
+Author -- Cancel
+Finance -- Verify
+Finance -- Approve
+Finance -- Payout
+Request .> Reserve : <<include>>
+Payout .> Reconcile : <<include>>
+Case .> Payout : <<extend>>
+[không khớp / chưa rõ kết quả]
+note bottom of Payout
+Chuyển khoản thủ công ngoài website.
+Chỉ PAID sau đối soát thành công.
+Không rút xu của độc giả.
+end note
+@enduml

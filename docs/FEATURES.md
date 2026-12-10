@@ -1,8 +1,15 @@
 # Trạng thái chức năng — Mộng Thư Các
 
-Cập nhật 09/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa phải dịch vụ vận hành công khai. Khi khác biệt, trạng thái này thay thế các ghi chép cũ.
+Cập nhật 10/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa phải dịch vụ vận hành công khai. Khi khác biệt, trạng thái này thay thế các ghi chép cũ.
+
+## Điều chỉnh giao diện mới nhất
+
+- Đã bỏ công cụ AI và ghi chú cá nhân khỏi trang đọc theo yêu cầu. API/dữ liệu ghi chú cũ còn được giữ để tương thích; phản hồi highlight khi duyệt bản thảo vẫn là chức năng riêng.
+- Bình luận tự giãn khi nhập/xóa, không có tay nắm resize; hai dòng mô tả banner dùng chung kiểu chữ và khoảng cách.
 
 ## Đã có
+
+- Thu nhập tác giả theo mua chương 70/30, journal VNĐ, nguồn xu DEMO/LIVE; rút tối thiểu 50 xu = 50.000đ, ngân hàng mã hóa, xác thực lại, duyệt/chi thủ công/chứng từ/đối soát và xử lý thất bại. Local DEMO, chưa chi ngân hàng thật. Chi tiết [WITHDRAWALS.md](WITHDRAWALS.md).
 
 - Trang chủ gộp Khám phá, tìm/lọc/sắp xếp, grid/list, phân trang giữa; banner và kệ chuyển 3 giây, tôn trọng reduced motion/hover/focus/tab ẩn; xếp hạng tuần/tháng/tất cả lấy dữ liệu.
 - Đăng ký OTP email, session HttpOnly, CSRF, BCrypt, giới hạn thử đăng nhập/OTP.
@@ -32,7 +39,7 @@ Cập nhật 09/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa
 - OAuth Google/Facebook/Apple; nút giao diện chưa đăng nhập thật.
 - Lịch tự công bố, phân tập/quyển theo mẫu mới, ảnh minh họa trong nội dung chương, feed cộng đồng và báo cáo vi phạm đầy đủ.
 - Quy trình quên/đổi mật khẩu qua email hoàn chỉnh; thích/trả lời/đính ảnh bình luận.
-- Đối soát/hoàn tiền thật, trả doanh thu tác giả; Redis/session phân tán, CDN/object storage/monitoring và đo tải lớn.
+- Kiểm chứng chi trả với ngân hàng thật, hoàn tiền/reversal sau chi, MFA và RBAC tài chính riêng; Redis/session phân tán, CDN/object storage/monitoring và đo tải lớn.
 - Corpus truyện được cấp quyền đủ lớn. Embeddings hiện cosine scan tối đa 100 truyện công bố, chưa ANN quy mô lớn.
 - Bình luận hiện trả 50 dòng mới nhất kèm tổng; chưa phân trang để đọc các bình luận cũ.
 
