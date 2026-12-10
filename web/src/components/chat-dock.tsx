@@ -1,5 +1,5 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { MessageCircle, X } from 'lucide-react';
 import { AiAssistant } from './ai-assistant';
@@ -8,12 +8,26 @@ export function ChatDock() {
   const path = usePathname();
   const { user } = useAuth();
   const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const switchPanel = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === 'music') dialog.current?.close();
+    };
+    window.addEventListener('mtc:widget-open', switchPanel);
+    return () => window.removeEventListener('mtc:widget-open', switchPanel);
+  }, []);
+  useEffect(() => {
+    dialog.current?.close();
+  }, [path]);
   if (path.startsWith('/doc/')) return null;
   return (
     <>
       <button
-        className="chat-launch" aria-label="Mở trợ lý AI"
-        onClick={() => dialog.current?.showModal()}
+        className="chat-launch"
+        aria-label="Mở trợ lý AI"
+        onClick={() => {
+          window.dispatchEvent(new CustomEvent('mtc:widget-open', { detail: 'chat' }));
+          dialog.current?.showModal();
+        }}
         aria-haspopup="dialog"
       >
         <MessageCircle size={30} />

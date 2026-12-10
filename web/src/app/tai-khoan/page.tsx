@@ -155,7 +155,12 @@ function Profile() {
               </button>
             </header>
 
-            <form onSubmit={save} className={'profile-layout profile-tab-' + editTab}>
+            <form
+              onSubmit={save}
+              className={'profile-layout profile-tab-' + editTab}
+              tabIndex={0}
+              aria-label="Thông tin chỉnh sửa hồ sơ"
+            >
               <aside className="profile-identity panel">
                 <nav className="profile-modal-tabs">
                   {[
@@ -233,7 +238,6 @@ function Profile() {
                   <Camera size={15} />
                   Chọn ảnh từ thiết bị
                 </button>
-                <p className="small muted">JPEG hoặc PNG. Bạn có thể cắt ảnh trước khi lưu.</p>
                 <div className="profile-shortcuts">
                   <Link href="/thu-vien">Thư viện của tôi ↗</Link>
                   <Link href="/studio">Góc sáng tác ↗</Link>
@@ -284,7 +288,6 @@ function Profile() {
                     <div className="field">
                       <label htmlFor="profile-email">Email</label>
                       <input id="profile-email" value={settings.user.email} readOnly type="email" />
-                      <small className="muted">Email gắn với tài khoản đã xác thực.</small>
                     </div>
                     <div className="field">
                       <label htmlFor="profile-location">Nơi ở (không bắt buộc)</label>
@@ -314,10 +317,6 @@ function Profile() {
                     <Heart size={19} />
                     <h2>Gu đọc của bạn</h2>
                   </div>
-                  <p className="small">
-                    Chọn những thể loại bạn thích. Mộng Thư Các kết hợp lựa chọn này và lịch sử đọc
-                    được bạn cho phép để sắp xếp gợi ý.
-                  </p>
                   <div className="interest-options">
                     {genres.map((genre) => (
                       <label className={interests.includes(genre) ? 'selected' : ''} key={genre}>
@@ -331,10 +330,6 @@ function Profile() {
                       </label>
                     ))}
                   </div>
-                  <p className="small muted">
-                    Bạn có thể đổi sở thích bất cứ lúc nào. Không bắt buộc bật thống kê hành vi để
-                    dùng sở thích đã chọn.
-                  </p>
                 </section>
                 {error && (
                   <div className="error-message" role="alert">
@@ -440,9 +435,6 @@ function Profile() {
                   >
                     Hủy
                   </button>
-                  <span className="small muted">
-                    Hồ sơ và sở thích chỉ được cập nhật khi bạn lưu.
-                  </span>
                   <button className="button" disabled={busy}>
                     <Save size={16} />
                     {busy ? 'Đang lưu…' : 'Lưu thay đổi'}

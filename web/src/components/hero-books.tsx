@@ -1,7 +1,8 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, MousePointer2, BookOpen } from 'lucide-react';
+import { ArrowUpRight, MousePointer2 } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { BookPreview } from './book-preview';
 export function HeroBooks({ stories }: { stories: Story[] }) {

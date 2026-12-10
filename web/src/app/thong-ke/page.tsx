@@ -1,7 +1,8 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { BarChart3, Clock3, BookOpen, Coins, Eye } from 'lucide-react';
+import { BarChart3, Clock3, Coins, Eye } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { api } from '@/lib/api';
 type Row = {

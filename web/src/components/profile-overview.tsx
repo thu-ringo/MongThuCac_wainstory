@@ -1,7 +1,8 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Feather, Library, Heart, UserRound, MapPin, Mail, PenLine } from 'lucide-react';
+import { Library, Heart, UserRound, MapPin, Mail, PenLine } from 'lucide-react';
 import { api } from '@/lib/api';
 import type { Story, User } from '@/lib/types';
 export function ProfileOverview({

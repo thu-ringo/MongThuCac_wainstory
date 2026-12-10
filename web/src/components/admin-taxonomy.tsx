@@ -1,6 +1,7 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import { useEffect, useState } from 'react';
-import { Tags, BookOpen, Plus, Save, Heart, Feather, Moon } from 'lucide-react';
+import { Tags, Plus, Save, Heart, Moon } from 'lucide-react';
 import { api, post } from '@/lib/api';
 type Entry = {
   id: string;

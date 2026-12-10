@@ -1,4 +1,5 @@
 'use client';
+import { AutoTextarea } from './auto-textarea';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { MessageCircle, Send, UserRound } from 'lucide-react';
@@ -58,7 +59,7 @@ export function StoryComments({ storyId }: { storyId: string }) {
             {user.avatarUrl ? <img src={user.avatarUrl} alt="" /> : <UserRound size={22} />}
           </div>
           <div className="comment-input-row">
-            <textarea
+            <AutoTextarea
               aria-label="Bình luận của bạn"
               value={body}
               onChange={(e) => setBody(e.target.value)}

@@ -20,6 +20,10 @@ import './reader-center.css';
 import './account-pavilion.css';
 import './home-catalog.css';
 import './writing-moon.css';
+import './withdrawal.css';
+import './reading-widgets.css';
+import './icon-system.css';
+import './ui-polish.css';
 export const metadata: Metadata = {
   title: {
     default: 'Mộng Thư Các — Không gian đọc truyện và sáng tác',

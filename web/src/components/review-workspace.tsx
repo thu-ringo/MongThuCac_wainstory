@@ -1,17 +1,8 @@
 'use client';
+import { Feather } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Highlighter,
-  MessageSquareText,
-  Check,
-  Send,
-  Trash2,
-  Feather,
-  ArrowLeft,
-  Save,
-  RefreshCw,
-} from 'lucide-react';
+import { Highlighter, MessageSquareText, Check, Send, Trash2, ArrowLeft, Save, RefreshCw } from 'lucide-react';
 import { useAuth } from './auth-provider';
 import { api, post } from '@/lib/api';
 type Anchor = { blockId: string; start: number; end: number; quote: string };

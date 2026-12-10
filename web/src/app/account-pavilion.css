@@ -394,3 +394,16 @@
     font-size: 20px;
   }
 }
+
+/* One continuous backdrop per account page; banners never restart the image. */
+.account-night.center-night .center-main {
+  background:
+    linear-gradient(110deg, #3d2943df, #493147dc),
+    url('/thu-vien-ke-sach.webp') center top / cover no-repeat;
+  background-color: #423047;
+}
+.account-night.center-night .center-banner {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}

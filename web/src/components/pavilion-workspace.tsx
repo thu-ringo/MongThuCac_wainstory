@@ -1,19 +1,10 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useAuth } from './auth-provider';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { AdminNavigation } from './admin-navigation';
-import {
-  House,
-  BookOpen,
-  Feather,
-  Library,
-  UserRound,
-  ChartNoAxesCombined,
-  Wallet,
-  Settings,
-  Files,
-} from 'lucide-react';
+import { House, Library, UserRound, ChartNoAxesCombined, Wallet, Settings, Files, Menu, X } from 'lucide-react';
 export function PavilionWorkspace({
   kind,
   children,
@@ -24,6 +15,7 @@ export function PavilionWorkspace({
   onEdit?: () => void;
 }) {
   const admin = kind === 'admin';
+  const [navigationOpen, setNavigationOpen] = useState(false);
   const { user } = useAuth();
   const links = admin
     ? [
@@ -45,12 +37,29 @@ export function PavilionWorkspace({
       ];
   return (
     <div className={'pavilion-workspace ' + kind + '-workspace'}>
-      <aside className="workspace-sidebar">
+      <aside className={'workspace-sidebar' + (navigationOpen ? ' navigation-open' : '')}>
         <Link href="/" className="workspace-logo">
           <img src="/moon-wordmark.webp" alt="Mộng Thư Các" width={220} height={48} />
         </Link>
         <p>{admin ? 'Quản trị hệ thống' : 'Trang cá nhân'}</p>
-        <nav aria-label={admin ? 'Điều hướng quản trị' : 'Điều hướng hồ sơ'}>
+        {admin && (
+          <button
+            type="button"
+            className="admin-navigation-toggle"
+            aria-expanded={navigationOpen}
+            aria-controls="admin-workspace-navigation"
+            onClick={() => setNavigationOpen(!navigationOpen)}
+          >
+            {navigationOpen ? <X size={20} /> : <Menu size={20} />}Menu quản trị
+          </button>
+        )}
+        <nav
+          id={admin ? 'admin-workspace-navigation' : undefined}
+          onClick={(event) => {
+            if ((event.target as Element).closest('a')) setNavigationOpen(false);
+          }}
+          aria-label={admin ? 'Điều hướng quản trị' : 'Điều hướng hồ sơ'}
+        >
           {admin ? (
             <Suspense fallback={<span>Đang mở menu…</span>}>
               <AdminNavigation />

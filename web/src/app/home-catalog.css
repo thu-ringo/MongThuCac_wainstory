@@ -89,3 +89,31 @@
     scroll-margin-top: 115px;
   }
 }
+.home-catalog .hot-keywords > h2::before {
+  display: none;
+}
+.home-catalog .discover-ranking .hot-keywords > h2 > svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: #865483;
+}
+.home-catalog .hot-keywords .genre-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.home-catalog .hot-keywords .genre-chips button {
+  justify-content: center;
+  font: 600 12px/1.5 var(--serif);
+  padding: 8px 7px;
+  border: 1px solid #d4b3cf;
+  background: #f4e8f3;
+  color: #74496e;
+  white-space: nowrap;
+}
+.home-catalog .hot-keywords .genre-chips button[aria-pressed='true'] {
+  background: #805579;
+  color: #fff3dc;
+  border-color: #805579;
+}

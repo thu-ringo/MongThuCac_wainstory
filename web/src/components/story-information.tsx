@@ -1,15 +1,7 @@
 'use client';
+import { Feather, BookOpen } from '@/components/pavilion-icons';
 import { useEffect, useState } from 'react';
-import {
-  Feather,
-  UserRound,
-  BookOpen,
-  Star,
-  Bookmark,
-  Share2,
-  Check,
-  UserPlus,
-} from 'lucide-react';
+import { UserRound, Star, Bookmark, Share2, Check, UserPlus } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { api, post } from '@/lib/api';
 import { useAuth } from './auth-provider';

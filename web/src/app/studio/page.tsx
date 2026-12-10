@@ -1,14 +1,13 @@
 'use client';
+import { Feather, BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  Feather,
   Plus,
   ImagePlus,
   X,
   Send,
   Save,
-  BookOpen,
   Settings,
   Eye,
   Check,
@@ -356,7 +355,6 @@ export default function Studio() {
         <div className="empty-state">
           <Feather />
           <h3>Câu chuyện của bạn bắt đầu ở đây</h3>
-          <p>Một tài khoản để vừa là người đọc, vừa là người viết.</p>
           <Link href="/dang-nhap?next=/studio" className="button">
             Đăng nhập để sáng tác
           </Link>

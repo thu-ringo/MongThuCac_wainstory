@@ -1,0 +1,162 @@
+/* A single viewport anchor and size for both reading companions. */
+:root {
+  --reading-widget-width: min(350px, calc(100vw - 24px));
+  --reading-widget-height: min(490px, calc(100dvh - 112px - env(safe-area-inset-bottom, 0px)));
+  --reading-widget-right: 20px;
+  --reading-widget-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+.chat-window,
+.music-widget .music-panel {
+  position: fixed;
+  inset: auto var(--reading-widget-right) var(--reading-widget-bottom) auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--reading-widget-width);
+  max-width: var(--reading-widget-width);
+  height: var(--reading-widget-height);
+  max-height: var(--reading-widget-height);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: auto;
+}
+.chat-window > header,
+.music-widget .music-panel .modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  height: 88px;
+  min-height: 88px;
+  flex: none;
+  margin: 0;
+  padding: 16px 42px 24px;
+  justify-content: center;
+}
+.chat-window > header strong,
+.music-widget .music-panel .modal-top h3 {
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  margin: 0;
+}
+.chat-window > header button,
+.music-widget .music-panel .modal-top > button {
+  top: 12px;
+  right: 9px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: #57384f;
+  color: #fff1df;
+  border: 1px solid #d5b792;
+  border-radius: 50%;
+}
+.chat-window > header button svg,
+.music-widget .music-panel .modal-top > button svg {
+  width: 18px;
+  height: 18px;
+}
+.chat-window .ai-assistant {
+  min-height: 0;
+  padding: 12px 16px 16px;
+}
+.chat-window .chat-fox {
+  width: 62px;
+  height: 68px;
+  margin: 0 10px 8px 0;
+}
+.chat-window .ai-heading h2 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.chat-window .ai-assistant > .button {
+  clear: both;
+  width: 100%;
+  font-size: 13px;
+  padding: 12px;
+}
+.music-widget .music-panel .music-track-list {
+  gap: 6px;
+  margin: 8px 14px 10px;
+}
+.music-widget .music-panel .music-track-list > button {
+  padding: 8px 10px;
+  gap: 10px;
+  min-height: 56px;
+}
+.music-widget .music-panel .track-art {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.music-widget .music-panel .track-art svg {
+  width: 22px;
+  height: 22px;
+}
+.music-widget .music-panel .music-track-list strong {
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.music-widget .music-panel .music-track-list small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.music-widget .music-panel .music-now {
+  margin: 10px 14px;
+  padding: 10px 0;
+  gap: 10px;
+}
+.music-widget .music-panel .music-cover {
+  width: 44px;
+  height: 48px;
+  flex: none;
+}
+.music-widget .music-panel .music-now strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.music-widget .music-panel .music-now small {
+  font-size: 11px;
+}
+.music-widget .music-panel .music-play {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+.music-widget .music-panel .music-skip {
+  margin: 6px 14px;
+  padding: 0;
+  font-size: 12px;
+}
+.music-widget .music-panel .music-volume {
+  margin: 8px 14px 14px;
+  font-size: 11px;
+}
+.music-widget .music-panel .music-volume input {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  :root {
+    --reading-widget-right: 12px;
+  }
+  .chat-window > header strong,
+  .music-widget .music-panel .modal-top h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 350px) {
+  .chat-window > header strong,
+  .music-widget .music-panel .modal-top h3 {
+    font-size: 22px;
+  }
+  .music-widget .music-panel .music-track-list small {
+    font-size: 10px;
+  }
+}

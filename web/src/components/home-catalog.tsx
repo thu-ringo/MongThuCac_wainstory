@@ -1,20 +1,9 @@
 'use client';
+import { BookOpen, Trophy, Feather } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import {
-  Compass,
-  BookOpen,
-  Search,
-  Trophy,
-  Heart,
-  LayoutGrid,
-  List,
-  Feather,
-  ChevronLeft,
-  ChevronRight,
-  Flame,
-} from 'lucide-react';
+import { Compass, Search, Heart, LayoutGrid, List, ChevronLeft, ChevronRight, Flame } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { api } from '@/lib/api';
 import { SearchExperience } from '@/components/search-experience';
@@ -324,20 +313,19 @@ export function HomeCatalog() {
               Xem thêm →
             </Link>
           </section>
-          <section className="ornate-panel">
+          <section className="ornate-panel hot-keywords">
             <h2>
               <Flame />
-              Khám phá thể loại
+              Từ khóa hot
             </h2>
             <div className="genre-chips">
-              {genres.map((g) => (
-                <button key={g} onClick={() => change('genre', g)}>
-                  <span className="home-genre-icon" aria-hidden="true">
-                    {genreIcons[g] || '❖'}
-                  </span>
-                  {g}
-                </button>
-              ))}
+              {['Cổ trang', 'Xuyên không', 'Ngôn tình', 'Kỳ ảo', 'Lãng mạn', 'Phiêu lưu'].map(
+                (g) => (
+                  <button key={g} aria-pressed={genre === g} onClick={() => change('genre', g)}>
+                    #{g}
+                  </button>
+                ),
+              )}
             </div>
           </section>
         </aside>

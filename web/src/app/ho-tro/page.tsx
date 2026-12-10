@@ -1,20 +1,9 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { ReaderCenterShell } from '@/components/reader-center-shell';
 import { useEffect, useState } from 'react';
-import {
-  Headphones,
-  Search,
-  BookOpen,
-  UserRound,
-  Feather,
-  Coins,
-  ShieldCheck,
-  Settings,
-  Send,
-  MessageCircle,
-  HelpCircle,
-} from 'lucide-react';
+import { Headphones, Search, UserRound, Coins, ShieldCheck, Settings, Send, MessageCircle, HelpCircle } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { api, post } from '@/lib/api';
 const categories = [

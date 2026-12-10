@@ -1,23 +1,14 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import {
-  House,
-  BookOpen,
-  Files,
-  Tags,
-  Users,
-  ShieldCheck,
-  Wallet,
-  ShoppingCart,
-  Coins,
-  ChartNoAxesCombined,
-  Settings,
-  ChevronDown,
-  LibraryBig,
-} from 'lucide-react';
+import { useSearchParams, usePathname } from 'next/navigation';
+import { House, Files, Tags, Users, ShieldCheck, Wallet, ShoppingCart, Coins, ChartNoAxesCombined, Settings, ChevronDown, LibraryBig } from 'lucide-react';
 export function AdminNavigation() {
-  const view = useSearchParams().get('view') || 'overview';
+  const params = useSearchParams();
+  const pathname = usePathname();
+  const view = pathname.startsWith('/quan-tri/rut-tien')
+    ? 'withdrawals'
+    : params.get('view') || 'overview';
   const groups = [
     {
       label: 'Quản lý nội dung',
@@ -43,11 +34,16 @@ export function AdminNavigation() {
         ['orders', 'Đơn mua quyền đọc', ShoppingCart],
         ['plans', 'Gói thành viên', BookOpen],
         ['revenue', 'Doanh thu', Coins],
+        ['withdrawals', 'Rút thu nhập tác giả', Wallet],
       ],
     },
   ];
   const item = (id: string, label: string, Icon: typeof House) => (
-    <Link key={id} href={'/quan-tri?view=' + id} aria-current={view === id ? 'page' : undefined}>
+    <Link
+      key={id}
+      href={id === 'withdrawals' ? '/quan-tri/rut-tien' : '/quan-tri?view=' + id}
+      aria-current={view === id ? 'page' : undefined}
+    >
       <Icon size={18} />
       {label}
     </Link>

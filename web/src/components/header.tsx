@@ -1,24 +1,10 @@
 'use client';
+import { Trophy, BookOpen, Feather } from '@/components/pavilion-icons';
 import { AccountMenu } from './account-menu';
 import { CoinIcon } from '@/components/coin-icon';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  House,
-  Trophy,
-  Bell,
-  Headphones,
-  Compass,
-  Search,
-  BookOpen,
-  Coins,
-  Feather,
-  Library,
-  Menu,
-  X,
-  LogOut,
-  ShieldCheck,
-} from 'lucide-react';
+import { House, Bell, Headphones, Compass, Search, Coins, Library, Menu, X, LogOut, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from './auth-provider';
 export function Header() {
@@ -70,12 +56,13 @@ export function Header() {
               Viết truyện
             </Link>
           )}
-          <Link href="/#ke-sach" onClick={() => setOpen(false)}>
-            <BookOpen size={17} />
-            Đọc truyện
-          </Link>
 
-          <Link href="/bang-xep-hang" onClick={() => setOpen(false)}>
+          <Link
+            href="/bang-xep-hang"
+            className={pathname.startsWith('/bang-xep-hang') ? 'active' : ''}
+            aria-current={pathname.startsWith('/bang-xep-hang') ? 'page' : undefined}
+            onClick={() => setOpen(false)}
+          >
             <Trophy size={17} />
             Bảng xếp hạng
           </Link>

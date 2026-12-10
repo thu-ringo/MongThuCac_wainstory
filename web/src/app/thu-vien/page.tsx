@@ -1,20 +1,9 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import {
-  Library,
-  BookOpen,
-  Bookmark,
-  Heart,
-  Clock3,
-  Search,
-  LayoutGrid,
-  List,
-  Play,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { Library, Bookmark, Heart, Clock3, Search, LayoutGrid, List, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { ReaderCenterShell } from '@/components/reader-center-shell';
 import { api } from '@/lib/api';

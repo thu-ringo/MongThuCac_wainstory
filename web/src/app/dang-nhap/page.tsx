@@ -278,7 +278,6 @@ function AuthForm() {
                   <Apple aria-hidden="true" size={27} fill="currentColor" />
                 </button>
               </div>
-              <small className="social-availability">Đăng nhập mạng xã hội sắp ra mắt</small>
               <div className="auth-switch">
                 <span>{register ? 'Đã có tài khoản?' : 'Chưa có tài khoản?'}</span>
                 <button

@@ -1,0 +1,214 @@
+/* Keep decorative paint within the document; short pages end at the footer. */
+body {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body::before {
+  max-height: 100%;
+}
+body > main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.footer {
+  flex: none;
+  margin-bottom: 0;
+}
+.ranking-page > header h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font:
+    600 42px/1.2 'Dancing Script',
+    cursive;
+  margin: 0 0 12px;
+}
+.ranking-page > header h1 > svg {
+  width: 35px;
+  height: 35px;
+  color: #b48240;
+}
+/* Natural size, with a bounded inner viewport on shorter screens. */
+.auth-scene {
+  padding: 18px 14px 24px;
+  align-items: center;
+  min-height: calc(100dvh - 73px);
+}
+.auth-scene .auth-shell {
+  width: min(480px, 100%);
+}
+.auth-scene .auth-panel {
+  padding: 30px 36px;
+  max-height: calc(100dvh - 115px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.auth-scene .auth-panel::-webkit-scrollbar {
+  display: none;
+}
+.auth-scene .form-tabs {
+  height: 42px;
+  min-height: 42px;
+  margin-bottom: 16px;
+  padding: 3px;
+}
+.auth-scene .form-tabs button {
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  padding: 5px 8px;
+  font-size: 17px;
+}
+.auth-scene h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.auth-scene .auth-panel > p {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.auth-scene .field {
+  margin-bottom: 10px;
+}
+.auth-scene .field label {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.auth-scene .field input {
+  height: 42px;
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.auth-scene .auth-password input {
+  padding-right: 42px;
+}
+.auth-scene .auth-password button {
+  width: 32px;
+  height: 32px;
+  top: 5px;
+}
+.auth-scene .field small {
+  font-size: 10px;
+  margin-top: 4px;
+}
+.auth-scene .full-width {
+  min-height: 44px;
+  padding: 8px 20px;
+  font-size: 17px;
+}
+.auth-scene .auth-social-section {
+  margin-top: 0;
+  padding-top: 14px;
+}
+.auth-scene .auth-divider {
+  font-size: 13px;
+}
+.auth-scene .auth-socials {
+  padding: 12px 0 2px;
+  gap: 22px;
+}
+.auth-scene .auth-socials button:disabled {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+}
+.auth-scene .social-google {
+  font-size: 26px;
+}
+.auth-scene .social-facebook {
+  font-size: 30px;
+}
+.auth-scene .social-availability {
+  font-size: 10px;
+}
+.auth-scene .auth-switch {
+  padding-top: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.auth-scene .auth-switch button {
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .auth-scene {
+    min-height: calc(100dvh - 103px);
+    padding: 14px 12px 22px;
+  }
+  .auth-scene .auth-panel {
+    padding: 28px 28px;
+    max-height: calc(100dvh - 145px);
+  }
+  .auth-scene .auth-shell {
+    max-width: 440px;
+  }
+}
+@media (max-width: 360px) {
+  .auth-scene .auth-panel {
+    padding-inline: 23px;
+  }
+  .auth-scene .form-tabs button {
+    font-size: 16px;
+  }
+}
+
+/* Leave clear space between the final action and the ornamental bottom edge. */
+.auth-scene .auth-panel {
+  padding-bottom: 40px;
+}
+.auth-scene .field {
+  margin-bottom: 8px;
+}
+.auth-scene .auth-switch {
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.profile-edit-modal :is(input:not([type='checkbox']):not([type='file']), select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d2b0c2;
+  border-radius: 10px;
+  background: #fffaf7;
+  color: #4d2d49;
+  font: 13px/1.6 var(--sans);
+}
+.profile-edit-modal textarea {
+  min-height: 96px;
+}
+
+/* Both banners share typography and title/subtitle spacing. Colors stay contextual. */
+.moon-writing.studio-workspace .page-header,
+.ranking-page > header {
+  min-height: 105px;
+  padding: 20px 5% 22px !important;
+  text-align: center;
+}
+.moon-writing.studio-workspace .page-header h1,
+.ranking-page > header h1 {
+  margin: 0 0 8px;
+  letter-spacing: 0;
+}
+.moon-writing.studio-workspace .page-header p,
+.ranking-page > header p {
+  font: italic 400 15px/1.6 var(--serif);
+  letter-spacing: 0;
+  text-align: center;
+  margin: 0;
+}
+
+.ranking-page {
+  padding-top: 0;
+}
+.reader-comments .comment-input-row textarea[data-auto-grow] {
+  resize: none;
+  max-height: none;
+  overflow-y: hidden;
+}

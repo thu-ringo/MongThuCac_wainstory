@@ -1,5 +1,6 @@
+import { Trophy, BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
-import { Trophy, BookOpen, Bookmark } from 'lucide-react';
+import { Bookmark } from 'lucide-react';
 import { publicApi } from '@/lib/server';
 import type { Story } from '@/lib/types';
 export const dynamic = 'force-dynamic';
@@ -27,8 +28,9 @@ export default async function Ranking({
   return (
     <div className="ranking-page wrap">
       <header>
-        <Trophy />
-        <h1>Bảng xếp hạng</h1>
+        <h1>
+          <Trophy /> Bảng xếp hạng
+        </h1>
         <p>Những câu chuyện được độc giả tìm đọc và lưu giữ</p>
       </header>
       <nav className="ranking-filters" aria-label="Bộ lọc xếp hạng">
@@ -93,10 +95,6 @@ export default async function Ranking({
           ))}
         </div>
       )}
-      <p className="ranking-method">
-        Lượt đọc tính theo phiên và chương từ thống kê đã được cho phép; lượt lưu tính theo tủ sách.
-        Các truyện bằng điểm được xếp theo lần cập nhật.
-      </p>
     </div>
   );
 }

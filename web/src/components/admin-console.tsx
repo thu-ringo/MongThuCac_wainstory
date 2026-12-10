@@ -1,27 +1,11 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AdminStoryEditor } from './admin-story-editor';
 import { AdminTaxonomy } from './admin-taxonomy';
 import { useSearchParams } from 'next/navigation';
-import {
-  Users,
-  BookOpen,
-  Files,
-  Coins,
-  Feather,
-  Search,
-  ChevronLeft,
-  ChevronRight,
-  ChartNoAxesCombined,
-  ShieldCheck,
-  Download,
-  Settings,
-  Database,
-  ShoppingCart,
-  Tags,
-  Clock3,
-} from 'lucide-react';
+import { Users, Files, Coins, Search, ChevronLeft, ChevronRight, ChartNoAxesCombined, ShieldCheck, Download, Settings, Database, ShoppingCart, Tags, Clock3 } from 'lucide-react';
 import { api } from '@/lib/api';
 type Row = Record<string, string | number | boolean>;
 type Data = {

@@ -1,8 +1,9 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { CoinIcon } from '@/components/coin-icon';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { BookOpen, Bookmark, LockKeyhole, Check } from 'lucide-react';
+import { Bookmark, LockKeyhole, Check } from 'lucide-react';
 import type { Story, Chapter } from '@/lib/types';
 import { api } from '@/lib/api';
 import { useAuth } from './auth-provider';

@@ -2,7 +2,17 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
-import { UserRound, Library, Heart, Clock3, Coins, Settings, Headphones, Bell } from 'lucide-react';
+import {
+  UserRound,
+  Library,
+  Heart,
+  Clock3,
+  Coins,
+  Settings,
+  Headphones,
+  Bell,
+  Wallet,
+} from 'lucide-react';
 import { useAuth } from './auth-provider';
 export function ReaderCenterShell({
   title,
@@ -50,6 +60,7 @@ export function ReaderCenterShell({
 }
 
 function AccountNavigation() {
+  const { user } = useAuth();
   const path = usePathname(),
     params = useSearchParams();
   const [hash, setHash] = useState('');
@@ -81,6 +92,7 @@ function AccountNavigation() {
         [Heart, 'Truyện yêu thích', '/thu-vien?tab=favorites'],
         [Clock3, 'Lịch sử giao dịch', '/vi-xu#lich-su'],
         [Coins, 'Nạp xu', '/vi-xu'],
+        ...(user?.role === 'USER' ? [[Wallet, 'Rút thu nhập', '/rut-tien']] : []),
         [Bell, 'Thông báo', '/thong-bao'],
         [Headphones, 'Hỗ trợ & Liên hệ', '/ho-tro'],
         [Settings, 'Cài đặt tài khoản', '/tai-khoan?edit=1'],

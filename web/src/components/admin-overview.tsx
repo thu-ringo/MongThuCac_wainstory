@@ -1,7 +1,8 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Clock3, Eye, Coins, Feather } from 'lucide-react';
+import { Clock3, Eye, Coins } from 'lucide-react';
 import { api } from '@/lib/api';
 type Row = {
   id: string;

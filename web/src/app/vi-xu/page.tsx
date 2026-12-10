@@ -1,9 +1,10 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { ReaderCenterShell } from '@/components/reader-center-shell';
 import { CoinIcon } from '@/components/coin-icon';
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
-import { Coins, Plus, BookOpen, X, CheckCircle2 } from 'lucide-react';
+import { Coins, Plus, X, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/components/auth-provider';
 import { api, post, money } from '@/lib/api';
 type Pack = { id: string; amountVnd: number; coins: number; label: string };

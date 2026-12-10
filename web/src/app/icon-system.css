@@ -1,0 +1,81 @@
+/* A complete ornament inside its own padded canvas, never a crop from a large frame. */
+.ornate-panel::after,
+.withdraw-aside .withdraw-card::after {
+  width: 82px;
+  height: 56px;
+  top: 6px;
+  right: 7px;
+  background: url('/pavilion-corner.svg') center/contain no-repeat;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.personal-book.ornate-panel::after,
+.stat-card.ornate-panel::after {
+  display: none;
+}
+.center-sidebar::after,
+.admin-workspace .workspace-sidebar::after {
+  background: url('/pavilion-corner.svg') center bottom/140px auto no-repeat;
+  height: 110px;
+  bottom: 18px;
+  mask-image: none;
+}
+.moon-writing .manuscript-title {
+  background: linear-gradient(135deg, #faedf2, #fffaf6 70%);
+  padding: 24px 20px 16px;
+}
+.moon-writing .manuscript-title h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #c2a06e, transparent);
+}
+.music-widget:has(.music-panel) .music-panel {
+  z-index: 80;
+}
+
+/* Only the requested book, quill and trophy symbols use the new artwork. */
+.pavilion-icon {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.moon-writing.studio-workspace .page-header {
+  text-align: center;
+}
+.moon-writing.studio-workspace .page-header h1 {
+  justify-content: center;
+}
+.moon-writing.studio-workspace .page-header p {
+  margin-left: 0;
+  margin-right: 0;
+}
+.ai-assistant textarea[data-auto-grow] {
+  width: 100%;
+  min-height: 72px;
+  line-height: 1.6;
+  resize: none;
+}
+
+/* Keep the scroll viewport inside the profile frame, beneath its fixed header. */
+.profile-edit-modal {
+  overflow: hidden;
+}
+.profile-edit-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.profile-edit-modal > header {
+  flex: none;
+}
+.profile-edit-modal > .profile-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.profile-edit-modal > .profile-layout::-webkit-scrollbar {
+  display: none;
+}

@@ -1,7 +1,9 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, ArrowUpRight, Send, BookOpen } from 'lucide-react';
+import { AutoTextarea } from './auto-textarea';
+import { Sparkles, ArrowUpRight, Send } from 'lucide-react';
 import { api, post } from '@/lib/api';
 import { useAuth } from './auth-provider';
 type Answer = {
@@ -67,7 +69,7 @@ export function AiAssistant({ chapterId }: { chapterId?: string }) {
               Câu hỏi dành cho AI
             </label>
             <div className="chat-compose">
-              <textarea
+              <AutoTextarea
                 id={chapterId ? 'ai-reading-question' : 'ai-discovery-question'}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}

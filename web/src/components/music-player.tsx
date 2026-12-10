@@ -44,6 +44,20 @@ export function MusicPlayer() {
     [volume, setVolume] = useState(0.35),
     [error, setError] = useState('');
   const audio = useRef<AmbientAudio | null>(null);
+  useEffect(() => {
+    const switchPanel = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === 'chat') setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('mtc:widget-open', switchPanel);
+    window.addEventListener('keydown', escape);
+    return () => {
+      window.removeEventListener('mtc:widget-open', switchPanel);
+      window.removeEventListener('keydown', escape);
+    };
+  }, []);
   const current = tracks.find((x) => x.id === track)!;
   useEffect(() => {
     try {
@@ -108,6 +122,7 @@ export function MusicPlayer() {
         aria-label={playing ? 'Nhạc nền đang bật · Mở điều khiển' : 'Mở nhạc nền thư giãn'}
         aria-expanded={open}
         onClick={() => {
+          if (!open) window.dispatchEvent(new CustomEvent('mtc:widget-open', { detail: 'music' }));
           setOpen((x) => !x);
           if (!open && !playing) void start(track);
         }}

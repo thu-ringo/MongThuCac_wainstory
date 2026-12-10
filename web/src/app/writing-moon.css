@@ -355,9 +355,7 @@
   border: 1px solid #ead3da;
   border-bottom: 0;
   border-radius: 11px 11px 0 0;
-  background:
-    url('/writing-blossoms.svg') left top / 255px auto no-repeat,
-    linear-gradient(135deg, #fae9efba, #fffaf6 60%);
+  background: linear-gradient(135deg, #fae9efba, #fffaf6 60%);
   color: #ac708e;
 }
 .manuscript-title h2 {

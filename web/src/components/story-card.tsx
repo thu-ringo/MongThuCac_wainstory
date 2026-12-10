@@ -1,5 +1,6 @@
+import { BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
-import { BookOpen } from 'lucide-react';
+
 import type { Story } from '@/lib/types';
 export function StoryCard({ story, index = 0 }: { story: Story; index?: number }) {
   return (

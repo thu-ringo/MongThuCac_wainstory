@@ -1,18 +1,9 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  UserRound,
-  Library,
-  BookOpen,
-  LogOut,
-  Coins,
-  Settings,
-  ShieldCheck,
-  Headphones,
-  Bell,
-} from 'lucide-react';
+import { UserRound, Library, LogOut, Coins, Wallet, Settings, ShieldCheck, Headphones, Bell } from 'lucide-react';
 import { useAuth } from './auth-provider';
 export function AccountMenu() {
   const { user, logout } = useAuth();
@@ -93,6 +84,12 @@ export function AccountMenu() {
           <Coins size={18} />
           Lịch sử nạp xu
         </Link>
+        {user.role === 'USER' && (
+          <Link href="/rut-tien" onClick={close}>
+            <Wallet size={18} />
+            Rút thu nhập
+          </Link>
+        )}
         <Link href="/thong-bao" onClick={close}>
           <Bell size={18} />
           Thông báo

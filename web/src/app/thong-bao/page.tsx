@@ -1,17 +1,8 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import {
-  UserPlus,
-  Bell,
-  BookOpen,
-  MessageCircle,
-  Coins,
-  Megaphone,
-  CheckCheck,
-  Check,
-  Clock3,
-} from 'lucide-react';
+import { UserPlus, Bell, MessageCircle, Coins, Megaphone, CheckCheck, Check, Clock3 } from 'lucide-react';
 import { ReaderCenterShell } from '@/components/reader-center-shell';
 import { useAuth } from '@/components/auth-provider';
 import { api, post } from '@/lib/api';

@@ -140,9 +140,7 @@ export function ChapterEditor({
       </div>
       {title && (
         <div className="manuscript-title">
-          <span>❧</span>
           <h2>{title}</h2>
-          <span>❧</span>
         </div>
       )}
       <EditorContent editor={editor} />

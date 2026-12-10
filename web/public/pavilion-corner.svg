@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 76" fill="none">
+<defs><radialGradient id="petal"><stop stop-color="#fdf2ed"/><stop offset="1" stop-color="#e7adbf"/></radialGradient><g id="bloom"><g fill="url(#petal)" stroke="#bb7892" stroke-width=".65"><ellipse cy="-7" rx="4" ry="6"/><ellipse cy="-7" rx="4" ry="6" transform="rotate(72)"/><ellipse cy="-7" rx="4" ry="6" transform="rotate(144)"/><ellipse cy="-7" rx="4" ry="6" transform="rotate(216)"/><ellipse cy="-7" rx="4" ry="6" transform="rotate(288)"/></g><circle r="2.7" fill="#e6be78"/><circle r="1" fill="#9b685e"/></g></defs>
+<g stroke="#c4a16c" stroke-width="1.2" stroke-linecap="round"><path d="M9 54C32 56 31 18 67 20s36 24 22 33c-10 6-21-4-16-11 3-5 13-3 12 3"/><path d="M13 60c30 1 30-39 57-35s26 24 15 23"/><path d="M70 25C75 6 94 12 91 20c-3 7-14 1-21 5ZM41 37c-17-19-30-10-22-3 5 5 15-1 22 3Z"/></g>
+<use href="#bloom" transform="translate(53 36) scale(1.15)"/><use href="#bloom" transform="translate(34 49) scale(.75)"/><use href="#bloom" transform="translate(67 16) scale(.6)"/><path d="m94 60 2-5 2 5-2 5Z" fill="#c7a36c"/><circle cx="17" cy="17" r="1.5" fill="#cb95ad"/>
+</svg>

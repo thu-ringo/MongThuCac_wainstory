@@ -1,51 +1,15 @@
 'use client';
+import { BookOpen } from '@/components/pavilion-icons';
 import { StoryComments } from './story-comments';
 import { CoinIcon } from '@/components/coin-icon';
 import Link from 'next/link';
 import { useEffect, useState, useRef, useCallback } from 'react';
-import {
-  BookOpen,
-  LockKeyhole,
-  Coins,
-  List,
-  NotebookPen,
-  Settings2,
-  Minus,
-  Plus,
-  X,
-  Trash2,
-  Highlighter,
-  Check,
-  CloudOff,
-  Bookmark,
-  Sparkles,
-} from 'lucide-react';
+import { LockKeyhole, List, Settings2, Minus, Plus, X, Bookmark } from 'lucide-react';
 import { api, post, ApiError } from '@/lib/api';
-import type { Chapter, ChapterContent, Annotation, Anchor, Story } from '@/lib/types';
+import type { Chapter, ChapterContent, Story } from '@/lib/types';
 import { useAuth } from './auth-provider';
-import { queued, enqueue, dequeue } from '@/lib/offline';
 import { ReadingTracking } from './tracking';
-import { AiAssistant } from './ai-assistant';
 type ReaderPrefs = { fontSize: number; theme: string; font?: string; width?: string };
-function highlighted(text: string, blockId: string, notes: Annotation[]) {
-  const spans = notes.flatMap((n) =>
-    n.anchors.filter((a) => a.blockId === blockId).map((a) => ({ ...a, color: n.color })),
-  );
-  const breaks = [...new Set([0, text.length, ...spans.flatMap((a) => [a.start, a.end])])]
-    .filter((x) => x >= 0 && x <= text.length)
-    .sort((a, b) => a - b);
-  return breaks.slice(0, -1).map((start, i) => {
-    const end = breaks[i + 1];
-    const hit = spans.find((a) => a.start < end && a.end > start);
-    return hit ? (
-      <mark key={start} className={hit.color}>
-        {text.slice(start, end)}
-      </mark>
-    ) : (
-      <span key={start}>{text.slice(start, end)}</span>
-    );
-  });
-}
 export function Reader({ chapterId }: { chapterId: string }) {
   const { user, loading, balance, refresh } = useAuth();
   const [content, setContent] = useState<ChapterContent | null>(null),
@@ -54,11 +18,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
     [error, setError] = useState<ApiError | null>(null),
     [busy, setBusy] = useState(false),
     [panel, setPanel] = useState(''),
-    [notes, setNotes] = useState<Annotation[]>([]),
-    [selection, setSelection] = useState<Anchor[]>([]),
-    [noteOpen, setNoteOpen] = useState(false),
-    [noteText, setNoteText] = useState(''),
-    [color, setColor] = useState('yellow'),
     [notice, setNotice] = useState(''),
     [sync, setSync] = useState('Đã sẵn sàng'),
     [prefs, setPrefs] = useState<ReaderPrefs>({ fontSize: 19, theme: 'light' }),
@@ -90,7 +49,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
     setError(null);
     setContent(null);
     setNotice('');
-    setNotes([]);
     syncedRef.current = false;
     try {
       const result = (await api<{ data: ChapterContent }>(`/chapters/${chapterId}/content`)).data;
@@ -99,11 +57,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
       setStory(s);
       setChapters((await api<{ data: Chapter[] }>(`/stories/${s.id}/chapters`)).data);
       if (user) {
-        setNotes(
-          (await api<{ data: Annotation[] }>(`/me/annotations?chapterId=${chapterId}`)).data.filter(
-            (x) => x.revisionId === result.revisionId,
-          ),
-        );
         const progress = await api<{ version: number; chapterId?: string; blockId?: string }>(
           `/me/progress/${s.id}`,
         );
@@ -132,43 +85,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
   useEffect(() => {
     if (!loading) void load();
   }, [loading, load]);
-  const flush = useCallback(async () => {
-    if (!user) return;
-    let list;
-    try {
-      list = await queued(user.id);
-    } catch {
-      return;
-    }
-    for (const pending of list) {
-      try {
-        await post('/me/annotations', pending.body);
-        await dequeue(pending.key);
-      } catch (e) {
-        setSync(
-          e instanceof ApiError && e.status === 0
-            ? 'Đã giữ trên thiết bị · Chờ kết nối'
-            : 'Có ghi chú cần kiểm tra lại',
-        );
-        return;
-      }
-    }
-    if (list.length) {
-      setSync('Đã đồng bộ');
-      if (content)
-        setNotes(
-          (await api<{ data: Annotation[] }>(`/me/annotations?chapterId=${chapterId}`)).data.filter(
-            (n) => n.revisionId === content.revisionId,
-          ),
-        );
-    }
-  }, [user, content, chapterId]);
-  useEffect(() => {
-    void flush();
-    const online = () => void flush();
-    window.addEventListener('online', online);
-    return () => window.removeEventListener('online', online);
-  }, [flush]);
   const savePosition = useCallback(
     async (force = false) => {
       if (!user || !content || !currentBlock.current || !syncedRef.current) return;
@@ -218,83 +134,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
       if (timer.current) clearTimeout(timer.current);
     };
   }, [content, savePosition]);
-  const select = () => {
-    const s = window.getSelection();
-    if (!s || s.isCollapsed || !bodyRef.current || s.rangeCount === 0) {
-      setSelection([]);
-      return;
-    }
-    const range = s.getRangeAt(0);
-    if (!bodyRef.current.contains(range.commonAncestorContainer)) {
-      setSelection([]);
-      return;
-    }
-    const list: Anchor[] = [];
-    bodyRef.current.querySelectorAll<HTMLElement>('[data-reader-block]').forEach((el) => {
-      if (!range.intersectsNode(el)) return;
-      const r = range.cloneRange();
-      try {
-        if (!el.contains(range.startContainer)) r.setStart(el, 0);
-        if (!el.contains(range.endContainer)) r.setEnd(el, el.childNodes.length);
-        const prefix = document.createRange();
-        prefix.selectNodeContents(el);
-        prefix.setEnd(r.startContainer, r.startOffset);
-        const start = prefix.toString().length;
-        const quote = r.toString();
-        if (quote.trim()) list.push({ blockId: el.id, start, end: start + quote.length, quote });
-      } catch {}
-    });
-    setSelection(list);
-  };
-  const addNote = async () => {
-    if (!user || !content) return;
-    setBusy(true);
-    setNotice('');
-    const mutationId = crypto.randomUUID();
-    const body = {
-      mutationId,
-      chapterId,
-      revisionId: content.revisionId,
-      anchors: selection,
-      note: noteText,
-      color,
-    };
-    try {
-      await enqueue({ key: mutationId, userId: user.id, chapterId, body });
-      setNotes((x) => [
-        ...x,
-        {
-          id: mutationId,
-          chapterId,
-          revisionId: content.revisionId,
-          anchors: selection,
-          note: noteText,
-          color,
-          createdAt: new Date().toISOString(),
-        },
-      ]);
-      setNoteOpen(false);
-      setNoteText('');
-      setSelection([]);
-      window.getSelection()?.removeAllRanges();
-      setSync('Đã giữ trên thiết bị');
-      await flush();
-    } catch (e) {
-      setNotice((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-  const remove = async (id: string) => {
-    try {
-      const pending = user ? (await queued(user.id)).find((x) => x.key === id) : null;
-      if (pending) await dequeue(id);
-      else await api(`/me/annotations/${id}`, { method: 'DELETE' });
-      setNotes((x) => x.filter((n) => n.id !== id));
-    } catch (e) {
-      setNotice((e as Error).message);
-    }
-  };
   const unlock = async () => {
     if (!current) return;
     setBusy(true);
@@ -324,24 +163,10 @@ export function Reader({ chapterId }: { chapterId: string }) {
         <div className="reader-tools">
           <button
             className="icon-button"
-            title="Trợ lý AI"
-            onClick={() => setPanel(panel === 'ai' ? '' : 'ai')}
-          >
-            <Sparkles size={18} />
-          </button>
-          <button
-            className="icon-button"
             title="Mục lục"
             onClick={() => setPanel(panel === 'chapters' ? '' : 'chapters')}
           >
             <List size={19} />
-          </button>
-          <button
-            className="icon-button"
-            title="Ghi chú của tôi"
-            onClick={() => setPanel(panel === 'notes' ? '' : 'notes')}
-          >
-            <NotebookPen size={18} />
           </button>
           <button
             className="icon-button"
@@ -395,7 +220,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
                     ? 'Một chương mới đang chờ bạn'
                     : 'Chưa mở được trang này'}
               </h2>
-              <p>{current?.title}</p>
               <p>{error.message}</p>
               {notice && (
                 <div className="error-message" role="alert">
@@ -460,12 +284,10 @@ export function Reader({ chapterId }: { chapterId: string }) {
                   fontSize: prefs.fontSize,
                   fontFamily: prefs.font === 'sans' ? 'var(--sans)' : 'var(--serif)',
                 }}
-                onMouseUp={select}
-                onTouchEnd={() => setTimeout(select, 100)}
               >
                 {content.blocks.map((b) => (
                   <p id={b.id} data-reader-block key={b.id}>
-                    {highlighted(b.text, b.id, notes)}
+                    {b.text}
                   </p>
                 ))}
               </div>
@@ -622,20 +444,11 @@ export function Reader({ chapterId }: { chapterId: string }) {
       {panel && (
         <aside className="reader-aside">
           <div className="modal-top">
-            <h3>
-              {panel === 'chapters'
-                ? 'Mục lục'
-                : panel === 'notes'
-                  ? 'Những dòng đã giữ'
-                  : panel === 'ai'
-                    ? 'Đọc cùng AI'
-                    : 'Cách bạn muốn đọc'}
-            </h3>
+            <h3>{panel === 'chapters' ? 'Mục lục' : 'Cách bạn muốn đọc'}</h3>
             <button className="icon-button" aria-label="Đóng bảng" onClick={() => setPanel('')}>
               <X size={19} />
             </button>
           </div>
-          {panel === 'ai' && <AiAssistant chapterId={chapterId} />}
           {panel === 'chapters' &&
             chapters.map((c) => (
               <Link
@@ -648,39 +461,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
                 <strong>{c.title}</strong>
                 {c.policy === 'COIN' && !c.unlocked && <CoinIcon size={14} />}
               </Link>
-            ))}
-          {panel === 'notes' &&
-            (!user ? (
-              <Link className="text-link" href={`/dang-nhap?next=/doc/${chapterId}`}>
-                Đăng nhập để giữ lại ghi chú.
-              </Link>
-            ) : notes.length ? (
-              notes.map((n) => (
-                <article className="note-card" key={n.id}>
-                  <blockquote
-                    onClick={() =>
-                      document
-                        .getElementById(n.anchors[0]?.blockId)
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-                    }
-                  >
-                    {n.anchors
-                      .map((a) => a.quote)
-                      .join(' ')
-                      .slice(0, 200)}
-                  </blockquote>
-                  <p>{n.note || 'Đoạn đã tô sáng'}</p>
-                  <button
-                    className="icon-button"
-                    title="Xóa ghi chú"
-                    onClick={() => void remove(n.id)}
-                  >
-                    <Trash2 size={15} />
-                  </button>
-                </article>
-              ))
-            ) : (
-              <p className="small">Bôi chọn một đoạn trong chương để tô sáng hoặc ghi chú.</p>
             ))}
           {panel === 'settings' && (
             <>
@@ -723,78 +503,6 @@ export function Reader({ chapterId }: { chapterId: string }) {
             </>
           )}
         </aside>
-      )}
-      {selection.length > 0 && !noteOpen && (
-        <div className="selection-toolbar">
-          <span>{selection.reduce((n, a) => n + a.quote.length, 0)} ký tự đã chọn</span>
-          {user ? (
-            <button className="button button-small" onClick={() => setNoteOpen(true)}>
-              <Highlighter size={15} />
-              Tô sáng & ghi chú
-            </button>
-          ) : (
-            <Link className="button button-small" href={`/dang-nhap?next=/doc/${chapterId}`}>
-              Đăng nhập để ghi chú
-            </Link>
-          )}
-          <button
-            className="icon-button"
-            aria-label="Bỏ chọn"
-            onClick={() => {
-              setSelection([]);
-              window.getSelection()?.removeAllRanges();
-            }}
-          >
-            <X size={16} />
-          </button>
-        </div>
-      )}
-      {noteOpen && (
-        <div className="modal-backdrop">
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="note-title">
-            <div className="modal-top">
-              <h2 id="note-title">Giữ lại một dòng</h2>
-              <button className="icon-button" aria-label="Đóng" onClick={() => setNoteOpen(false)}>
-                <X />
-              </button>
-            </div>
-            <blockquote className="source-note">
-              {selection
-                .map((a) => a.quote)
-                .join(' ')
-                .slice(0, 400)}
-            </blockquote>
-            <div className="color-dots">
-              {['yellow', 'mint', 'pink'].map((c) => (
-                <button
-                  aria-label={`Màu ${c}`}
-                  className={color === c ? 'selected' : ''}
-                  key={c}
-                  onClick={() => setColor(c)}
-                  style={{
-                    background: c === 'yellow' ? '#f1dc8a' : c === 'mint' ? '#b8d9c8' : '#eab9cd',
-                  }}
-                />
-              ))}
-            </div>
-            <div className="field">
-              <label htmlFor="note-text">Ghi chú riêng của bạn (không bắt buộc)</label>
-              <textarea
-                id="note-text"
-                value={noteText}
-                onChange={(e) => setNoteText(e.target.value)}
-                maxLength={10000}
-                placeholder="Điều bạn muốn nhớ…"
-              />
-            </div>
-            <div className="modal-actions">
-              <button className="button" disabled={busy} onClick={() => void addNote()}>
-                <Check size={17} />
-                {busy ? 'Đang lưu…' : 'Lưu ghi chú'}
-              </button>
-            </div>
-          </div>
-        </div>
       )}
     </div>
   );

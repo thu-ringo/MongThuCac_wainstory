@@ -1,6 +1,7 @@
 'use client';
+import { BookOpen, Feather } from '@/components/pavilion-icons';
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, Maximize, Minimize, ZoomIn, ZoomOut, Feather, List } from 'lucide-react';
+import { Maximize, Minimize, ZoomIn, ZoomOut, List } from 'lucide-react';
 
 type Props = { title: string; author: string; synopsis: string; coverUrl: string };
 export default function BookExperience({ title, author, synopsis, coverUrl }: Props) {
