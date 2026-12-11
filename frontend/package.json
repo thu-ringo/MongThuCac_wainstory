@@ -1,0 +1,37 @@
+{
+  "name": "wain-story-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:finance-ui": "node scripts/check-finance-ui.cjs",
+    "format": "prettier --write src next.config.ts",
+    "format:check": "prettier --check src next.config.ts"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@react-three/fiber": "9.8.2",
+    "@tiptap/react": "^3.20.0",
+    "@tiptap/starter-kit": "^3.20.0",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-easy-crop": "6.2.5",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.185.0",
+    "prettier": "3.10.2",
+    "typescript": "^5.9.3"
+  }
+}

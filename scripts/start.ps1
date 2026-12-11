@@ -5,7 +5,7 @@ $cacheRoot=Join-Path $projectRoot '.cache'
 New-Item -ItemType Directory -Force -Path $cacheRoot | Out-Null
 Set-Location -LiteralPath $projectRoot
 $secretFile=Join-Path $projectRoot '.env.local'
-if(Test-Path -LiteralPath $secretFile){foreach($line in Get-Content -LiteralPath $secretFile){if($line -match '^\s*((?:AI_|MAIL_|OTP_|DATABASE_|APP_|DEMO_|PAYMENT_|PAYOUT_)[A-Z0-9_]+)\s*=(.*)$'){$setting=$Matches[1];$value=$Matches[2].Trim().Trim('"').Trim("'");if($value){[Environment]::SetEnvironmentVariable($setting,$value,'Process')}}}}
+if(Test-Path -LiteralPath $secretFile){foreach($line in Get-Content -LiteralPath $secretFile){if($line -match '^\s*((?:AI_|MAIL_|OTP_|DATABASE_|APP_|DEMO_|PAYMENT_|PAYOUT_|FINANCE_|SECURITY_)[A-Z0-9_]+)\s*=(.*)$'){$setting=$Matches[1];$value=$Matches[2].Trim().Trim('"').Trim("'");if($value){[Environment]::SetEnvironmentVariable($setting,$value,'Process')}}}}
 foreach($port in @(3000,8090)) {
   if(Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue) { throw "Port $port is already in use. Run stop.cmd for this project or close the conflicting application, then retry." }
 }
@@ -27,13 +27,13 @@ if($needsBuild){
   Push-Location (Join-Path $projectRoot 'backend')
   try { & $maven "-Dmaven.repo.local=$cacheRoot\m2" -s '..\.mvn\settings.xml' -q '-DskipTests' package; if($LASTEXITCODE -ne 0){throw 'Backend build failed.'} } finally {Pop-Location}
 }
-if(!(Test-Path (Join-Path $projectRoot 'web\node_modules\next'))){Push-Location (Join-Path $projectRoot 'web');try {& $npm ci;if($LASTEXITCODE -ne 0){throw 'npm ci failed.'}}finally{Pop-Location}}
+if(!(Test-Path (Join-Path $projectRoot 'frontend\node_modules\next'))){Push-Location (Join-Path $projectRoot 'frontend');try {& $npm ci;if($LASTEXITCODE -ne 0){throw 'npm ci failed.'}}finally{Pop-Location}}
 if($Production){
- $buildId=Join-Path $projectRoot 'web\.next\BUILD_ID'
- $webInputs=@(Get-ChildItem (Join-Path $projectRoot 'web\src') -File -Recurse)+@(Get-Item (Join-Path $projectRoot 'web\package-lock.json'),(Join-Path $projectRoot 'web\next.config.ts'))
+ $buildId=Join-Path $projectRoot 'frontend\.next\BUILD_ID'
+ $webInputs=@(Get-ChildItem (Join-Path $projectRoot 'frontend\src') -File -Recurse)+@(Get-Item (Join-Path $projectRoot 'frontend\package-lock.json'),(Join-Path $projectRoot 'frontend\next.config.ts'))
  $newestWeb=$webInputs | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
  if(!(Test-Path $buildId) -or $newestWeb.LastWriteTimeUtc -gt (Get-Item $buildId).LastWriteTimeUtc){
-  Push-Location (Join-Path $projectRoot 'web');try {& $npm run build;if($LASTEXITCODE -ne 0){throw 'Production frontend build failed.'}}finally{Pop-Location}
+  Push-Location (Join-Path $projectRoot 'frontend');try {& $npm run build;if($LASTEXITCODE -ne 0){throw 'Production frontend build failed.'}}finally{Pop-Location}
  }
 }
 $started=@()
@@ -46,12 +46,12 @@ try {
  }
  $api=Start-Process -FilePath $java -ArgumentList @('-jar',"`"$jar`"",'--server.port=8090') -WorkingDirectory (Join-Path $projectRoot 'backend') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $cacheRoot 'api-stdout.log') -RedirectStandardError (Join-Path $cacheRoot 'api-stderr.log')
  $started+=@{id=$api.Id;started=$api.StartTime.ToUniversalTime().ToString('O')}
- $cli=Join-Path $projectRoot 'web\node_modules\next\dist\bin\next'
+ $cli=Join-Path $projectRoot 'frontend\node_modules\next\dist\bin\next'
  $nextCommand=if($Production){'start'}else{'dev'}
- $web=Start-Process -FilePath $node -ArgumentList @("`"$cli`"",$nextCommand,'--hostname','127.0.0.1','--port','3000') -WorkingDirectory (Join-Path $projectRoot 'web') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $cacheRoot 'web-stdout.log') -RedirectStandardError (Join-Path $cacheRoot 'web-stderr.log')
+ $web=Start-Process -FilePath $node -ArgumentList @("`"$cli`"",$nextCommand,'--hostname','127.0.0.1','--port','3000') -WorkingDirectory (Join-Path $projectRoot 'frontend') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $cacheRoot 'web-stdout.log') -RedirectStandardError (Join-Path $cacheRoot 'web-stderr.log')
  $started+=@{id=$web.Id;started=$web.StartTime.ToUniversalTime().ToString('O')}
  $started | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $cacheRoot 'processes.json')
- Write-Host 'Starting Cham Trang. Logs: .cache\api-stdout.log and web-stdout.log'
+ Write-Host 'Starting Wain Story. Logs: .cache\api-stdout.log and web-stdout.log'
  $deadline=(Get-Date).AddSeconds(100);$ready=$false
  do {
    try {$health=Invoke-RestMethod 'http://127.0.0.1:8090/actuator/health' -TimeoutSec 2;if($health.status -eq 'UP'){$ready=$true;break}}catch{}

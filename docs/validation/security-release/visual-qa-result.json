@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "desktop": true,
+  "mobile390": true,
+  "noHorizontalOverflow": true,
+  "darkPanelContrast": true,
+  "supportReplyWidth": 1061,
+  "runtimeErrors": 0
+}

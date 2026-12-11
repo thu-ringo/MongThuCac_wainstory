@@ -1,0 +1,106 @@
+erDiagram
+  direction LR
+  annotations {
+    uuid id PK
+    uuid user_id FK
+    uuid chapter_id FK
+    uuid revision_id FK
+    text anchors_json
+    text note
+    varchar_20 color
+    uuid mutation_id
+    boolean deleted
+    timestamp created_at
+  }
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  author_follows {
+    uuid user_id PK, FK
+    uuid author_id PK, FK
+    timestamp created_at
+  }
+  chapter_revisions {
+    uuid id PK
+    uuid chapter_id FK
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  comments {
+    uuid id PK
+    uuid user_id FK
+    uuid story_id FK
+    varchar_2000 body
+    timestamp created_at
+  }
+  favorite_stories {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+    timestamp created_at
+  }
+  library_items {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+    timestamp created_at
+  }
+  notification_reads {
+    uuid user_id PK, FK
+    varchar_180 event_key PK
+    timestamp read_at
+  }
+  reading_progress {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+    uuid chapter_id FK
+    varchar_140 block_id
+    integer version
+    timestamp updated_at
+  }
+  stories {
+    uuid id PK
+    uuid owner_id FK
+    varchar_200 title
+    varchar_20 status
+  }
+  story_ratings {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+    integer stars
+    timestamp updated_at
+  }
+  support_tickets {
+    uuid id PK
+    uuid user_id FK
+    varchar_180 subject
+    varchar_1000 body
+    varchar_40 category
+    varchar_30 status
+    timestamp created_at
+  }
+  chapters ||..o{ annotations : "chapter_id"
+  chapter_revisions ||..o{ annotations : "revision_id"
+  chapter_revisions ||..o{ annotations : "chapter_id, revision_id"
+  app_users ||..o{ annotations : "user_id"
+  app_users ||..o{ author_follows : "author_id"
+  app_users ||..o{ author_follows : "user_id"
+  stories ||..o{ comments : "story_id"
+  app_users ||..o{ comments : "user_id"
+  stories ||..o{ favorite_stories : "story_id"
+  app_users ||..o{ favorite_stories : "user_id"
+  stories ||..o{ library_items : "story_id"
+  app_users ||..o{ library_items : "user_id"
+  app_users ||..o{ notification_reads : "user_id"
+  chapters ||..o{ reading_progress : "story_id, chapter_id"
+  chapters ||..o{ reading_progress : "chapter_id"
+  stories ||..o{ reading_progress : "story_id"
+  app_users ||..o{ reading_progress : "user_id"
+  stories ||..o{ story_ratings : "story_id"
+  app_users ||..o{ story_ratings : "user_id"
+  app_users ||..o{ support_tickets : "user_id"

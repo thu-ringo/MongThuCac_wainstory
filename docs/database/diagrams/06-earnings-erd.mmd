@@ -1,0 +1,131 @@
+erDiagram
+  direction LR
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  author_bank_accounts {
+    uuid id PK
+    uuid author_id FK
+    varchar_8 environment
+    varchar_40 bank_code
+    varchar_160 holder_name
+    text account_ciphertext
+    varchar_40 account_masked
+    varchar_20 status
+    uuid verified_by FK
+    timestamptz created_at
+  }
+  author_earnings {
+    uuid id PK
+    uuid unlock_id FK, UK
+    uuid author_id FK
+    uuid chapter_id FK
+    varchar_8 environment
+    bigint coins_spent
+    bigint coin_value_vnd
+    bigint gross_vnd
+    integer author_rate_bp
+    integer platform_rate_bp
+    bigint author_vnd
+    bigint platform_vnd
+    timestamptz created_at
+  }
+  author_wallets {
+    uuid user_id PK, FK
+    varchar_8 environment PK
+    bigint available_vnd
+    bigint reserved_vnd
+    bigint total_paid_vnd
+    bigint version
+  }
+  chapter_unlocks {
+    uuid id PK
+    uuid user_id FK
+    uuid chapter_id FK
+    uuid ledger_transaction_id FK
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  earning_ledger_entries {
+    uuid id PK
+    uuid transaction_id FK
+    varchar_150 account_key
+    bigint signed_amount_vnd
+  }
+  earning_ledger_transactions {
+    uuid id PK
+    uuid author_id FK
+    varchar_8 environment
+    varchar_20 kind
+    varchar_180 reference_key UK
+    uuid actor_id FK
+    timestamptz created_at
+  }
+  payout_attempts {
+    uuid id PK
+    uuid withdrawal_id FK, UK
+    uuid operator_id FK
+    varchar_20 status
+    varchar_180 bank_reference UK
+    uuid evidence_asset_id FK
+    bigint actual_amount_vnd
+    uuid confirmed_by FK
+    timestamptz created_at
+    timestamptz confirmed_at
+  }
+  private_assets {
+    uuid id PK
+    uuid owner_id FK
+    varchar_8 environment
+    text ciphertext
+    varchar_40 mime_type
+    varchar_64 checksum
+    timestamptz created_at
+  }
+  withdrawal_allocations {
+    uuid withdrawal_id PK, FK
+    uuid earning_id PK, FK
+    bigint amount_vnd
+    varchar_12 status
+  }
+  withdrawal_requests {
+    uuid id PK
+    uuid author_id FK
+    varchar_8 environment FK
+    uuid bank_account_id FK
+    bigint amount_vnd
+    varchar_100 idempotency_key
+    varchar_32 status
+    varchar_1000 reason
+    uuid approved_by FK
+    bigint version
+    timestamptz created_at
+    timestamptz paid_at
+  }
+  app_users ||..o{ author_bank_accounts : "author_id"
+  app_users |o..o{ author_bank_accounts : "verified_by"
+  app_users ||..o{ author_earnings : "author_id"
+  chapters ||..o{ author_earnings : "chapter_id"
+  chapter_unlocks ||..o| author_earnings : "unlock_id"
+  app_users ||..o{ author_wallets : "user_id"
+  earning_ledger_transactions ||..o{ earning_ledger_entries : "transaction_id"
+  app_users |o..o{ earning_ledger_transactions : "actor_id"
+  app_users ||..o{ earning_ledger_transactions : "author_id"
+  app_users |o..o{ payout_attempts : "confirmed_by"
+  private_assets |o..o{ payout_attempts : "evidence_asset_id"
+  app_users ||..o{ payout_attempts : "operator_id"
+  withdrawal_requests ||..o| payout_attempts : "withdrawal_id"
+  app_users ||..o{ private_assets : "owner_id"
+  author_earnings ||..o{ withdrawal_allocations : "earning_id"
+  withdrawal_requests ||..o{ withdrawal_allocations : "withdrawal_id"
+  author_bank_accounts ||..o{ withdrawal_requests : "author_id, environment, bank_account_id"
+  app_users |o..o{ withdrawal_requests : "approved_by"
+  app_users ||..o{ withdrawal_requests : "author_id"
+  author_bank_accounts ||..o{ withdrawal_requests : "bank_account_id"

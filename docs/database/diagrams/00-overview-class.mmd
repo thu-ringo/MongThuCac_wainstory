@@ -1,0 +1,318 @@
+classDiagram
+  direction LR
+  class AiRequest {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+  }
+  class LegacyAnnotation {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID chapter_id
+    +UUID revision_id
+  }
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class AuditEvent {
+    <<entity>>
+    +UUID id
+    +UUID actor_id
+  }
+  class AuthorBankAccount {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +String status
+    +UUID verified_by
+  }
+  class AuthorEarning {
+    <<entity>>
+    +UUID id
+    +UUID unlock_id
+    +UUID author_id
+    +UUID chapter_id
+  }
+  class AuthorFollow {
+    <<entity>>
+    +UUID user_id
+    +UUID author_id
+  }
+  class AuthorStoryNotes {
+    <<entity>>
+    +UUID story_id
+  }
+  class AuthorWallet {
+    <<entity>>
+    +UUID user_id
+    +String environment
+  }
+  class AvatarAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+  }
+  class CatalogTaxonomy {
+    <<entity>>
+    +UUID id
+  }
+  class ChapterRevision {
+    <<entity>>
+    +UUID id
+    +UUID chapter_id
+  }
+  class ChapterUnlock {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID chapter_id
+    +UUID ledger_transaction_id
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class StoryComment {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID story_id
+  }
+  class CoverAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+  }
+  class EarningLedgerEntry {
+    <<entity>>
+    +UUID id
+    +UUID transaction_id
+  }
+  class EarningLedgerTransaction {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +UUID actor_id
+  }
+  class FavoriteStory {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+  }
+  class CoinLedgerEntry {
+    <<entity>>
+    +UUID id
+    +UUID transaction_id
+  }
+  class CoinLedgerTransaction {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+  }
+  class LibraryItem {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+  }
+  class LoginLimit {
+    <<entity>>
+    +String key_hash
+  }
+  class NotificationRead {
+    <<entity>>
+    +UUID user_id
+    +String event_key
+  }
+  class PaymentWebhookLock {
+    <<entity>>
+    +Integer id
+  }
+  class PaymentWebhookReceipt {
+    <<entity>>
+    +String provider
+    +String transaction_id
+    +UUID order_id
+    +Long amount_vnd
+  }
+  class PayoutAttempt {
+    <<entity>>
+    +UUID id
+    +UUID withdrawal_id
+    +UUID operator_id
+    +String status
+    +UUID evidence_asset_id
+    +UUID confirmed_by
+  }
+  class PrivateAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+  }
+  class ReadingEvent {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID story_id
+    +UUID chapter_id
+  }
+  class ReadingProgress {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+    +UUID chapter_id
+  }
+  class RegistrationChallenge {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class ReviewComment {
+    <<entity>>
+    +UUID id
+    +UUID round_id
+    +UUID reviewer_id
+  }
+  class ReviewRound {
+    <<entity>>
+    +UUID id
+    +UUID chapter_id
+    +String title
+    +String status
+    +UUID reviewer_id
+  }
+  class SearchEmbedding {
+    <<entity>>
+    +String query_hash
+    +String model
+  }
+  class Story {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String title
+    +String status
+  }
+  class StoryEmbedding {
+    <<entity>>
+    +UUID story_id
+    +String model
+  }
+  class StoryRating {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+  }
+  class SupportTicket {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +String status
+  }
+  class TopupOrder {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +Long amount_vnd
+    +String status
+  }
+  class UserInterest {
+    <<entity>>
+    +UUID user_id
+    +String genre
+  }
+  class ReaderWallet {
+    <<entity>>
+    +UUID user_id
+    +Long balance
+  }
+  class WithdrawalAllocation {
+    <<entity>>
+    +UUID withdrawal_id
+    +UUID earning_id
+    +Long amount_vnd
+    +String status
+  }
+  class WithdrawalRequest {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +String environment
+    +UUID bank_account_id
+    +Long amount_vnd
+    +String status
+    +UUID approved_by
+  }
+  AppUser "1" --> "0..*" AiRequest : user_id
+  Chapter "1" --> "0..*" LegacyAnnotation : chapter_id
+  ChapterRevision "1" --> "0..*" LegacyAnnotation : revision_id
+  ChapterRevision "1" --> "0..*" LegacyAnnotation : chapter_id,revision_id
+  AppUser "1" --> "0..*" LegacyAnnotation : user_id
+  AppUser "0..1" --> "0..*" AuditEvent : actor_id
+  AppUser "1" --> "0..*" AuthorBankAccount : author_id
+  AppUser "0..1" --> "0..*" AuthorBankAccount : verified_by
+  AppUser "1" --> "0..*" AuthorEarning : author_id
+  Chapter "1" --> "0..*" AuthorEarning : chapter_id
+  ChapterUnlock "1" --> "0..1" AuthorEarning : unlock_id
+  AppUser "1" --> "0..*" AuthorFollow : author_id
+  AppUser "1" --> "0..*" AuthorFollow : user_id
+  Story "1" --> "0..1" AuthorStoryNotes : story_id
+  AppUser "1" --> "0..*" AuthorWallet : user_id
+  AppUser "1" --> "0..*" AvatarAsset : owner_id
+  Chapter "1" --> "0..*" ChapterRevision : chapter_id
+  Chapter "1" --> "0..*" ChapterUnlock : chapter_id
+  CoinLedgerTransaction "1" --> "0..*" ChapterUnlock : ledger_transaction_id
+  AppUser "1" --> "0..*" ChapterUnlock : user_id
+  ChapterRevision "0..1" --> "0..*" Chapter : id,published_revision
+  Story "1" --> "0..*" Chapter : story_id
+  Story "1" --> "0..*" StoryComment : story_id
+  AppUser "1" --> "0..*" StoryComment : user_id
+  AppUser "1" --> "0..*" CoverAsset : owner_id
+  EarningLedgerTransaction "1" --> "0..*" EarningLedgerEntry : transaction_id
+  AppUser "0..1" --> "0..*" EarningLedgerTransaction : actor_id
+  AppUser "1" --> "0..*" EarningLedgerTransaction : author_id
+  Story "1" --> "0..*" FavoriteStory : story_id
+  AppUser "1" --> "0..*" FavoriteStory : user_id
+  CoinLedgerTransaction "1" --> "0..*" CoinLedgerEntry : transaction_id
+  AppUser "1" --> "0..*" CoinLedgerTransaction : user_id
+  Story "1" --> "0..*" LibraryItem : story_id
+  AppUser "1" --> "0..*" LibraryItem : user_id
+  AppUser "1" --> "0..*" NotificationRead : user_id
+  TopupOrder "0..1" --> "0..*" PaymentWebhookReceipt : order_id
+  AppUser "0..1" --> "0..*" PayoutAttempt : confirmed_by
+  PrivateAsset "0..1" --> "0..*" PayoutAttempt : evidence_asset_id
+  AppUser "1" --> "0..*" PayoutAttempt : operator_id
+  WithdrawalRequest "1" --> "0..1" PayoutAttempt : withdrawal_id
+  AppUser "1" --> "0..*" PrivateAsset : owner_id
+  Chapter "0..1" --> "0..*" ReadingEvent : chapter_id
+  Story "0..1" --> "0..*" ReadingEvent : story_id
+  AppUser "0..1" --> "0..*" ReadingEvent : user_id
+  Chapter "1" --> "0..*" ReadingProgress : story_id,chapter_id
+  Chapter "1" --> "0..*" ReadingProgress : chapter_id
+  Story "1" --> "0..*" ReadingProgress : story_id
+  AppUser "1" --> "0..*" ReadingProgress : user_id
+  AppUser "1" --> "0..*" ReviewComment : reviewer_id
+  ReviewRound "1" --> "0..*" ReviewComment : round_id
+  Chapter "1" --> "0..*" ReviewRound : chapter_id
+  AppUser "0..1" --> "0..*" ReviewRound : reviewer_id
+  AppUser "1" --> "0..*" Story : owner_id
+  Story "1" --> "0..*" StoryEmbedding : story_id
+  Story "1" --> "0..*" StoryRating : story_id
+  AppUser "1" --> "0..*" StoryRating : user_id
+  AppUser "1" --> "0..*" SupportTicket : user_id
+  AppUser "1" --> "0..*" TopupOrder : user_id
+  AppUser "1" --> "0..*" UserInterest : user_id
+  AppUser "1" --> "0..1" ReaderWallet : user_id
+  AuthorEarning "1" --> "0..*" WithdrawalAllocation : earning_id
+  WithdrawalRequest "1" --> "0..*" WithdrawalAllocation : withdrawal_id
+  AuthorBankAccount "1" --> "0..*" WithdrawalRequest : author_id,environment,bank_account_id
+  AppUser "0..1" --> "0..*" WithdrawalRequest : approved_by
+  AppUser "1" --> "0..*" WithdrawalRequest : author_id
+  AuthorBankAccount "1" --> "0..*" WithdrawalRequest : bank_account_id

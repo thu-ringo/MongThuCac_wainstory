@@ -24,7 +24,8 @@ public class WorkspaceController {
   String score=metric.equals("reads")?"(SELECT COUNT(DISTINCT CONCAT(CAST(e.session_id AS VARCHAR),':',CAST(e.chapter_id AS VARCHAR))) FROM reading_events e WHERE e.story_id=s.id AND e.event_type='READ_START' AND e.created_at>=?)":"(SELECT COUNT(*) FROM library_items l WHERE l.story_id=s.id AND l.created_at>=?)";
   var rows=db.queryForList("SELECT s.id,"+score+" score FROM stories s WHERE s.status='PUBLISHED' ORDER BY score DESC,s.updated_at DESC,s.id LIMIT 50",Timestamp.from(since));
   var result=new ArrayList<Map<String,Object>>();
-  for(var row:rows)result.add(Map.of("story",catalog.story(row.get("id").toString(),null),"score",row.get("score")));
+  var stories=catalog.publicStories(rows.stream().map(row->(UUID)row.get("id")).toList());
+  for(var row:rows){var story=stories.get(row.get("id"));if(story!=null)result.add(Map.of("story",story,"score",row.get("score")));}
   return Map.of("data",result,"period",period,"metric",metric);
  }
  private UUID uid(Principal p){return users.profile(p.getName()).id();}

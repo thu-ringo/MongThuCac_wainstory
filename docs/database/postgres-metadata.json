@@ -1,0 +1,5425 @@
+{
+  "tables": [
+    {
+      "table_name": "ai_requests"
+    },
+    {
+      "table_name": "annotations"
+    },
+    {
+      "table_name": "app_users"
+    },
+    {
+      "table_name": "audit_events"
+    },
+    {
+      "table_name": "author_bank_accounts"
+    },
+    {
+      "table_name": "author_earnings"
+    },
+    {
+      "table_name": "author_follows"
+    },
+    {
+      "table_name": "author_story_notes"
+    },
+    {
+      "table_name": "author_wallets"
+    },
+    {
+      "table_name": "avatar_assets"
+    },
+    {
+      "table_name": "catalog_taxonomy"
+    },
+    {
+      "table_name": "chapter_revisions"
+    },
+    {
+      "table_name": "chapter_unlocks"
+    },
+    {
+      "table_name": "chapters"
+    },
+    {
+      "table_name": "comments"
+    },
+    {
+      "table_name": "cover_assets"
+    },
+    {
+      "table_name": "earning_ledger_entries"
+    },
+    {
+      "table_name": "earning_ledger_transactions"
+    },
+    {
+      "table_name": "favorite_stories"
+    },
+    {
+      "table_name": "ledger_entries"
+    },
+    {
+      "table_name": "ledger_transactions"
+    },
+    {
+      "table_name": "library_items"
+    },
+    {
+      "table_name": "login_limits"
+    },
+    {
+      "table_name": "notification_reads"
+    },
+    {
+      "table_name": "payment_webhook_locks"
+    },
+    {
+      "table_name": "payment_webhook_receipts"
+    },
+    {
+      "table_name": "payout_attempts"
+    },
+    {
+      "table_name": "private_assets"
+    },
+    {
+      "table_name": "reading_events"
+    },
+    {
+      "table_name": "reading_progress"
+    },
+    {
+      "table_name": "registration_challenges"
+    },
+    {
+      "table_name": "review_comments"
+    },
+    {
+      "table_name": "review_rounds"
+    },
+    {
+      "table_name": "search_embeddings"
+    },
+    {
+      "table_name": "stories"
+    },
+    {
+      "table_name": "story_embeddings"
+    },
+    {
+      "table_name": "story_ratings"
+    },
+    {
+      "table_name": "support_tickets"
+    },
+    {
+      "table_name": "topup_orders"
+    },
+    {
+      "table_name": "user_interests"
+    },
+    {
+      "table_name": "wallets"
+    },
+    {
+      "table_name": "withdrawal_allocations"
+    },
+    {
+      "table_name": "withdrawal_requests"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "ai_requests",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ai_requests",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ai_requests",
+      "column_name": "feature",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ai_requests",
+      "column_name": "created_at",
+      "ordinal_position": 4,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "chapter_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "revision_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "anchors_json",
+      "ordinal_position": 5,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "note",
+      "ordinal_position": 6,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "color",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "mutation_id",
+      "ordinal_position": 8,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "deleted",
+      "ordinal_position": 9,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "column_default": "false",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "annotations",
+      "column_name": "created_at",
+      "ordinal_position": 10,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "email",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 320,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "password_hash",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "display_name",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "role",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": "'USER'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "author_bio",
+      "ordinal_position": 6,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "user_handle",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "handle_changed_at",
+      "ordinal_position": 9,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "avatar_url",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 500,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "location",
+      "ordinal_position": 11,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 80,
+      "column_default": "''::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "profile_version",
+      "ordinal_position": 12,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "app_users",
+      "column_name": "profile_details",
+      "ordinal_position": 13,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": "'{}'::text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "actor_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "action",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 60,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "target_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "detail",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 2000,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "audit_events",
+      "column_name": "created_at",
+      "ordinal_position": 6,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "author_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "environment",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "bank_code",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "holder_name",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 160,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "account_ciphertext",
+      "ordinal_position": 6,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "account_masked",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "status",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": "'PENDING'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "verified_by",
+      "ordinal_position": 9,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "column_name": "created_at",
+      "ordinal_position": 10,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "unlock_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "author_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "chapter_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "environment",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "coins_spent",
+      "ordinal_position": 6,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "coin_value_vnd",
+      "ordinal_position": 7,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "gross_vnd",
+      "ordinal_position": 8,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "author_rate_bp",
+      "ordinal_position": 9,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "platform_rate_bp",
+      "ordinal_position": 10,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "author_vnd",
+      "ordinal_position": 11,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "platform_vnd",
+      "ordinal_position": 12,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_earnings",
+      "column_name": "created_at",
+      "ordinal_position": 13,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_follows",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_follows",
+      "column_name": "author_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_follows",
+      "column_name": "created_at",
+      "ordinal_position": 3,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_story_notes",
+      "column_name": "story_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_story_notes",
+      "column_name": "characters_text",
+      "ordinal_position": 2,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": "''::text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_story_notes",
+      "column_name": "private_notes",
+      "ordinal_position": 3,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": "''::text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_story_notes",
+      "column_name": "version",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "environment",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "available_vnd",
+      "ordinal_position": 3,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "reserved_vnd",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "total_paid_vnd",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "author_wallets",
+      "column_name": "version",
+      "ordinal_position": 6,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "owner_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "file_name",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "width",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "height",
+      "ordinal_position": 5,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "avatar_assets",
+      "column_name": "created_at",
+      "ordinal_position": 6,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "kind",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 10,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "name",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 80,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "description",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 1000,
+      "column_default": "''::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "icon",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": "'book'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "color",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 7,
+      "column_default": "'#895685'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "column_name": "version",
+      "ordinal_position": 7,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "1",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "chapter_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "html_body",
+      "ordinal_position": 3,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "blocks_json",
+      "ordinal_position": 4,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "char_count",
+      "ordinal_position": 5,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "checksum",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "chapter_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "ledger_transaction_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "price_paid",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "column_name": "created_at",
+      "ordinal_position": 6,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "story_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "sequence",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "title",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "status",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "column_default": "'DRAFT'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "review_status",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "column_default": "'DRAFT'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "policy",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": "'MEMBER_FREE'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "coin_price",
+      "ordinal_position": 8,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "published_revision",
+      "ordinal_position": 9,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "draft_html",
+      "ordinal_position": 10,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "draft_version",
+      "ordinal_position": 11,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "review_note",
+      "ordinal_position": 12,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 2000,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "created_at",
+      "ordinal_position": 13,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "updated_at",
+      "ordinal_position": 14,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "chapters",
+      "column_name": "draft_title",
+      "ordinal_position": 15,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "comments",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "comments",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "comments",
+      "column_name": "story_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "comments",
+      "column_name": "body",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 2000,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "comments",
+      "column_name": "created_at",
+      "ordinal_position": 5,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "owner_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "file_name",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "width",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "height",
+      "ordinal_position": 5,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "cover_assets",
+      "column_name": "created_at",
+      "ordinal_position": 6,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "column_name": "transaction_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "column_name": "account_key",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 150,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "column_name": "signed_amount_vnd",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "author_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "environment",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "kind",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "reference_key",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 180,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "actor_id",
+      "ordinal_position": 6,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "favorite_stories",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "favorite_stories",
+      "column_name": "story_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "favorite_stories",
+      "column_name": "created_at",
+      "ordinal_position": 3,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_entries",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_entries",
+      "column_name": "transaction_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_entries",
+      "column_name": "account_key",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_entries",
+      "column_name": "signed_amount",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "kind",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "coin_delta",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "balance_after",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "reference_key",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 250,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "description",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 300,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "column_name": "created_at",
+      "ordinal_position": 8,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "library_items",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "library_items",
+      "column_name": "story_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "library_items",
+      "column_name": "created_at",
+      "ordinal_position": 3,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "login_limits",
+      "column_name": "key_hash",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "login_limits",
+      "column_name": "window_start",
+      "ordinal_position": 2,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "login_limits",
+      "column_name": "attempts",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "notification_reads",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "notification_reads",
+      "column_name": "event_key",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 180,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "notification_reads",
+      "column_name": "read_at",
+      "ordinal_position": 3,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_locks",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "provider",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "transaction_id",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "fingerprint",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "order_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "amount_vnd",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "bank_reference",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 180,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "result",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "column_name": "created_at",
+      "ordinal_position": 8,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "withdrawal_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "operator_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "status",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "bank_reference",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 180,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "evidence_asset_id",
+      "ordinal_position": 6,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "actual_amount_vnd",
+      "ordinal_position": 7,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "confirmed_by",
+      "ordinal_position": 8,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "created_at",
+      "ordinal_position": 9,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "payout_attempts",
+      "column_name": "confirmed_at",
+      "ordinal_position": 10,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "owner_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "environment",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "ciphertext",
+      "ordinal_position": 4,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "mime_type",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "checksum",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "private_assets",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "session_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "user_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "story_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "chapter_id",
+      "ordinal_position": 5,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "event_type",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "active_seconds",
+      "ordinal_position": 7,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "progress_percent",
+      "ordinal_position": 8,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_events",
+      "column_name": "created_at",
+      "ordinal_position": 9,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "story_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "chapter_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "block_id",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 140,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "version",
+      "ordinal_position": 5,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "reading_progress",
+      "column_name": "updated_at",
+      "ordinal_position": 6,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "email",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 254,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "display_name",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "password_hash",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "otp_hash",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "attempts",
+      "ordinal_position": 6,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "expires_at",
+      "ordinal_position": 8,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "consumed",
+      "ordinal_position": 9,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "column_default": "false",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "registration_challenges",
+      "column_name": "request_ip_hash",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "round_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "reviewer_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "anchors_json",
+      "ordinal_position": 4,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "body",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 1500,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "color",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 12,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "author_reply",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 1500,
+      "column_default": "''::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "addressed",
+      "ordinal_position": 8,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "column_default": "false",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_comments",
+      "column_name": "created_at",
+      "ordinal_position": 9,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "chapter_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "round_number",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "draft_version",
+      "ordinal_position": 4,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "title",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "html_body",
+      "ordinal_position": 6,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "blocks_json",
+      "ordinal_position": 7,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "checksum",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "status",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": "'SUBMITTED'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "summary",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 2000,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "reviewer_id",
+      "ordinal_position": 11,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "created_at",
+      "ordinal_position": 12,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "review_rounds",
+      "column_name": "decided_at",
+      "ordinal_position": 13,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "search_embeddings",
+      "column_name": "query_hash",
+      "ordinal_position": 1,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "search_embeddings",
+      "column_name": "model",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "search_embeddings",
+      "column_name": "vector_json",
+      "ordinal_position": 3,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "search_embeddings",
+      "column_name": "created_at",
+      "ordinal_position": 4,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "slug",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 220,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "owner_id",
+      "ordinal_position": 3,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "title",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 200,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "author_name",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "synopsis",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 2000,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "genre",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 80,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "cover_url",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 300,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "status",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 20,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "monetized",
+      "ordinal_position": 10,
+      "data_type": "boolean",
+      "udt_name": "bool",
+      "character_maximum_length": null,
+      "column_default": "false",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "source_url",
+      "ordinal_position": 11,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 800,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "attribution",
+      "ordinal_position": 12,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "created_at",
+      "ordinal_position": 13,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "updated_at",
+      "ordinal_position": 14,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "stories",
+      "column_name": "search_text",
+      "ordinal_position": 15,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 500,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "story_embeddings",
+      "column_name": "story_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_embeddings",
+      "column_name": "model",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_embeddings",
+      "column_name": "content_hash",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 64,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_embeddings",
+      "column_name": "vector_json",
+      "ordinal_position": 4,
+      "data_type": "text",
+      "udt_name": "text",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_embeddings",
+      "column_name": "updated_at",
+      "ordinal_position": 5,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_ratings",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_ratings",
+      "column_name": "story_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_ratings",
+      "column_name": "stars",
+      "ordinal_position": 3,
+      "data_type": "integer",
+      "udt_name": "int4",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "story_ratings",
+      "column_name": "updated_at",
+      "ordinal_position": 4,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "subject",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 180,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "body",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 1000,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "category",
+      "ordinal_position": 5,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "status",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": "'OPEN'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "support_tickets",
+      "column_name": "created_at",
+      "ordinal_position": 7,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "user_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "package_id",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "amount_vnd",
+      "ordinal_position": 4,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "coins",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "status",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 24,
+      "column_default": "'PENDING'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "idempotency_key",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "created_at",
+      "ordinal_position": 8,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "provider",
+      "ordinal_position": 9,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 12,
+      "column_default": "'MOCK'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "transfer_code",
+      "ordinal_position": 10,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "expires_at",
+      "ordinal_position": 11,
+      "data_type": "timestamp without time zone",
+      "udt_name": "timestamp",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "recipient_account",
+      "ordinal_position": 12,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 30,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "recipient_bank",
+      "ordinal_position": 13,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 40,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "topup_orders",
+      "column_name": "recipient_name",
+      "ordinal_position": 14,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 120,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "user_interests",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "user_interests",
+      "column_name": "genre",
+      "ordinal_position": 2,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 50,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "wallets",
+      "column_name": "user_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "wallets",
+      "column_name": "balance",
+      "ordinal_position": 2,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "wallets",
+      "column_name": "cash_balance_coins",
+      "ordinal_position": 3,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "column_name": "withdrawal_id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "column_name": "earning_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "column_name": "amount_vnd",
+      "ordinal_position": 3,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "column_name": "status",
+      "ordinal_position": 4,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 12,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "id",
+      "ordinal_position": 1,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "author_id",
+      "ordinal_position": 2,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "environment",
+      "ordinal_position": 3,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 8,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "bank_account_id",
+      "ordinal_position": 4,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "amount_vnd",
+      "ordinal_position": 5,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "idempotency_key",
+      "ordinal_position": 6,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 100,
+      "column_default": null,
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "status",
+      "ordinal_position": 7,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 32,
+      "column_default": "'REQUESTED'::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "reason",
+      "ordinal_position": 8,
+      "data_type": "character varying",
+      "udt_name": "varchar",
+      "character_maximum_length": 1000,
+      "column_default": "''::character varying",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "approved_by",
+      "ordinal_position": 9,
+      "data_type": "uuid",
+      "udt_name": "uuid",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "version",
+      "ordinal_position": 10,
+      "data_type": "bigint",
+      "udt_name": "int8",
+      "character_maximum_length": null,
+      "column_default": "0",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "created_at",
+      "ordinal_position": 11,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": "CURRENT_TIMESTAMP",
+      "is_nullable": "NO"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "column_name": "paid_at",
+      "ordinal_position": 12,
+      "data_type": "timestamp with time zone",
+      "udt_name": "timestamptz",
+      "character_maximum_length": null,
+      "column_default": null,
+      "is_nullable": "YES"
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "ai_requests",
+      "name": "ai_requests_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "ai_requests",
+      "name": "ai_requests_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_revision_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapter_revisions",
+      "definition": "FOREIGN KEY (revision_id) REFERENCES chapter_revisions(id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_revision_same_chapter",
+      "kind": "f",
+      "referenced_table": "chapter_revisions",
+      "definition": "FOREIGN KEY (chapter_id, revision_id) REFERENCES chapter_revisions(chapter_id, id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "annotations",
+      "name": "annotations_user_id_mutation_id_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (user_id, mutation_id)"
+    },
+    {
+      "table_name": "app_users",
+      "name": "app_users_email_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (email)"
+    },
+    {
+      "table_name": "app_users",
+      "name": "app_users_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "app_users",
+      "name": "users_role_allowed",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((role)::text = ANY ((ARRAY['USER'::character varying, 'ADMIN'::character varying])::text[])))"
+    },
+    {
+      "table_name": "audit_events",
+      "name": "audit_events_actor_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "audit_events",
+      "name": "audit_events_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "author_bank_accounts_author_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (author_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "author_bank_accounts_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "author_bank_accounts_status_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'VERIFIED'::character varying, 'REJECTED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "author_bank_accounts_verified_by_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (verified_by) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "bank_environment_allowed",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "author_bank_accounts",
+      "name": "bank_owner_environment_identity",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (author_id, environment, id)"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_author_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (author_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_author_rate_bp_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((author_rate_bp = 7000))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_author_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((author_vnd > 0))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((gross_vnd = (author_vnd + platform_vnd)))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_check1",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((gross_vnd = (coins_spent * coin_value_vnd)))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_coin_value_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((coin_value_vnd = 1000))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_coins_spent_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((coins_spent > 0))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_environment_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_gross_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((gross_vnd > 0))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_platform_rate_bp_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((platform_rate_bp = 3000))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_platform_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((platform_vnd >= 0))"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_unlock_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapter_unlocks",
+      "definition": "FOREIGN KEY (unlock_id) REFERENCES chapter_unlocks(id)"
+    },
+    {
+      "table_name": "author_earnings",
+      "name": "author_earnings_unlock_id_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (unlock_id)"
+    },
+    {
+      "table_name": "author_follows",
+      "name": "author_follows_author_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (author_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "author_follows",
+      "name": "author_follows_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, author_id)"
+    },
+    {
+      "table_name": "author_follows",
+      "name": "author_follows_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "author_story_notes",
+      "name": "author_story_notes_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (story_id)"
+    },
+    {
+      "table_name": "author_story_notes",
+      "name": "author_story_notes_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_available_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((available_vnd >= 0))"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_environment_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, environment)"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_reserved_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((reserved_vnd >= 0))"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_total_paid_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((total_paid_vnd >= 0))"
+    },
+    {
+      "table_name": "author_wallets",
+      "name": "author_wallets_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "avatar_assets",
+      "name": "avatar_assets_owner_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "avatar_assets",
+      "name": "avatar_assets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "name": "catalog_taxonomy_kind_name_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (kind, name)"
+    },
+    {
+      "table_name": "catalog_taxonomy",
+      "name": "catalog_taxonomy_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "name": "chapter_revisions_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "name": "chapter_revisions_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "chapter_revisions",
+      "name": "revisions_chapter_identity",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (chapter_id, id)"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "name": "chapter_unlocks_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "name": "chapter_unlocks_ledger_transaction_id_fkey",
+      "kind": "f",
+      "referenced_table": "ledger_transactions",
+      "definition": "FOREIGN KEY (ledger_transaction_id) REFERENCES ledger_transactions(id)"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "name": "chapter_unlocks_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "name": "chapter_unlocks_user_id_chapter_id_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (user_id, chapter_id)"
+    },
+    {
+      "table_name": "chapter_unlocks",
+      "name": "chapter_unlocks_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_coin_price_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((coin_price >= 0) AND (coin_price <= 2)))"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_published_revision_same_chapter",
+      "kind": "f",
+      "referenced_table": "chapter_revisions",
+      "definition": "FOREIGN KEY (id, published_revision) REFERENCES chapter_revisions(chapter_id, id)"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_story_id_sequence_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (story_id, sequence)"
+    },
+    {
+      "table_name": "chapters",
+      "name": "chapters_story_identity",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (story_id, id)"
+    },
+    {
+      "table_name": "comments",
+      "name": "comments_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "comments",
+      "name": "comments_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "comments",
+      "name": "comments_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "cover_assets",
+      "name": "cover_assets_file_name_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (file_name)"
+    },
+    {
+      "table_name": "cover_assets",
+      "name": "cover_assets_owner_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "cover_assets",
+      "name": "cover_assets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "name": "earning_ledger_entries_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "name": "earning_ledger_entries_signed_amount_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((signed_amount_vnd <> 0))"
+    },
+    {
+      "table_name": "earning_ledger_entries",
+      "name": "earning_ledger_entries_transaction_id_fkey",
+      "kind": "f",
+      "referenced_table": "earning_ledger_transactions",
+      "definition": "FOREIGN KEY (transaction_id) REFERENCES earning_ledger_transactions(id)"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "name": "earning_ledger_environment_allowed",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "name": "earning_ledger_transactions_actor_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "name": "earning_ledger_transactions_author_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (author_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "name": "earning_ledger_transactions_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "earning_ledger_transactions",
+      "name": "earning_ledger_transactions_reference_key_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (reference_key)"
+    },
+    {
+      "table_name": "favorite_stories",
+      "name": "favorite_stories_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, story_id)"
+    },
+    {
+      "table_name": "favorite_stories",
+      "name": "favorite_stories_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "favorite_stories",
+      "name": "favorite_stories_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "ledger_entries",
+      "name": "ledger_entries_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "ledger_entries",
+      "name": "ledger_entries_transaction_id_fkey",
+      "kind": "f",
+      "referenced_table": "ledger_transactions",
+      "definition": "FOREIGN KEY (transaction_id) REFERENCES ledger_transactions(id)"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "name": "ledger_transactions_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "name": "ledger_transactions_reference_key_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (reference_key)"
+    },
+    {
+      "table_name": "ledger_transactions",
+      "name": "ledger_transactions_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "library_items",
+      "name": "library_items_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, story_id)"
+    },
+    {
+      "table_name": "library_items",
+      "name": "library_items_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "library_items",
+      "name": "library_items_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "login_limits",
+      "name": "login_limits_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (key_hash)"
+    },
+    {
+      "table_name": "notification_reads",
+      "name": "notification_reads_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, event_key)"
+    },
+    {
+      "table_name": "notification_reads",
+      "name": "notification_reads_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "payment_webhook_locks",
+      "name": "payment_webhook_locks_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "name": "payment_webhook_receipts_bank_reference_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (bank_reference)"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "name": "payment_webhook_receipts_order_id_fkey",
+      "kind": "f",
+      "referenced_table": "topup_orders",
+      "definition": "FOREIGN KEY (order_id) REFERENCES topup_orders(id)"
+    },
+    {
+      "table_name": "payment_webhook_receipts",
+      "name": "payment_webhook_receipts_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (provider, transaction_id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_bank_reference_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (bank_reference)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_confirmed_by_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (confirmed_by) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_evidence_asset_id_fkey",
+      "kind": "f",
+      "referenced_table": "private_assets",
+      "definition": "FOREIGN KEY (evidence_asset_id) REFERENCES private_assets(id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_operator_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (operator_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_status_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PROCESSING'::character varying, 'UNKNOWN'::character varying, 'SUCCEEDED'::character varying, 'FAILED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_withdrawal_id_fkey",
+      "kind": "f",
+      "referenced_table": "withdrawal_requests",
+      "definition": "FOREIGN KEY (withdrawal_id) REFERENCES withdrawal_requests(id)"
+    },
+    {
+      "table_name": "payout_attempts",
+      "name": "payout_attempts_withdrawal_id_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (withdrawal_id)"
+    },
+    {
+      "table_name": "private_assets",
+      "name": "private_assets_environment_allowed",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "private_assets",
+      "name": "private_assets_owner_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "private_assets",
+      "name": "private_assets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "reading_events",
+      "name": "reading_events_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "reading_events",
+      "name": "reading_events_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "reading_events",
+      "name": "reading_events_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "reading_events",
+      "name": "reading_events_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "reading_progress",
+      "name": "progress_chapter_same_story",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (story_id, chapter_id) REFERENCES chapters(story_id, id)"
+    },
+    {
+      "table_name": "reading_progress",
+      "name": "reading_progress_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "reading_progress",
+      "name": "reading_progress_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, story_id)"
+    },
+    {
+      "table_name": "reading_progress",
+      "name": "reading_progress_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "reading_progress",
+      "name": "reading_progress_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "registration_challenges",
+      "name": "registration_challenges_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "review_comments",
+      "name": "review_comments_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "review_comments",
+      "name": "review_comments_reviewer_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (reviewer_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "review_comments",
+      "name": "review_comments_round_id_fkey",
+      "kind": "f",
+      "referenced_table": "review_rounds",
+      "definition": "FOREIGN KEY (round_id) REFERENCES review_rounds(id)"
+    },
+    {
+      "table_name": "review_rounds",
+      "name": "review_rounds_chapter_id_fkey",
+      "kind": "f",
+      "referenced_table": "chapters",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id)"
+    },
+    {
+      "table_name": "review_rounds",
+      "name": "review_rounds_chapter_id_round_number_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (chapter_id, round_number)"
+    },
+    {
+      "table_name": "review_rounds",
+      "name": "review_rounds_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "review_rounds",
+      "name": "review_rounds_reviewer_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (reviewer_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "search_embeddings",
+      "name": "search_embeddings_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (query_hash, model)"
+    },
+    {
+      "table_name": "stories",
+      "name": "stories_owner_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (owner_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "stories",
+      "name": "stories_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "stories",
+      "name": "stories_slug_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "story_embeddings",
+      "name": "story_embeddings_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (story_id, model)"
+    },
+    {
+      "table_name": "story_embeddings",
+      "name": "story_embeddings_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "story_ratings",
+      "name": "story_ratings_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, story_id)"
+    },
+    {
+      "table_name": "story_ratings",
+      "name": "story_ratings_stars_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((stars >= 1) AND (stars <= 5)))"
+    },
+    {
+      "table_name": "story_ratings",
+      "name": "story_ratings_story_id_fkey",
+      "kind": "f",
+      "referenced_table": "stories",
+      "definition": "FOREIGN KEY (story_id) REFERENCES stories(id)"
+    },
+    {
+      "table_name": "story_ratings",
+      "name": "story_ratings_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "support_tickets",
+      "name": "support_tickets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "support_tickets",
+      "name": "support_tickets_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "topup_orders",
+      "name": "topup_orders_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "topup_orders",
+      "name": "topup_orders_transfer_code_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (transfer_code)"
+    },
+    {
+      "table_name": "topup_orders",
+      "name": "topup_orders_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "topup_orders",
+      "name": "topup_orders_user_id_idempotency_key_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (user_id, idempotency_key)"
+    },
+    {
+      "table_name": "user_interests",
+      "name": "user_interests_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id, genre)"
+    },
+    {
+      "table_name": "user_interests",
+      "name": "user_interests_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "wallets",
+      "name": "wallets_balance_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((balance >= 0))"
+    },
+    {
+      "table_name": "wallets",
+      "name": "wallets_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((cash_balance_coins >= 0) AND (cash_balance_coins <= balance)))"
+    },
+    {
+      "table_name": "wallets",
+      "name": "wallets_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "table_name": "wallets",
+      "name": "wallets_user_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (user_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "name": "withdrawal_allocations_amount_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK ((amount_vnd > 0))"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "name": "withdrawal_allocations_earning_id_fkey",
+      "kind": "f",
+      "referenced_table": "author_earnings",
+      "definition": "FOREIGN KEY (earning_id) REFERENCES author_earnings(id)"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "name": "withdrawal_allocations_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (withdrawal_id, earning_id)"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "name": "withdrawal_allocations_status_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['RESERVED'::character varying, 'PAID'::character varying, 'RELEASED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "withdrawal_allocations",
+      "name": "withdrawal_allocations_withdrawal_id_fkey",
+      "kind": "f",
+      "referenced_table": "withdrawal_requests",
+      "definition": "FOREIGN KEY (withdrawal_id) REFERENCES withdrawal_requests(id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_bank_same_owner_environment",
+      "kind": "f",
+      "referenced_table": "author_bank_accounts",
+      "definition": "FOREIGN KEY (author_id, environment, bank_account_id) REFERENCES author_bank_accounts(author_id, environment, id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_environment_allowed",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((environment)::text = ANY ((ARRAY['DEMO'::character varying, 'LIVE'::character varying])::text[])))"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_amount_vnd_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((amount_vnd >= 50000) AND (mod(amount_vnd, (1000)::bigint) = 0)))"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_approved_by_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_author_id_fkey",
+      "kind": "f",
+      "referenced_table": "app_users",
+      "definition": "FOREIGN KEY (author_id) REFERENCES app_users(id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_author_id_idempotency_key_key",
+      "kind": "u",
+      "referenced_table": "-",
+      "definition": "UNIQUE (author_id, idempotency_key)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_bank_account_id_fkey",
+      "kind": "f",
+      "referenced_table": "author_bank_accounts",
+      "definition": "FOREIGN KEY (bank_account_id) REFERENCES author_bank_accounts(id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_pkey",
+      "kind": "p",
+      "referenced_table": "-",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "withdrawal_requests",
+      "name": "withdrawal_requests_status_check",
+      "kind": "c",
+      "referenced_table": "-",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['REQUESTED'::character varying, 'APPROVED'::character varying, 'PROCESSING'::character varying, 'RECONCILIATION_REQUIRED'::character varying, 'PAID'::character varying, 'REJECTED'::character varying, 'CANCELLED'::character varying])::text[])))"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "ai_requests_user_id_fkey",
+      "child": "ai_requests",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "annotations_chapter_id_fkey",
+      "child": "annotations",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "annotations_revision_id_fkey",
+      "child": "annotations",
+      "parent": "chapter_revisions",
+      "child_columns": [
+        "revision_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "annotations_revision_same_chapter",
+      "child": "annotations",
+      "parent": "chapter_revisions",
+      "child_columns": [
+        "chapter_id",
+        "revision_id"
+      ],
+      "parent_columns": [
+        "chapter_id",
+        "id"
+      ]
+    },
+    {
+      "name": "annotations_user_id_fkey",
+      "child": "annotations",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "audit_events_actor_id_fkey",
+      "child": "audit_events",
+      "parent": "app_users",
+      "child_columns": [
+        "actor_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_bank_accounts_author_id_fkey",
+      "child": "author_bank_accounts",
+      "parent": "app_users",
+      "child_columns": [
+        "author_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_bank_accounts_verified_by_fkey",
+      "child": "author_bank_accounts",
+      "parent": "app_users",
+      "child_columns": [
+        "verified_by"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_earnings_author_id_fkey",
+      "child": "author_earnings",
+      "parent": "app_users",
+      "child_columns": [
+        "author_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_earnings_chapter_id_fkey",
+      "child": "author_earnings",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_earnings_unlock_id_fkey",
+      "child": "author_earnings",
+      "parent": "chapter_unlocks",
+      "child_columns": [
+        "unlock_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_follows_author_id_fkey",
+      "child": "author_follows",
+      "parent": "app_users",
+      "child_columns": [
+        "author_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_follows_user_id_fkey",
+      "child": "author_follows",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_story_notes_story_id_fkey",
+      "child": "author_story_notes",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "author_wallets_user_id_fkey",
+      "child": "author_wallets",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "avatar_assets_owner_id_fkey",
+      "child": "avatar_assets",
+      "parent": "app_users",
+      "child_columns": [
+        "owner_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "chapter_revisions_chapter_id_fkey",
+      "child": "chapter_revisions",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "chapter_unlocks_chapter_id_fkey",
+      "child": "chapter_unlocks",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "chapter_unlocks_ledger_transaction_id_fkey",
+      "child": "chapter_unlocks",
+      "parent": "ledger_transactions",
+      "child_columns": [
+        "ledger_transaction_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "chapter_unlocks_user_id_fkey",
+      "child": "chapter_unlocks",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "chapters_published_revision_same_chapter",
+      "child": "chapters",
+      "parent": "chapter_revisions",
+      "child_columns": [
+        "id",
+        "published_revision"
+      ],
+      "parent_columns": [
+        "chapter_id",
+        "id"
+      ]
+    },
+    {
+      "name": "chapters_story_id_fkey",
+      "child": "chapters",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "comments_story_id_fkey",
+      "child": "comments",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "comments_user_id_fkey",
+      "child": "comments",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "cover_assets_owner_id_fkey",
+      "child": "cover_assets",
+      "parent": "app_users",
+      "child_columns": [
+        "owner_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "earning_ledger_entries_transaction_id_fkey",
+      "child": "earning_ledger_entries",
+      "parent": "earning_ledger_transactions",
+      "child_columns": [
+        "transaction_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "earning_ledger_transactions_actor_id_fkey",
+      "child": "earning_ledger_transactions",
+      "parent": "app_users",
+      "child_columns": [
+        "actor_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "earning_ledger_transactions_author_id_fkey",
+      "child": "earning_ledger_transactions",
+      "parent": "app_users",
+      "child_columns": [
+        "author_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "favorite_stories_story_id_fkey",
+      "child": "favorite_stories",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "favorite_stories_user_id_fkey",
+      "child": "favorite_stories",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "ledger_entries_transaction_id_fkey",
+      "child": "ledger_entries",
+      "parent": "ledger_transactions",
+      "child_columns": [
+        "transaction_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "ledger_transactions_user_id_fkey",
+      "child": "ledger_transactions",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "library_items_story_id_fkey",
+      "child": "library_items",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "library_items_user_id_fkey",
+      "child": "library_items",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "notification_reads_user_id_fkey",
+      "child": "notification_reads",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment_webhook_receipts_order_id_fkey",
+      "child": "payment_webhook_receipts",
+      "parent": "topup_orders",
+      "child_columns": [
+        "order_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "payout_attempts_confirmed_by_fkey",
+      "child": "payout_attempts",
+      "parent": "app_users",
+      "child_columns": [
+        "confirmed_by"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "payout_attempts_evidence_asset_id_fkey",
+      "child": "payout_attempts",
+      "parent": "private_assets",
+      "child_columns": [
+        "evidence_asset_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "payout_attempts_operator_id_fkey",
+      "child": "payout_attempts",
+      "parent": "app_users",
+      "child_columns": [
+        "operator_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "payout_attempts_withdrawal_id_fkey",
+      "child": "payout_attempts",
+      "parent": "withdrawal_requests",
+      "child_columns": [
+        "withdrawal_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "private_assets_owner_id_fkey",
+      "child": "private_assets",
+      "parent": "app_users",
+      "child_columns": [
+        "owner_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "reading_events_chapter_id_fkey",
+      "child": "reading_events",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "reading_events_story_id_fkey",
+      "child": "reading_events",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "reading_events_user_id_fkey",
+      "child": "reading_events",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "progress_chapter_same_story",
+      "child": "reading_progress",
+      "parent": "chapters",
+      "child_columns": [
+        "story_id",
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "story_id",
+        "id"
+      ]
+    },
+    {
+      "name": "reading_progress_chapter_id_fkey",
+      "child": "reading_progress",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "reading_progress_story_id_fkey",
+      "child": "reading_progress",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "reading_progress_user_id_fkey",
+      "child": "reading_progress",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "review_comments_reviewer_id_fkey",
+      "child": "review_comments",
+      "parent": "app_users",
+      "child_columns": [
+        "reviewer_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "review_comments_round_id_fkey",
+      "child": "review_comments",
+      "parent": "review_rounds",
+      "child_columns": [
+        "round_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "review_rounds_chapter_id_fkey",
+      "child": "review_rounds",
+      "parent": "chapters",
+      "child_columns": [
+        "chapter_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "review_rounds_reviewer_id_fkey",
+      "child": "review_rounds",
+      "parent": "app_users",
+      "child_columns": [
+        "reviewer_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "stories_owner_id_fkey",
+      "child": "stories",
+      "parent": "app_users",
+      "child_columns": [
+        "owner_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "story_embeddings_story_id_fkey",
+      "child": "story_embeddings",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "story_ratings_story_id_fkey",
+      "child": "story_ratings",
+      "parent": "stories",
+      "child_columns": [
+        "story_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "story_ratings_user_id_fkey",
+      "child": "story_ratings",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "support_tickets_user_id_fkey",
+      "child": "support_tickets",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "topup_orders_user_id_fkey",
+      "child": "topup_orders",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "user_interests_user_id_fkey",
+      "child": "user_interests",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "wallets_user_id_fkey",
+      "child": "wallets",
+      "parent": "app_users",
+      "child_columns": [
+        "user_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_allocations_earning_id_fkey",
+      "child": "withdrawal_allocations",
+      "parent": "author_earnings",
+      "child_columns": [
+        "earning_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_allocations_withdrawal_id_fkey",
+      "child": "withdrawal_allocations",
+      "parent": "withdrawal_requests",
+      "child_columns": [
+        "withdrawal_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_bank_same_owner_environment",
+      "child": "withdrawal_requests",
+      "parent": "author_bank_accounts",
+      "child_columns": [
+        "author_id",
+        "environment",
+        "bank_account_id"
+      ],
+      "parent_columns": [
+        "author_id",
+        "environment",
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_requests_approved_by_fkey",
+      "child": "withdrawal_requests",
+      "parent": "app_users",
+      "child_columns": [
+        "approved_by"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_requests_author_id_fkey",
+      "child": "withdrawal_requests",
+      "parent": "app_users",
+      "child_columns": [
+        "author_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    },
+    {
+      "name": "withdrawal_requests_bank_account_id_fkey",
+      "child": "withdrawal_requests",
+      "parent": "author_bank_accounts",
+      "child_columns": [
+        "bank_account_id"
+      ],
+      "parent_columns": [
+        "id"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "ai_requests",
+      "indexname": "ai_requests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX ai_requests_pkey ON public.ai_requests USING btree (id)"
+    },
+    {
+      "tablename": "ai_requests",
+      "indexname": "idx_ai_user_time",
+      "indexdef": "CREATE INDEX idx_ai_user_time ON public.ai_requests USING btree (user_id, created_at)"
+    },
+    {
+      "tablename": "annotations",
+      "indexname": "annotations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX annotations_pkey ON public.annotations USING btree (id)"
+    },
+    {
+      "tablename": "annotations",
+      "indexname": "annotations_user_chapter",
+      "indexdef": "CREATE INDEX annotations_user_chapter ON public.annotations USING btree (user_id, chapter_id)"
+    },
+    {
+      "tablename": "annotations",
+      "indexname": "annotations_user_id_mutation_id_key",
+      "indexdef": "CREATE UNIQUE INDEX annotations_user_id_mutation_id_key ON public.annotations USING btree (user_id, mutation_id)"
+    },
+    {
+      "tablename": "app_users",
+      "indexname": "app_users_email_key",
+      "indexdef": "CREATE UNIQUE INDEX app_users_email_key ON public.app_users USING btree (email)"
+    },
+    {
+      "tablename": "app_users",
+      "indexname": "app_users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX app_users_pkey ON public.app_users USING btree (id)"
+    },
+    {
+      "tablename": "app_users",
+      "indexname": "idx_user_handle_unique",
+      "indexdef": "CREATE UNIQUE INDEX idx_user_handle_unique ON public.app_users USING btree (user_handle)"
+    },
+    {
+      "tablename": "audit_events",
+      "indexname": "audit_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_events_pkey ON public.audit_events USING btree (id)"
+    },
+    {
+      "tablename": "author_bank_accounts",
+      "indexname": "author_bank_accounts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX author_bank_accounts_pkey ON public.author_bank_accounts USING btree (id)"
+    },
+    {
+      "tablename": "author_bank_accounts",
+      "indexname": "bank_owner_environment_identity",
+      "indexdef": "CREATE UNIQUE INDEX bank_owner_environment_identity ON public.author_bank_accounts USING btree (author_id, environment, id)"
+    },
+    {
+      "tablename": "author_bank_accounts",
+      "indexname": "idx_banks_author_environment",
+      "indexdef": "CREATE INDEX idx_banks_author_environment ON public.author_bank_accounts USING btree (author_id, environment)"
+    },
+    {
+      "tablename": "author_earnings",
+      "indexname": "author_earnings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX author_earnings_pkey ON public.author_earnings USING btree (id)"
+    },
+    {
+      "tablename": "author_earnings",
+      "indexname": "author_earnings_unlock_id_key",
+      "indexdef": "CREATE UNIQUE INDEX author_earnings_unlock_id_key ON public.author_earnings USING btree (unlock_id)"
+    },
+    {
+      "tablename": "author_earnings",
+      "indexname": "earnings_author_environment",
+      "indexdef": "CREATE INDEX earnings_author_environment ON public.author_earnings USING btree (author_id, environment, created_at, id)"
+    },
+    {
+      "tablename": "author_follows",
+      "indexname": "author_follows_pkey",
+      "indexdef": "CREATE UNIQUE INDEX author_follows_pkey ON public.author_follows USING btree (user_id, author_id)"
+    },
+    {
+      "tablename": "author_follows",
+      "indexname": "idx_author_follows_author",
+      "indexdef": "CREATE INDEX idx_author_follows_author ON public.author_follows USING btree (author_id)"
+    },
+    {
+      "tablename": "author_story_notes",
+      "indexname": "author_story_notes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX author_story_notes_pkey ON public.author_story_notes USING btree (story_id)"
+    },
+    {
+      "tablename": "author_wallets",
+      "indexname": "author_wallets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX author_wallets_pkey ON public.author_wallets USING btree (user_id, environment)"
+    },
+    {
+      "tablename": "avatar_assets",
+      "indexname": "avatar_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX avatar_assets_pkey ON public.avatar_assets USING btree (id)"
+    },
+    {
+      "tablename": "catalog_taxonomy",
+      "indexname": "catalog_taxonomy_kind_name_key",
+      "indexdef": "CREATE UNIQUE INDEX catalog_taxonomy_kind_name_key ON public.catalog_taxonomy USING btree (kind, name)"
+    },
+    {
+      "tablename": "catalog_taxonomy",
+      "indexname": "catalog_taxonomy_pkey",
+      "indexdef": "CREATE UNIQUE INDEX catalog_taxonomy_pkey ON public.catalog_taxonomy USING btree (id)"
+    },
+    {
+      "tablename": "chapter_revisions",
+      "indexname": "chapter_revisions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX chapter_revisions_pkey ON public.chapter_revisions USING btree (id)"
+    },
+    {
+      "tablename": "chapter_revisions",
+      "indexname": "idx_revisions_chapter_time",
+      "indexdef": "CREATE INDEX idx_revisions_chapter_time ON public.chapter_revisions USING btree (chapter_id, created_at, id)"
+    },
+    {
+      "tablename": "chapter_revisions",
+      "indexname": "revisions_chapter_identity",
+      "indexdef": "CREATE UNIQUE INDEX revisions_chapter_identity ON public.chapter_revisions USING btree (chapter_id, id)"
+    },
+    {
+      "tablename": "chapter_unlocks",
+      "indexname": "chapter_unlocks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX chapter_unlocks_pkey ON public.chapter_unlocks USING btree (id)"
+    },
+    {
+      "tablename": "chapter_unlocks",
+      "indexname": "chapter_unlocks_user_id_chapter_id_key",
+      "indexdef": "CREATE UNIQUE INDEX chapter_unlocks_user_id_chapter_id_key ON public.chapter_unlocks USING btree (user_id, chapter_id)"
+    },
+    {
+      "tablename": "chapter_unlocks",
+      "indexname": "idx_unlocks_chapter",
+      "indexdef": "CREATE INDEX idx_unlocks_chapter ON public.chapter_unlocks USING btree (chapter_id)"
+    },
+    {
+      "tablename": "chapters",
+      "indexname": "chapters_pkey",
+      "indexdef": "CREATE UNIQUE INDEX chapters_pkey ON public.chapters USING btree (id)"
+    },
+    {
+      "tablename": "chapters",
+      "indexname": "chapters_story_id_sequence_key",
+      "indexdef": "CREATE UNIQUE INDEX chapters_story_id_sequence_key ON public.chapters USING btree (story_id, sequence)"
+    },
+    {
+      "tablename": "chapters",
+      "indexname": "chapters_story_identity",
+      "indexdef": "CREATE UNIQUE INDEX chapters_story_identity ON public.chapters USING btree (story_id, id)"
+    },
+    {
+      "tablename": "chapters",
+      "indexname": "idx_chapters_story_status_sequence",
+      "indexdef": "CREATE INDEX idx_chapters_story_status_sequence ON public.chapters USING btree (story_id, status, sequence)"
+    },
+    {
+      "tablename": "comments",
+      "indexname": "comments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX comments_pkey ON public.comments USING btree (id)"
+    },
+    {
+      "tablename": "comments",
+      "indexname": "idx_comments_story_time",
+      "indexdef": "CREATE INDEX idx_comments_story_time ON public.comments USING btree (story_id, created_at, id)"
+    },
+    {
+      "tablename": "cover_assets",
+      "indexname": "cover_assets_file_name_key",
+      "indexdef": "CREATE UNIQUE INDEX cover_assets_file_name_key ON public.cover_assets USING btree (file_name)"
+    },
+    {
+      "tablename": "cover_assets",
+      "indexname": "cover_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cover_assets_pkey ON public.cover_assets USING btree (id)"
+    },
+    {
+      "tablename": "earning_ledger_entries",
+      "indexname": "earning_entries_transaction",
+      "indexdef": "CREATE INDEX earning_entries_transaction ON public.earning_ledger_entries USING btree (transaction_id)"
+    },
+    {
+      "tablename": "earning_ledger_entries",
+      "indexname": "earning_ledger_entries_pkey",
+      "indexdef": "CREATE UNIQUE INDEX earning_ledger_entries_pkey ON public.earning_ledger_entries USING btree (id)"
+    },
+    {
+      "tablename": "earning_ledger_transactions",
+      "indexname": "earning_ledger_transactions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX earning_ledger_transactions_pkey ON public.earning_ledger_transactions USING btree (id)"
+    },
+    {
+      "tablename": "earning_ledger_transactions",
+      "indexname": "earning_ledger_transactions_reference_key_key",
+      "indexdef": "CREATE UNIQUE INDEX earning_ledger_transactions_reference_key_key ON public.earning_ledger_transactions USING btree (reference_key)"
+    },
+    {
+      "tablename": "favorite_stories",
+      "indexname": "favorite_stories_pkey",
+      "indexdef": "CREATE UNIQUE INDEX favorite_stories_pkey ON public.favorite_stories USING btree (user_id, story_id)"
+    },
+    {
+      "tablename": "favorite_stories",
+      "indexname": "idx_favorites_story",
+      "indexdef": "CREATE INDEX idx_favorites_story ON public.favorite_stories USING btree (story_id)"
+    },
+    {
+      "tablename": "ledger_entries",
+      "indexname": "ledger_entries_pkey",
+      "indexdef": "CREATE UNIQUE INDEX ledger_entries_pkey ON public.ledger_entries USING btree (id)"
+    },
+    {
+      "tablename": "ledger_transactions",
+      "indexname": "ledger_transactions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX ledger_transactions_pkey ON public.ledger_transactions USING btree (id)"
+    },
+    {
+      "tablename": "ledger_transactions",
+      "indexname": "ledger_transactions_reference_key_key",
+      "indexdef": "CREATE UNIQUE INDEX ledger_transactions_reference_key_key ON public.ledger_transactions USING btree (reference_key)"
+    },
+    {
+      "tablename": "ledger_transactions",
+      "indexname": "ledger_user_time",
+      "indexdef": "CREATE INDEX ledger_user_time ON public.ledger_transactions USING btree (user_id, created_at)"
+    },
+    {
+      "tablename": "library_items",
+      "indexname": "idx_library_story",
+      "indexdef": "CREATE INDEX idx_library_story ON public.library_items USING btree (story_id)"
+    },
+    {
+      "tablename": "library_items",
+      "indexname": "library_items_pkey",
+      "indexdef": "CREATE UNIQUE INDEX library_items_pkey ON public.library_items USING btree (user_id, story_id)"
+    },
+    {
+      "tablename": "login_limits",
+      "indexname": "login_limits_pkey",
+      "indexdef": "CREATE UNIQUE INDEX login_limits_pkey ON public.login_limits USING btree (key_hash)"
+    },
+    {
+      "tablename": "notification_reads",
+      "indexname": "notification_reads_pkey",
+      "indexdef": "CREATE UNIQUE INDEX notification_reads_pkey ON public.notification_reads USING btree (user_id, event_key)"
+    },
+    {
+      "tablename": "payment_webhook_locks",
+      "indexname": "payment_webhook_locks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX payment_webhook_locks_pkey ON public.payment_webhook_locks USING btree (id)"
+    },
+    {
+      "tablename": "payment_webhook_receipts",
+      "indexname": "payment_webhook_receipts_bank_reference_key",
+      "indexdef": "CREATE UNIQUE INDEX payment_webhook_receipts_bank_reference_key ON public.payment_webhook_receipts USING btree (bank_reference)"
+    },
+    {
+      "tablename": "payment_webhook_receipts",
+      "indexname": "payment_webhook_receipts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX payment_webhook_receipts_pkey ON public.payment_webhook_receipts USING btree (provider, transaction_id)"
+    },
+    {
+      "tablename": "payout_attempts",
+      "indexname": "payout_attempts_bank_reference_key",
+      "indexdef": "CREATE UNIQUE INDEX payout_attempts_bank_reference_key ON public.payout_attempts USING btree (bank_reference)"
+    },
+    {
+      "tablename": "payout_attempts",
+      "indexname": "payout_attempts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX payout_attempts_pkey ON public.payout_attempts USING btree (id)"
+    },
+    {
+      "tablename": "payout_attempts",
+      "indexname": "payout_attempts_withdrawal_id_key",
+      "indexdef": "CREATE UNIQUE INDEX payout_attempts_withdrawal_id_key ON public.payout_attempts USING btree (withdrawal_id)"
+    },
+    {
+      "tablename": "private_assets",
+      "indexname": "private_assets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX private_assets_pkey ON public.private_assets USING btree (id)"
+    },
+    {
+      "tablename": "reading_events",
+      "indexname": "idx_reading_events_story_time",
+      "indexdef": "CREATE INDEX idx_reading_events_story_time ON public.reading_events USING btree (story_id, created_at)"
+    },
+    {
+      "tablename": "reading_events",
+      "indexname": "idx_reading_events_user_time",
+      "indexdef": "CREATE INDEX idx_reading_events_user_time ON public.reading_events USING btree (user_id, created_at)"
+    },
+    {
+      "tablename": "reading_events",
+      "indexname": "reading_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reading_events_pkey ON public.reading_events USING btree (id)"
+    },
+    {
+      "tablename": "reading_progress",
+      "indexname": "reading_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reading_progress_pkey ON public.reading_progress USING btree (user_id, story_id)"
+    },
+    {
+      "tablename": "registration_challenges",
+      "indexname": "idx_registration_email_created",
+      "indexdef": "CREATE INDEX idx_registration_email_created ON public.registration_challenges USING btree (email, created_at)"
+    },
+    {
+      "tablename": "registration_challenges",
+      "indexname": "idx_registration_ip_created",
+      "indexdef": "CREATE INDEX idx_registration_ip_created ON public.registration_challenges USING btree (request_ip_hash, created_at)"
+    },
+    {
+      "tablename": "registration_challenges",
+      "indexname": "registration_challenges_pkey",
+      "indexdef": "CREATE UNIQUE INDEX registration_challenges_pkey ON public.registration_challenges USING btree (id)"
+    },
+    {
+      "tablename": "review_comments",
+      "indexname": "review_comments_pkey",
+      "indexdef": "CREATE UNIQUE INDEX review_comments_pkey ON public.review_comments USING btree (id)"
+    },
+    {
+      "tablename": "review_comments",
+      "indexname": "review_comments_round",
+      "indexdef": "CREATE INDEX review_comments_round ON public.review_comments USING btree (round_id, created_at)"
+    },
+    {
+      "tablename": "review_rounds",
+      "indexname": "review_rounds_chapter_id_round_number_key",
+      "indexdef": "CREATE UNIQUE INDEX review_rounds_chapter_id_round_number_key ON public.review_rounds USING btree (chapter_id, round_number)"
+    },
+    {
+      "tablename": "review_rounds",
+      "indexname": "review_rounds_chapter_time",
+      "indexdef": "CREATE INDEX review_rounds_chapter_time ON public.review_rounds USING btree (chapter_id, created_at)"
+    },
+    {
+      "tablename": "review_rounds",
+      "indexname": "review_rounds_pkey",
+      "indexdef": "CREATE UNIQUE INDEX review_rounds_pkey ON public.review_rounds USING btree (id)"
+    },
+    {
+      "tablename": "search_embeddings",
+      "indexname": "search_embeddings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX search_embeddings_pkey ON public.search_embeddings USING btree (query_hash, model)"
+    },
+    {
+      "tablename": "stories",
+      "indexname": "idx_stories_owner_updated",
+      "indexdef": "CREATE INDEX idx_stories_owner_updated ON public.stories USING btree (owner_id, updated_at, id)"
+    },
+    {
+      "tablename": "stories",
+      "indexname": "idx_stories_published_updated",
+      "indexdef": "CREATE INDEX idx_stories_published_updated ON public.stories USING btree (status, updated_at, id)"
+    },
+    {
+      "tablename": "stories",
+      "indexname": "stories_pkey",
+      "indexdef": "CREATE UNIQUE INDEX stories_pkey ON public.stories USING btree (id)"
+    },
+    {
+      "tablename": "stories",
+      "indexname": "stories_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX stories_slug_key ON public.stories USING btree (slug)"
+    },
+    {
+      "tablename": "stories",
+      "indexname": "stories_status_updated",
+      "indexdef": "CREATE INDEX stories_status_updated ON public.stories USING btree (status, updated_at)"
+    },
+    {
+      "tablename": "story_embeddings",
+      "indexname": "story_embeddings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX story_embeddings_pkey ON public.story_embeddings USING btree (story_id, model)"
+    },
+    {
+      "tablename": "story_ratings",
+      "indexname": "story_ratings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX story_ratings_pkey ON public.story_ratings USING btree (user_id, story_id)"
+    },
+    {
+      "tablename": "support_tickets",
+      "indexname": "idx_support_user_time",
+      "indexdef": "CREATE INDEX idx_support_user_time ON public.support_tickets USING btree (user_id, created_at, id)"
+    },
+    {
+      "tablename": "support_tickets",
+      "indexname": "support_tickets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX support_tickets_pkey ON public.support_tickets USING btree (id)"
+    },
+    {
+      "tablename": "topup_orders",
+      "indexname": "topup_orders_pkey",
+      "indexdef": "CREATE UNIQUE INDEX topup_orders_pkey ON public.topup_orders USING btree (id)"
+    },
+    {
+      "tablename": "topup_orders",
+      "indexname": "topup_orders_transfer_code_key",
+      "indexdef": "CREATE UNIQUE INDEX topup_orders_transfer_code_key ON public.topup_orders USING btree (transfer_code)"
+    },
+    {
+      "tablename": "topup_orders",
+      "indexname": "topup_orders_user_id_idempotency_key_key",
+      "indexdef": "CREATE UNIQUE INDEX topup_orders_user_id_idempotency_key_key ON public.topup_orders USING btree (user_id, idempotency_key)"
+    },
+    {
+      "tablename": "user_interests",
+      "indexname": "user_interests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX user_interests_pkey ON public.user_interests USING btree (user_id, genre)"
+    },
+    {
+      "tablename": "wallets",
+      "indexname": "wallets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX wallets_pkey ON public.wallets USING btree (user_id)"
+    },
+    {
+      "tablename": "withdrawal_allocations",
+      "indexname": "idx_allocations_earning",
+      "indexdef": "CREATE INDEX idx_allocations_earning ON public.withdrawal_allocations USING btree (earning_id)"
+    },
+    {
+      "tablename": "withdrawal_allocations",
+      "indexname": "withdrawal_allocations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX withdrawal_allocations_pkey ON public.withdrawal_allocations USING btree (withdrawal_id, earning_id)"
+    },
+    {
+      "tablename": "withdrawal_requests",
+      "indexname": "withdrawal_author_environment",
+      "indexdef": "CREATE INDEX withdrawal_author_environment ON public.withdrawal_requests USING btree (author_id, environment, created_at)"
+    },
+    {
+      "tablename": "withdrawal_requests",
+      "indexname": "withdrawal_requests_author_id_idempotency_key_key",
+      "indexdef": "CREATE UNIQUE INDEX withdrawal_requests_author_id_idempotency_key_key ON public.withdrawal_requests USING btree (author_id, idempotency_key)"
+    },
+    {
+      "tablename": "withdrawal_requests",
+      "indexname": "withdrawal_requests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX withdrawal_requests_pkey ON public.withdrawal_requests USING btree (id)"
+    }
+  ]
+}

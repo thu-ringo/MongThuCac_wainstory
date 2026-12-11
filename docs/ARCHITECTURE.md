@@ -1,4 +1,6 @@
-# Kiến trúc triển khai Chạm Trang
+# Kiến trúc triển khai Wain Story
+
+Baseline database V17: [DB_CONTRACT.md](database/DB_CONTRACT.md), V1–V17, 43 bảng/299 trường/66 FK. Phần này mô tả kiến trúc; khi ghi chép cũ khác bản chốt, dùng tài liệu database mới.
 
 ## Quyết định
 
@@ -26,7 +28,7 @@ Một origin giúp cookie session và CSRF đơn giản hơn. Backend mặc đ�
 - `chapters` giữ metadata, quyền đọc, con trỏ revision và bản nháp có số phiên bản.
 - `chapter_revisions` giữ bản xuất bản bất biến: HTML đã làm sạch, các block text, số ký tự và SHA-256. Bản nháp không ghi đè nội dung đã xuất bản.
 - Database dùng TEXT cho nội dung; UTF-8 tiếng Việt vài nghìn hoặc vài chục nghìn chữ/chương không cần chuyển sang ảnh, PDF hay GridFS. Chi phí thực tế phụ thuộc cả revision, index và backup.
-- Bản này giới hạn mỗi chương 100.000 Unicode code point và HTML đầu vào 1 MB. Có thể điều chỉnh sau khi đo UX và tải; frontend vẫn chỉ lấy chương đang mở.
+- Bản này giới hạn mỗi chương 100.000 Unicode code point và HTML đầu vào 1.000.000 đơn vị UTF-16 (Java String.length), không phải chính xác 1 MB. Có thể điều chỉnh sau khi đo UX và tải; frontend vẫn chỉ lấy chương đang mở.
 - Danh sách truyện không trả body chương. Trước khi truy vấn body, backend kiểm tra trạng thái xuất bản, người dùng, chính sách free/xu và entitlement.
 - Tìm kiếm dùng `search_text` đã chuẩn hóa không dấu; lọc và LIMIT/OFFSET thực hiện tại database. LIKE chứa từ vẫn có thể quét dữ liệu; corpus lớn cần PostgreSQL pg_trgm/full-text, keyset pagination và đo EXPLAIN. Không tuyên bố B-tree giải quyết LIKE '%từ%'.
 
@@ -36,7 +38,7 @@ Một origin giúp cookie session và CSRF đơn giản hơn. Backend mặc đ�
 
 Mở chương chạy trong **một transaction database**: khóa ví → kiểm tra entitlement có sẵn → khóa dữ liệu chương → xác nhận giá → trừ xu → ghi ledger → thêm entitlement. `(user_id,chapter_id)` là unique. Không tách trừ tiền và cấp quyền thành hai HTTP request độc lập.
 
-Mỗi giao dịch có hai `ledger_entries` đối dấu, tổng bằng 0. Đây là sổ theo dõi xu nội bộ cho demo, chưa phải phân hệ kế toán tiền thật hay tính thuế/chi trả tác giả. Chưa triển khai hoàn tiền và chargeback.
+Mỗi giao dịch có hai `ledger_entries` đối dấu, tổng bằng 0. Sổ xu tách với sổ thu nhập VNĐ tác giả 70/30 và luồng rút/duyệt/đối soát thủ công ở V16. DEMO/LIVE không gộp; kiểm chứng ngân hàng thật, hoàn tiền và chargeback chưa hoàn thiện.
 
 ## Đồng bộ, quyền và chống xung đột
 
@@ -63,3 +65,7 @@ Lưới bìa và các vùng bố cục thay đổi theo chiều rộng; ảnh c�
 5. Tách search/recommendation trước khi cân nhắc tách wallet; chỉ tách khi đo được nút thắt và có năng lực vận hành.
 
 Các bước 2–5 là phương án kiến trúc tiếp theo, chưa được tích hợp trong mã hiện tại.
+
+## Bổ sung vận hành và tài chính V19
+
+Frontend hiện nằm trong frontend/, cùng cấp backend/. V19 thêm phân quyền tài chính độc lập với ADMIN, nâng tổng lên 44 bảng/303 trường/68 FK; xem [EVOLUTION_V19.md](database/EVOLUTION_V19.md). Profile production và mẫu triển khai, phạm vi đo tải và các điều kiện còn phải hoàn tất trước khi vận hành tiền thật ở [PRODUCTION.md](PRODUCTION.md).

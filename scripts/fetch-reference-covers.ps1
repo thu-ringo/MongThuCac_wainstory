@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$assets=Join-Path $projectRoot 'web\public\covers\reference'
+$assets=Join-Path $projectRoot 'frontend\public\covers\reference'
 New-Item -ItemType Directory -Force -Path $assets | Out-Null
 $items=@(
  @{slug='hai-dua-tre';page='https://nxbvanhoc.com.vn/hai-dua-tre';caption='Bìa ấn bản Hai đứa trẻ · NXB Văn Học'},

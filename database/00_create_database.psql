@@ -1,0 +1,12 @@
+-- For psql only. Run connected to postgres as the installation administrator.
+-- Deliberately fails if the role/database already exists; never drops or replaces anything.
+\set ON_ERROR_STOP on
+CREATE ROLE mongthucac LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+\echo Set a private password for role mongthucac. The input will be hidden.
+\password mongthucac
+CREATE DATABASE mongthucac OWNER mongthucac ENCODING 'UTF8' TEMPLATE template0;
+ALTER DATABASE mongthucac SET timezone TO 'UTC';
+\connect mongthucac
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE, CREATE ON SCHEMA public TO mongthucac;
+\echo Database created. Now connect as mongthucac and run 01_schema.sql.

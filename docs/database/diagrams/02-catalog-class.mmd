@@ -1,0 +1,85 @@
+classDiagram
+  direction LR
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class AuthorStoryNotes {
+    <<entity>>
+    +UUID story_id
+    +String characters_text
+    +String private_notes
+    +Integer version
+  }
+  class CatalogTaxonomy {
+    <<entity>>
+    +UUID id
+    +String kind
+    +String name
+    +String description
+    +String icon
+    +String color
+    +Integer version
+  }
+  class ChapterRevision {
+    <<entity>>
+    +UUID id
+    +UUID chapter_id
+    +String html_body
+    +String blocks_json
+    +Integer char_count
+    +String checksum
+    +LocalDateTime created_at
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +String review_status
+    +String policy
+    +Integer coin_price
+    +UUID published_revision
+    +String draft_html
+    +Integer draft_version
+    +String review_note
+    +LocalDateTime created_at
+    +LocalDateTime updated_at
+    +String draft_title
+  }
+  class CoverAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String file_name
+    +Integer width
+    +Integer height
+    +LocalDateTime created_at
+  }
+  class Story {
+    <<entity>>
+    +UUID id
+    +String slug
+    +UUID owner_id
+    +String title
+    +String author_name
+    +String synopsis
+    +String genre
+    +String cover_url
+    +String status
+    +Boolean monetized
+    +String source_url
+    +String attribution
+    +LocalDateTime created_at
+    +LocalDateTime updated_at
+    +String search_text
+  }
+  Story "1" --> "0..1" AuthorStoryNotes : story_id
+  Chapter "1" --> "0..*" ChapterRevision : chapter_id
+  ChapterRevision "0..1" --> "0..*" Chapter : id,published_revision
+  Story "1" --> "0..*" Chapter : story_id
+  AppUser "1" --> "0..*" CoverAsset : owner_id
+  AppUser "1" --> "0..*" Story : owner_id

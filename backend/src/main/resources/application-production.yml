@@ -1,0 +1,41 @@
+# Activate together with postgres: SPRING_PROFILES_ACTIVE=postgres,production
+server:
+  shutdown: graceful
+  forward-headers-strategy: none
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        secure: true
+  tomcat:
+    threads:
+      max: 120
+      min-spare: 10
+    accept-count: 100
+    connection-timeout: 10s
+  compression:
+    enabled: true
+    min-response-size: 2048
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      minimum-idle: 5
+      connection-timeout: 5000
+      validation-timeout: 2000
+      max-lifetime: 1800000
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 100ms,300ms,1s,2s
+app:
+  trusted-proxy-header: true
+  finance-mfa-required: true
+  demo: false
+  payment-mode: ${PAYMENT_MODE:DISABLED}
+  finance-separation: true

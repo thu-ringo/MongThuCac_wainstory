@@ -1,0 +1,197 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bắt đầu với PostgreSQL · Wain Story</title><style>:root{color-scheme:light;--ink:#39263c;--plum:#704864;--gold:#bf9b65;--paper:#fffaf3}*{box-sizing:border-box}body{margin:0;background:#f5efeb;color:var(--ink);font:15px/1.75 Arial,sans-serif}header{background:#39283f;color:#f9ead1;padding:28px max(24px,calc((100% - 1180px)/2));border-bottom:3px solid var(--gold)}header p{margin:5px 0 0;color:#d9c7d5}header h1{font:32px/1.25 Georgia,serif;margin:0}nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;background:#f3e4ea;border-bottom:1px solid #d4bbc6;position:sticky;top:0;z-index:5}nav a,.button,button{border:1px solid #c8a5b8;border-radius:8px;padding:7px 12px;color:var(--plum);text-decoration:none;background:#fffaf5;cursor:pointer;font:inherit}a{color:#80516d}main{max-width:1240px;padding:28px;margin:auto;background:var(--paper)}h1,h2,h3{line-height:1.35}main h1{font-size:28px}h2{color:#6e445e;margin-top:36px;padding-bottom:8px;border-bottom:1px solid #d8bdc9}h3{font-size:18px;margin-top:26px}p{margin:12px 0}pre{padding:18px;background:#31283a;color:#f5e8d4;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace}code{font-family:Consolas,monospace;font-size:.92em}p code,li code,td code{background:#efe3e9;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0}th{text-align:left;background:#eee0e7;color:#523249}td,th{padding:10px;border:1px solid #e3ced7;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#fbf2ed}blockquote{margin:20px 0;padding:14px 20px;background:#f2e7ec;border-left:4px solid var(--gold)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}.cards a{padding:22px;border:1px solid #ceb1be;border-radius:12px;background:linear-gradient(130deg,#fffaf5,#f0e0e8);text-decoration:none}.cards strong{display:block;font:22px Georgia;margin-bottom:5px}.muted{color:#816c7c}.search{display:flex;gap:12px;align-items:center;padding:16px 0}.search input{width:100%;max-width:650px;padding:12px;border:1px solid #c8a5b8;border-radius:9px;background:white;font:inherit}.entity{scroll-margin-top:90px}.entity summary{font-size:19px;font-weight:bold;cursor:pointer;padding:12px 16px;background:#eee0e7;border:1px solid #ceb3c0;border-radius:9px}.entity{margin:18px 0}.entity>div{padding:10px 12px;border:1px solid #e0c8d3;border-radius:0 0 9px 9px;overflow:auto}.entity table{min-width:950px}.badge{font-size:11px;background:#e6d4df;border-radius:5px;padding:3px 6px;white-space:nowrap}footer{max-width:1240px;margin:auto;padding:20px 28px;color:#796173;font-size:12px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;background:#eee0e7}.toolbar select{padding:10px;font:inherit;color:var(--ink);max-width:100%;border:1px solid #c6a4b6;border-radius:8px}.canvas{height:75vh;overflow:auto;background:white;padding:20px;border:1px solid #d8c3ce}.canvas svg{max-width:none!important;display:block}.legend{padding:12px 0;font-size:13px}.diagram-view{max-width:none;padding:20px}.diagram-view h2{margin-top:0}@media(max-width:650px){header h1{font-size:25px}main{padding:18px}nav{position:static;padding:10px}table{font-size:12px}.table-wrap{overflow:auto}.toolbar{align-items:stretch}.toolbar select{width:100%}}@media print{nav,.toolbar,.search{display:none}body,main{background:white}header{background:white;color:#38273e;padding:0 0 20px}header p{color:#65475b}main{padding:0}pre{background:#f2edf0;color:#38273e}h2,h3{break-after:avoid}tr{break-inside:avoid}.canvas{height:auto;overflow:visible}.entity>div{overflow:visible}.entity table{min-width:0}}.entity table{min-width:1250px}.entity :is(th,td):nth-child(1){min-width:180px;white-space:nowrap}.entity :is(th,td):nth-child(2){min-width:210px}.entity :is(th,td):nth-child(3){min-width:140px;white-space:nowrap}.entity :is(th,td):nth-child(4){min-width:65px;white-space:nowrap}.entity :is(th,td):nth-child(5){min-width:70px}.entity :is(th,td):nth-child(6){min-width:180px}.entity :is(th,td):nth-child(7){min-width:340px}header h1,.cards strong{font-family:'Segoe UI',Arial,sans-serif}</style></head><body><header><h1>Bắt đầu với PostgreSQL</h1><p>Wain Story · Database v1 / V17 · PostgreSQL 17 · 10/12/2026</p></header><nav><a href="index.html">Tổng quan</a><a href="contract.html">Bản chốt DB</a><a href="data-dictionary.html">43 bảng / 299 trường</a><a href="diagrams.html">ERD & Class</a><a href="beginner.html">Hướng dẫn PostgreSQL</a><a href="../../database/01_schema.sql">SQL tổng</a></nav><main class=""><h1>Hướng dẫn PostgreSQL từ đầu — Wain Story</h1>
+<p>Hướng dẫn cho Windows, PostgreSQL 17 và pgAdmin 4. Có thể cài bản cập nhật mới nhất thuộc dòng 17.x. Không cần cài MySQL/MariaDB cho source này. Chưa chuyển dữ liệu H2 hiện tại; bạn đang tạo <strong>một database mới, chưa có truyện hoặc tài khoản mẫu</strong>.</p>
+<h2>1. Hiểu các khái niệm trước khi bấm</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Ý nghĩa trong project</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PostgreSQL server</td>
+<td>Dịch vụ lưu và truy vấn dữ liệu, thường chạy cổng 5432</td>
+</tr>
+<tr>
+<td>pgAdmin</td>
+<td>Giao diện quản lý PostgreSQL, không phải một loại database khác</td>
+</tr>
+<tr>
+<td>psql</td>
+<td>Công cụ dòng lệnh đi kèm PostgreSQL để chạy SQL/file</td>
+</tr>
+<tr>
+<td>postgres</td>
+<td>Tài khoản quản trị cài đặt và database bảo trì mặc định; không dùng làm tài khoản ứng dụng</td>
+</tr>
+<tr>
+<td>mongthucac</td>
+<td>Tên database mới <strong>và</strong> role riêng của project trong hướng dẫn này</td>
+</tr>
+<tr>
+<td>public</td>
+<td>Schema chứa 43 bảng của project</td>
+</tr>
+<tr>
+<td>Flyway</td>
+<td>Quản lý thứ tự nâng cấp V1…V17 để các máy tạo cùng cấu trúc</td>
+</tr>
+</tbody></table></div>
+<p><code>chamtrang</code> xuất hiện trong compose/cấu hình cũ là tên kỹ thuật cũ; hướng dẫn mới dùng <code>mongthucac</code> và cấu hình DATABASE_URL rõ ràng. Không đổi tên hay xóa database cũ.</p>
+<h2>2. Cài PostgreSQL và pgAdmin</h2>
+<ol>
+<li>Mở <a href="https://www.postgresql.org/download/windows/">trang tải PostgreSQL cho Windows</a>, chọn installer EDB và PostgreSQL 17.x, Windows x64.</li>
+<li>Khi chọn thành phần, giữ PostgreSQL Server, pgAdmin 4 và Command Line Tools. StackBuilder không bắt buộc cho project.</li>
+<li>Ghi nhớ thư mục cài, thường là <code>C:\Program Files\PostgreSQL\17</code>. Thư mục dữ liệu nên có đủ dung lượng; không để trong thư mục source được Git quản lý.</li>
+<li>Đặt mật khẩu riêng cho tài khoản <code>postgres</code>. Đây là mật khẩu quản trị máy PostgreSQL, <strong>khác</strong> mật khẩu quản trị viên trên website. Không gửi vào chat hoặc GitHub.</li>
+<li>Chọn cổng 5432 nếu còn trống. Nếu installer báo đã có PostgreSQL trên cổng này, xác định dịch vụ hiện có trước; không gỡ/xóa dữ liệu. Có thể dùng cổng khác và sửa cùng cổng trong lệnh/config.</li>
+<li>Hoàn tất cài đặt. Mở pgAdmin từ Start Menu. Master password của pgAdmin, nếu được hỏi, dùng để bảo vệ mật khẩu kết nối đã lưu, không thay mật khẩu role postgres.</li>
+</ol>
+<p>Kiểm tra ở PowerShell:</p>
+<pre><code class="language-powershell">&amp; &quot;C:\Program Files\PostgreSQL\17\bin\psql.exe&quot; --version
+Get-Service *postgres*
+</code></pre>
+<p>Nếu service chưa chạy, khởi động đúng dịch vụ PostgreSQL trong Windows Services. Không cần mở cổng ra Internet; project mới dùng 127.0.0.1.</p>
+<h2>3. Tạo database bằng một lệnh tổng — cách khuyến nghị</h2>
+<p>Mở PowerShell trong thư mục project:</p>
+<pre><code class="language-powershell">cd D:\KLTN\cham-trang
+.\scripts\init-postgres.ps1 -PgBin &quot;C:\Program Files\PostgreSQL\17\bin&quot;
+</code></pre>
+<p>Script lần lượt:</p>
+<ol>
+<li>Kết nối database <code>postgres</code> với role quản trị <code>postgres</code> và hỏi mật khẩu nếu cần.</li>
+<li>Tạo role <code>mongthucac</code> không có quyền superuser/tạo role/tạo database.</li>
+<li>Hỏi bạn đặt mật khẩu cho role <code>mongthucac</code> qua <code>\password</code>; nhập hai lần, ký tự không hiển thị.</li>
+<li>Tạo database <code>mongthucac</code> thuộc role đó, UTF-8, múi giờ UTC, hạn chế quyền CREATE public schema.</li>
+<li>Kết nối bằng role <code>mongthucac</code>, hỏi mật khẩu vừa đặt, chạy <code>database/01_schema.sql</code>.</li>
+<li>Chạy <code>database/02_verify.sql</code>; kết quả số bảng nghiệp vụ là <strong>43</strong>, lịch sử Flyway có V1 đến V17 đều thành công.</li>
+</ol>
+<p>Nếu PowerShell chặn chạy script, dùng cho lần chạy này:</p>
+<pre><code class="language-powershell">powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\init-postgres.ps1 -PgBin &quot;C:\Program Files\PostgreSQL\17\bin&quot;
+</code></pre>
+<p>Nếu cổng là 5433:</p>
+<pre><code class="language-powershell">.\scripts\init-postgres.ps1 -PgBin &quot;C:\Program Files\PostgreSQL\17\bin&quot; -Port 5433
+</code></pre>
+<p>Script <strong>không</strong> có DROP DATABASE, DROP SCHEMA hay thay mật khẩu của role đang có. Nếu đã tồn tại role/database cùng tên, nó dừng để bạn kiểm tra, không tự ghi đè. Sau khi tạo được role/database nhưng bước schema lỗi, chỉ sửa nguyên nhân rồi chạy bước schema ở phần 4, không chạy lại toàn bộ từ đầu.</p>
+<h2>4. Hai câu lệnh nếu muốn tự chạy từng file</h2>
+<p>Chạy từ thư mục project. <code>00_create_database.psql</code> dành cho <strong>psql</strong>, không dán nguyên vào pgAdmin Query Tool vì nó chứa lệnh <code>\password</code>, <code>\connect</code>.</p>
+<pre><code class="language-powershell">&amp; &quot;C:\Program Files\PostgreSQL\17\bin\psql.exe&quot; -X -h 127.0.0.1 -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 -f .\database\00_create_database.psql
+
+&amp; &quot;C:\Program Files\PostgreSQL\17\bin\psql.exe&quot; -X -h 127.0.0.1 -p 5432 -U mongthucac -d mongthucac -v ON_ERROR_STOP=1 -f .\database\01_schema.sql
+</code></pre>
+<p><code>01_schema.sql</code> là SQL PostgreSQL thuần, có transaction, đầy đủ CREATE/ALTER/INDEX và lịch sử Flyway. Nếu một bước schema lỗi thì transaction rollback, không giữ nửa cấu trúc. <code>CREATE DATABASE</code> phải chạy riêng ngoài transaction; đó là lý do tách file 00 và 01.</p>
+<p>Chỉ chạy file 01 <strong>một lần trên database trống</strong>. Khi source có migration V18 trở lên, để Flyway nâng cấp; không replay file tổng trên dữ liệu đang có.</p>
+<h2>5. Kết nối và xem bảng trong pgAdmin</h2>
+<ol>
+<li>Trong pgAdmin chọn Register → Server nếu chưa có kết nối local.</li>
+<li>General/Name: <code>PostgreSQL local</code>. Connection: Host <code>127.0.0.1</code>, Port <code>5432</code>, Maintenance database <code>postgres</code>, Username <code>postgres</code>, mật khẩu quản trị đã chọn.</li>
+<li>Sau khi chạy script, Refresh mục Databases. Mở <code>mongthucac → Schemas → public → Tables</code>.</li>
+<li>Bạn thấy 43 bảng nghiệp vụ và 1 bảng <code>flyway_schema_history</code>. Chưa có tác phẩm/người dùng/đơn nạp là đúng, không phải lỗi script.</li>
+<li>Để chạy Query Tool bằng tài khoản ứng dụng, đăng ký một kết nối thứ hai: tên <code>Wain Story</code>, Host <code>127.0.0.1</code>, Port <code>5432</code>, Maintenance database <code>mongthucac</code>, Username <code>mongthucac</code>, mật khẩu role project. Dùng kết nối này để kiểm tra schema.</li>
+</ol>
+<p>Mở Query Tool trên đúng database <code>mongthucac</code> rồi chạy:</p>
+<pre><code class="language-sql">SELECT current_database(), current_user;
+SHOW server_encoding;
+SHOW timezone;
+
+SELECT count(*) AS business_tables
+FROM information_schema.tables
+WHERE table_schema = &#39;public&#39;
+  AND table_type = &#39;BASE TABLE&#39;
+  AND table_name &lt;&gt; &#39;flyway_schema_history&#39;;
+
+SELECT version, description, success
+FROM flyway_schema_history
+ORDER BY installed_rank;
+</code></pre>
+<p>Để xem cấu trúc một bảng, chọn Properties → Columns/Constraints hoặc mở <code>DATA_DICTIONARY.md</code>. Không cần nhập dữ liệu mẫu để chứng minh bảng có tồn tại.</p>
+<h3>Nếu chỉ dùng giao diện pgAdmin, không dùng script 00</h3>
+<p>Kết nối <code>postgres</code> → Login/Group Roles → Create → Login/Group Role, đặt tên <code>mongthucac</code>, mật khẩu ở Definition và cho Can login = Yes; không bật Superuser/Create roles/Create databases. Sau đó Databases → Create → Database: tên <code>mongthucac</code>, Owner <code>mongthucac</code>, Encoding UTF8.</p>
+<p>Kết nối vào database mới, chạy <code>ALTER DATABASE mongthucac SET timezone TO &#39;UTC&#39;;</code> với quyền owner/admin. Sau đó mở kết nối thứ hai bằng <strong>role mongthucac</strong> như trên, mở Query Tool, File → Open file <code>database/01_schema.sql</code>, Execute. Điều này tránh vô tình tạo bảng do superuser postgres sở hữu.</p>
+<h2>6. Nối website vào database mới khi bạn sẵn sàng</h2>
+<p>Hiện website đang dùng H2 local. Chưa cần chuyển ngay để đọc/duyệt tài liệu DB. Khi muốn chuyển:</p>
+<ol>
+<li>Dừng backend/frontend bằng <code>stop.cmd</code>; giữ nguyên dữ liệu H2 và file cấu hình hiện có để có đường quay lại.</li>
+<li>Trong <code>.env.local</code>, <strong>chỉ thêm/cập nhật</strong> các dòng dưới; không ghi đè các dòng SMTP/AI/OTP/AES đã có.</li>
+</ol>
+<pre><code class="language-dotenv">DATABASE_URL=jdbc:postgresql://127.0.0.1:5432/mongthucac
+DATABASE_USER=mongthucac
+DATABASE_PASSWORD=mat-khau-role-mongthucac-ban-vua-dat
+APP_DEMO=false
+PAYOUT_MODE=DISABLED
+</code></pre>
+<ol start="3">
+<li>Ở PowerShell chạy source, bật profile PostgreSQL và JVM UTC:</li>
+</ol>
+<pre><code class="language-powershell">$env:SPRING_PROFILES_ACTIVE = &#39;postgres&#39;
+$env:JAVA_TOOL_OPTIONS = &#39;-Duser.timezone=UTC&#39;
+.\start.cmd
+</code></pre>
+<p><code>SPRING_PROFILES_ACTIVE</code> cần đặt trong terminal như trên; launcher hiện đọc các biến DATABASE/APP từ <code>.env.local</code> nhưng không tự đọc mọi tên SPRING_ vào process. Nếu quên bật profile, backend vẫn dùng H2. Không cần sửa application.yml bằng mật khẩu rõ.</p>
+<ol start="4">
+<li>Backend mới build sẽ thấy 17 migration đã có trong lịch sử và validate, không tạo lại bảng. Không cần bật baseline-on-migrate hoặc tắt Flyway.</li>
+<li><code>APP_DEMO=false</code> ngăn seed truyện/tài khoản/giao dịch mẫu. Database trống chưa có tài khoản quản trị; việc tạo admin/dữ liệu ban đầu sẽ làm ở bước chốt dữ liệu sau, không lấy admin PostgreSQL để đăng nhập website.</li>
+</ol>
+<p>Role <code>mongthucac</code> là owner không-superuser để học/chạy local. Khi triển khai thật, nên tách role migration có DDL và role runtime chỉ có quyền DML cần thiết. Việc đó cần cấu hình Flyway riêng, không tự dùng superuser cho API.</p>
+<h2>7. Kiểm tra dữ liệu văn bản dài</h2>
+<p>Trong Query Tool, chạy câu SELECT không chèn dữ liệu:</p>
+<pre><code class="language-sql">SELECT length(repeat(&#39;Trăng sáng trên Wain Story. &#39;, 10000)) AS characters,
+       octet_length(repeat(&#39;Trăng sáng trên Wain Story. &#39;, 10000)) AS utf8_bytes;
+
+SELECT pg_size_pretty(pg_database_size(current_database())) AS db_size;
+SELECT pg_size_pretty(pg_total_relation_size(&#39;chapter_revisions&#39;)) AS revisions_with_toast_indexes;
+</code></pre>
+<p>Kết quả ký tự và byte khác nhau vì tiếng Việt mã hóa UTF-8. <code>TEXT</code> lưu văn bản dài; TOAST tự xử lý nén/lưu ngoài trang. API vẫn áp dụng giới hạn chương để người dùng dễ đọc và chống request quá lớn, không phải vì database chỉ chứa được một truyện ngắn.</p>
+<h2>8. Sao lưu trước khi có dữ liệu thật</h2>
+<p>Trong PowerShell, chọn đường dẫn backup ngoài Git:</p>
+<pre><code class="language-powershell">&amp; &quot;C:\Program Files\PostgreSQL\17\bin\pg_dump.exe&quot; -h 127.0.0.1 -p 5432 -U mongthucac -d mongthucac -Fc -f &quot;D:\MTC-backups\mongthucac.backup&quot;
+</code></pre>
+<p>Tạo thư mục backup trước nếu chưa có. File <code>-Fc</code> dùng với pg_restore; không dán vào Query Tool. Khi thử khôi phục, tạo <strong>một database mới</strong> rồi restore vào đó; không thử ghi đè database đang dùng. Backup DB chưa bao gồm thư mục ảnh bìa/avatar và khóa mã hóa ngoài DB; cần sao lưu các phần đó riêng và kiểm tra phục hồi thực tế.</p>
+<p>Không commit backup chứa thông tin cá nhân/tài khoản vào GitHub. <code>.env.local</code> không phải file để chia sẻ.</p>
+<h2>9. Lỗi thường gặp</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Cách kiểm tra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>psql not recognized</td>
+<td>Dùng đường dẫn đầy đủ tới psql.exe như hướng dẫn, không cần sửa PATH ngay</td>
+</tr>
+<tr>
+<td>connection refused</td>
+<td>Kiểm tra dịch vụ PostgreSQL đang chạy, đúng host/cổng</td>
+</tr>
+<tr>
+<td>password authentication failed</td>
+<td>Kiểm tra đúng role postgres hoặc mongthucac; mật khẩu DB khác mật khẩu website</td>
+</tr>
+<tr>
+<td>role/database already exists</td>
+<td>Dừng script tổng; xem đối tượng đã có. Nếu database trống, chỉ chạy 01; không tự DROP dữ liệu</td>
+</tr>
+<tr>
+<td>public schema is not empty</td>
+<td>Không chạy lại SQL tổng. Dùng Flyway cho database có dữ liệu/lịch sử</td>
+</tr>
+<tr>
+<td>relation already exists/Flyway checksum mismatch</td>
+<td>Kiểm tra đã dùng đúng database và đúng bộ migration. Không tắt validate hoặc sửa checksum để lờ lỗi</td>
+</tr>
+<tr>
+<td>app vẫn hiện dữ liệu demo</td>
+<td>Kiểm tra SPRING_PROFILES_ACTIVE, URL, APP_DEMO và dừng đúng instance backend cũ</td>
+</tr>
+<tr>
+<td>chữ tiếng Việt lỗi</td>
+<td>Kiểm tra server_encoding=UTF8 và file SQL UTF-8; không đổi sang ANSI</td>
+</tr>
+<tr>
+<td>permission denied</td>
+<td>Dùng role owner tạo schema; đừng tạo nửa bảng bằng postgres rồi chạy nửa còn lại bằng role khác</td>
+</tr>
+</tbody></table></div>
+<p>Nguồn chính thức: <a href="https://www.postgresql.org/download/windows/">Windows installer</a>, <a href="https://www.postgresql.org/docs/17/manage-ag-createdb.html">CREATE DATABASE</a>, <a href="https://www.postgresql.org/docs/17/app-psql.html">psql</a>, <a href="https://www.postgresql.org/docs/17/app-pgdump.html">pg_dump</a>.</p>
+</main><footer>Tài liệu cấu trúc, không chứa dữ liệu người dùng hay khóa bí mật. Mô hình thực thể thiết kế bám schema Spring JDBC hiện có.</footer></body></html>

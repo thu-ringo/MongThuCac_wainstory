@@ -1,0 +1,64 @@
+erDiagram
+  direction LR
+  ai_requests {
+    uuid id PK
+    uuid user_id FK
+    varchar_30 feature
+    timestamptz created_at
+  }
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  audit_events {
+    uuid id PK
+    uuid actor_id FK
+    varchar_60 action
+    uuid target_id
+    varchar_2000 detail
+    timestamp created_at
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  reading_events {
+    uuid id PK
+    uuid session_id
+    uuid user_id FK
+    uuid story_id FK
+    uuid chapter_id FK
+    varchar_30 event_type
+    integer active_seconds
+    integer progress_percent
+    timestamptz created_at
+  }
+  search_embeddings {
+    varchar_64 query_hash PK
+    varchar_120 model PK
+    text vector_json
+    timestamptz created_at
+  }
+  stories {
+    uuid id PK
+    uuid owner_id FK
+    varchar_200 title
+    varchar_20 status
+  }
+  story_embeddings {
+    uuid story_id PK, FK
+    varchar_120 model PK
+    varchar_64 content_hash
+    text vector_json
+    timestamptz updated_at
+  }
+  app_users ||..o{ ai_requests : "user_id"
+  app_users |o..o{ audit_events : "actor_id"
+  chapters |o..o{ reading_events : "chapter_id"
+  stories |o..o{ reading_events : "story_id"
+  app_users |o..o{ reading_events : "user_id"
+  stories ||..o{ story_embeddings : "story_id"

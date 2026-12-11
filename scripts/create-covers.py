@@ -1,6 +1,6 @@
 from pathlib import Path
 import html,textwrap
-root=Path(__file__).resolve().parent.parent/'web/public/covers'
+root=Path(__file__).resolve().parent.parent/'frontend/public/covers'
 root.mkdir(parents=True,exist_ok=True)
 books=[
 ('hai-dua-tre','HAI ĐỨA TRẺ','THẠCH LAM','#26394b','#d6b780','night'),

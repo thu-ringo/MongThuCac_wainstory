@@ -1,0 +1,25 @@
+{$SITE_DOMAIN} {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+    request_body {
+        max_size 6MB
+    }
+    handle /api/* {
+        header Cache-Control "no-store, private"
+        reverse_proxy api:8090 {
+            header_up X-Wain-Client-IP {remote_host}
+        }
+    }
+    handle /media/* {
+        reverse_proxy api:8090
+    }
+    handle {
+        reverse_proxy frontend:3000
+    }
+}

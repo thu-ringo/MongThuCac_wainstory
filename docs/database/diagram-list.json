@@ -1,0 +1,146 @@
+[
+  {
+    "id": "00-overview-erd",
+    "title": "Toàn bộ 43 bảng — ERD",
+    "file": "diagrams/00-overview-erd.svg",
+    "source": "diagrams/00-overview-erd.mmd",
+    "width": 2677.34765625,
+    "height": 6492.5751953125,
+    "texts": 593
+  },
+  {
+    "id": "00-overview-class",
+    "title": "Toàn bộ 43 bảng — Class",
+    "file": "diagrams/00-overview-class.svg",
+    "source": "diagrams/00-overview-class.mmd",
+    "width": 2123.096923828125,
+    "height": 4975.39990234375,
+    "texts": 405
+  },
+  {
+    "id": "01-identity-erd",
+    "title": "Tài khoản và hồ sơ — ERD",
+    "file": "diagrams/01-identity-erd.svg",
+    "source": "diagrams/01-identity-erd.mmd",
+    "width": 724.07763671875,
+    "height": 1311,
+    "texts": 143
+  },
+  {
+    "id": "01-identity-class",
+    "title": "Tài khoản và hồ sơ — Class",
+    "file": "diagrams/01-identity-class.svg",
+    "source": "diagrams/01-identity-class.mmd",
+    "width": 618.820556640625,
+    "height": 928.5,
+    "texts": 50
+  },
+  {
+    "id": "02-catalog-erd",
+    "title": "Truyện và nội dung chương — ERD",
+    "file": "diagrams/02-catalog-erd.svg",
+    "source": "diagrams/02-catalog-erd.mmd",
+    "width": 1636.4814453125,
+    "height": 1179.4375,
+    "texts": 237
+  },
+  {
+    "id": "02-catalog-class",
+    "title": "Truyện và nội dung chương — Class",
+    "file": "diagrams/02-catalog-class.svg",
+    "source": "diagrams/02-catalog-class.mmd",
+    "width": 1258.025146484375,
+    "height": 802,
+    "texts": 88
+  },
+  {
+    "id": "03-review-erd",
+    "title": "Kiểm duyệt và phản hồi — ERD",
+    "file": "diagrams/03-review-erd.svg",
+    "source": "diagrams/03-review-erd.mmd",
+    "width": 1198.31884765625,
+    "height": 620.125,
+    "texts": 128
+  },
+  {
+    "id": "03-review-class",
+    "title": "Kiểm duyệt và phản hồi — Class",
+    "file": "diagrams/03-review-class.svg",
+    "source": "diagrams/03-review-class.mmd",
+    "width": 906.647705078125,
+    "height": 466,
+    "texts": 50
+  },
+  {
+    "id": "04-reading-erd",
+    "title": "Thư viện và cộng đồng — ERD",
+    "file": "diagrams/04-reading-erd.svg",
+    "source": "diagrams/04-reading-erd.mmd",
+    "width": 843.79931640625,
+    "height": 2924.75,
+    "texts": 265
+  },
+  {
+    "id": "04-reading-class",
+    "title": "Thư viện và cộng đồng — Class",
+    "file": "diagrams/04-reading-class.svg",
+    "source": "diagrams/04-reading-class.mmd",
+    "width": 637.608642578125,
+    "height": 2099,
+    "texts": 144
+  },
+  {
+    "id": "05-payments-erd",
+    "title": "Nạp xu và mở chương — ERD",
+    "file": "diagrams/05-payments-erd.svg",
+    "source": "diagrams/05-payments-erd.mmd",
+    "width": 1220.14599609375,
+    "height": 1721.5625,
+    "texts": 225
+  },
+  {
+    "id": "05-payments-class",
+    "title": "Nạp xu và mở chương — Class",
+    "file": "diagrams/05-payments-class.svg",
+    "source": "diagrams/05-payments-class.mmd",
+    "width": 979.136962890625,
+    "height": 1210.25,
+    "texts": 94
+  },
+  {
+    "id": "06-earnings-erd",
+    "title": "Thu nhập và rút tiền — ERD",
+    "file": "diagrams/06-earnings-erd.svg",
+    "source": "diagrams/06-earnings-erd.mmd",
+    "width": 1788.39794921875,
+    "height": 2645.447021484375,
+    "texts": 372
+  },
+  {
+    "id": "06-earnings-class",
+    "title": "Thu nhập và rút tiền — Class",
+    "file": "diagrams/06-earnings-class.svg",
+    "source": "diagrams/06-earnings-class.mmd",
+    "width": 1442.104736328125,
+    "height": 1797.73486328125,
+    "texts": 169
+  },
+  {
+    "id": "07-operations-erd",
+    "title": "Theo dõi, AI và nhật ký — ERD",
+    "file": "diagrams/07-operations-erd.svg",
+    "source": "diagrams/07-operations-erd.mmd",
+    "width": 783.255859375,
+    "height": 1582.6875,
+    "texts": 174
+  },
+  {
+    "id": "07-operations-class",
+    "title": "Theo dõi, AI và nhật ký — Class",
+    "file": "diagrams/07-operations-class.svg",
+    "source": "diagrams/07-operations-class.mmd",
+    "width": 618.158203125,
+    "height": 1167,
+    "texts": 74
+  }
+]

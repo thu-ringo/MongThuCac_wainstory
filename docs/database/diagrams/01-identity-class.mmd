@@ -1,0 +1,53 @@
+classDiagram
+  direction LR
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+    +String password_hash
+    +String display_name
+    +String role
+    +String author_bio
+    +LocalDateTime created_at
+    +String user_handle
+    +OffsetDateTime handle_changed_at
+    +String avatar_url
+    +String location
+    +Integer profile_version
+    +String profile_details
+  }
+  class AvatarAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String file_name
+    +Integer width
+    +Integer height
+    +OffsetDateTime created_at
+  }
+  class LoginLimit {
+    <<entity>>
+    +String key_hash
+    +OffsetDateTime window_start
+    +Integer attempts
+  }
+  class RegistrationChallenge {
+    <<entity>>
+    +UUID id
+    +String email
+    +String display_name
+    +String password_hash
+    +String otp_hash
+    +Integer attempts
+    +OffsetDateTime created_at
+    +OffsetDateTime expires_at
+    +Boolean consumed
+    +String request_ip_hash
+  }
+  class UserInterest {
+    <<entity>>
+    +UUID user_id
+    +String genre
+  }
+  AppUser "1" --> "0..*" AvatarAsset : owner_id
+  AppUser "1" --> "0..*" UserInterest : user_id

@@ -1,0 +1,22 @@
+services:
+  restore:
+    profiles: [restore]
+    build:
+      context: .
+      dockerfile: deploy/backup.Dockerfile
+    entrypoint: [/usr/local/bin/wain-restore-check]
+    environment:
+      PGHOST: postgres
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_ADMIN_PASSWORD:?required}
+      RESTORE_DB: ${RESTORE_DB:-}
+      RESTORE_ARCHIVE: ${RESTORE_ARCHIVE:-}
+    volumes:
+      - backup_data:/backups:ro
+      - restore_checks:/restore-check
+      - ${RESTORE_AGE_KEY_FILE:-./runtime/restore.agekey}:/run/secrets/restore-age-key:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  restore_checks:

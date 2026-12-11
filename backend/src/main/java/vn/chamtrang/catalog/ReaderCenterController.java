@@ -28,30 +28,29 @@ public class ReaderCenterController {
   UUID id=uid(p);var rows=new ArrayList<Map<String,Object>>();
   rows.addAll(db.queryForList("SELECT CONCAT('wallet:',CAST(t.id AS VARCHAR)) id,'wallet' category,t.description title,CONCAT(CAST(t.coin_delta AS VARCHAR),' xu') subtitle,'/vi-xu' href,t.created_at FROM ledger_transactions t WHERE t.user_id=? ORDER BY t.created_at DESC LIMIT 100",id));
   rows.addAll(db.queryForList("SELECT CONCAT('chapter:',CAST(c.id AS VARCHAR)) id,'chapter' category,CONCAT(s.title,' · ',c.title) title,s.author_name subtitle,CONCAT('/doc/',CAST(c.id AS VARCHAR)) href,c.updated_at created_at FROM library_items l JOIN stories s ON s.id=l.story_id JOIN chapters c ON c.story_id=s.id WHERE l.user_id=? AND c.status='PUBLISHED' AND c.updated_at>=l.created_at ORDER BY c.updated_at DESC LIMIT 100",id));
-  rows.addAll(db.queryForList("SELECT CONCAT('comment:',CAST(c.id AS VARCHAR)) id,'comment' category,CONCAT(a.display_name,' đã bình luận về ',s.title) title,c.body subtitle,CONCAT('/truyen/',s.slug) href,c.created_at FROM comments c JOIN stories s ON s.id=c.story_id JOIN app_users a ON a.id=c.user_id WHERE s.owner_id=? AND c.user_id<>? ORDER BY c.created_at DESC LIMIT 100",id,id));
+  rows.addAll(db.queryForList("SELECT CONCAT('comment:',CAST(c.id AS VARCHAR)) id,'comment' category,CONCAT(a.display_name,' đã bình luận về ',s.title) title,c.body subtitle,CONCAT('/truyen/',s.slug) href,c.created_at FROM comments c JOIN stories s ON s.id=c.story_id JOIN app_users a ON a.id=c.user_id WHERE s.owner_id=? AND c.user_id<>? AND c.deleted=FALSE ORDER BY c.created_at DESC LIMIT 100",id,id));
   rows.addAll(db.queryForList("SELECT CONCAT('support:',CAST(t.id AS VARCHAR)) id,'system' category,CONCAT('Đã tiếp nhận: ',t.subject) title,'Yêu cầu hỗ trợ của bạn đã được lưu' subtitle,'/ho-tro' href,t.created_at FROM support_tickets t WHERE t.user_id=? ORDER BY t.created_at DESC LIMIT 50",id));
   rows.addAll(db.queryForList("SELECT CONCAT('follow:',CAST(f.user_id AS VARCHAR)) id,'follow' category,CONCAT(a.display_name,' đã bắt đầu theo dõi bạn') title,'Người theo dõi mới' subtitle,'/tai-khoan' href,f.created_at FROM author_follows f JOIN app_users a ON a.id=f.user_id WHERE f.author_id=? ORDER BY f.created_at DESC LIMIT 100",id));
-  rows.addAll(db.queryForList("SELECT CONCAT('review:',CAST(r.id AS VARCHAR)) id,'review' category,CONCAT(s.title,' · ',r.title) title,CASE WHEN r.status='APPROVED' THEN 'Bản thảo đã được duyệt và công bố' ELSE 'Quản trị viên gửi nhận xét, vui lòng chỉnh sửa và gửi lại' END subtitle,CONCAT('/studio/phan-hoi/',CAST(c.id AS VARCHAR)) href,r.decided_at created_at FROM review_rounds r JOIN chapters c ON c.id=r.chapter_id JOIN stories s ON s.id=c.story_id WHERE s.owner_id=? AND r.decided_at IS NOT NULL ORDER BY r.decided_at DESC LIMIT 100",id));
+  rows.addAll(db.queryForList("SELECT CONCAT('review:',CAST(r.id AS VARCHAR)) id,'review' category,CONCAT(s.title,' · ',r.title) title,CASE WHEN r.status='APPROVED' THEN 'Bản thảo đã được duyệt; xem lịch công bố tại phòng sáng tác' ELSE 'Quản trị viên gửi nhận xét, vui lòng chỉnh sửa và gửi lại' END subtitle,CONCAT('/studio/phan-hoi/',CAST(c.id AS VARCHAR)) href,r.decided_at created_at FROM review_rounds r JOIN chapters c ON c.id=r.chapter_id JOIN stories s ON s.id=c.story_id WHERE s.owner_id=? AND r.decided_at IS NOT NULL ORDER BY r.decided_at DESC LIMIT 100",id));
+  rows.addAll(db.queryForList("SELECT CONCAT('event:',CAST(n.id AS VARCHAR)) id,n.category,n.title,n.body subtitle,n.href,n.created_at FROM user_notifications n WHERE n.user_id=? ORDER BY n.created_at DESC LIMIT 200",id));
   Set<String> read=new HashSet<>(db.queryForList("SELECT event_key FROM notification_reads WHERE user_id=?",String.class,id));
-  rows.sort((a,b)->b.get("created_at").toString().compareTo(a.get("created_at").toString()));
+  rows.sort((a,b)->instant(b.get("created_at")).compareTo(instant(a.get("created_at"))));
+  for(var row:rows)row.put("created_at",instant(row.get("created_at")).toString());
   for(var row:rows)row.put("read",read.contains(row.get("id").toString()));
   return Map.of("data",rows.stream().limit(200).toList());
  }
  public record ReadInput(List<String> ids){}
  @PostMapping("/notifications/read") @Transactional
  public Object read(@RequestBody ReadInput body,Principal p){
-  if(body.ids()==null||body.ids().size()>200||body.ids().stream().anyMatch(s->s==null||!s.matches("(wallet|chapter|comment|support|follow|review):[0-9a-fA-F-]{36}")))throw Problem.bad("Danh sách thông báo không hợp lệ.");
+  if(body.ids()==null||body.ids().size()>200||body.ids().stream().anyMatch(s->s==null||!s.matches("(wallet|chapter|comment|support|follow|review|event):[0-9a-fA-F-]{36}")))throw Problem.bad("Danh sách thông báo không hợp lệ.");
   UUID id=uid(p);db.queryForObject("SELECT id FROM app_users WHERE id=? FOR UPDATE",UUID.class,id);
+  var available=new HashSet<String>();
+  var visible=(Map<String,Object>)notifications(p);
+  for(var row:(List<Map<String,Object>>)visible.get("data"))available.add(row.get("id").toString());
+  if(!available.containsAll(body.ids()))throw Problem.bad("Thông báo không thuộc danh sách của tài khoản này.");
   for(String key:body.ids())db.update("INSERT INTO notification_reads(user_id,event_key) SELECT ?,? WHERE NOT EXISTS(SELECT 1 FROM notification_reads WHERE user_id=? AND event_key=?)",id,key,id,key);
   return Map.of("ok",true);
  }
- public record TicketInput(String subject,String body,String category){}
- @PostMapping("/support") @Transactional
- public Object ticket(@RequestBody TicketInput body,Principal p){
-  if(body.subject()==null||body.subject().strip().length()<5||body.subject().length()>180||body.body()==null||body.body().strip().length()<10||body.body().length()>1000||body.category()==null||!Set.of("general","account","reading","writing","payment","copyright","technical").contains(body.category()))throw Problem.bad("Kiểm tra tiêu đề (5–180 ký tự) và nội dung (10–1.000 ký tự).");
-  UUID user=uid(p);db.queryForObject("SELECT id FROM app_users WHERE id=? FOR UPDATE",UUID.class,user);
-  if(db.queryForObject("SELECT COUNT(*) FROM support_tickets WHERE user_id=? AND created_at>?",Long.class,user,java.sql.Timestamp.from(java.time.Instant.now().minusSeconds(3600)))>=5)throw new Problem(429,"RATE_LIMIT","Bạn đã gửi 5 yêu cầu trong giờ qua. Vui lòng chờ phản hồi.");
-  UUID id=UUID.randomUUID();db.update("INSERT INTO support_tickets(id,user_id,subject,body,category) VALUES(?,?,?,?,?)",id,user,body.subject().strip(),body.body().strip(),body.category());return Map.of("id",id,"status","OPEN");
- }
- @GetMapping("/support") public Object tickets(Principal p){return Map.of("data",db.queryForList("SELECT id,subject,body,category,status,created_at FROM support_tickets WHERE user_id=? ORDER BY created_at DESC LIMIT 50",uid(p)));}
+ private static java.time.Instant instant(Object value){if(value instanceof java.sql.Timestamp t)return t.toInstant();if(value instanceof java.time.OffsetDateTime d)return d.toInstant();if(value instanceof java.time.LocalDateTime d)return d.atZone(java.time.ZoneId.systemDefault()).toInstant();return java.time.Instant.parse(value.toString());}
+
 }

@@ -1,0 +1,44 @@
+erDiagram
+  direction LR
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  review_comments {
+    uuid id PK
+    uuid round_id FK
+    uuid reviewer_id FK
+    text anchors_json
+    varchar_1500 body
+    varchar_12 color
+    varchar_1500 author_reply
+    boolean addressed
+    timestamp created_at
+  }
+  review_rounds {
+    uuid id PK
+    uuid chapter_id FK
+    integer round_number
+    integer draft_version
+    varchar_200 title
+    text html_body
+    text blocks_json
+    varchar_64 checksum
+    varchar_30 status
+    varchar_2000 summary
+    uuid reviewer_id FK
+    timestamp created_at
+    timestamp decided_at
+  }
+  app_users ||..o{ review_comments : "reviewer_id"
+  review_rounds ||..o{ review_comments : "round_id"
+  chapters ||..o{ review_rounds : "chapter_id"
+  app_users |o..o{ review_rounds : "reviewer_id"

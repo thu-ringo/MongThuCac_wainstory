@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 24,
+  "restoredDataAndMedia": true,
+  "passed": true,
+  "encryptedBackup": true,
+  "restoreToIsolatedDatabase": true,
+  "ledgerIntegrityChecked": true
+}

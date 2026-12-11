@@ -1,0 +1,72 @@
+classDiagram
+  direction LR
+  class AiRequest {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +String feature
+    +OffsetDateTime created_at
+  }
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class AuditEvent {
+    <<entity>>
+    +UUID id
+    +UUID actor_id
+    +String action
+    +UUID target_id
+    +String detail
+    +LocalDateTime created_at
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class ReadingEvent {
+    <<entity>>
+    +UUID id
+    +UUID session_id
+    +UUID user_id
+    +UUID story_id
+    +UUID chapter_id
+    +String event_type
+    +Integer active_seconds
+    +Integer progress_percent
+    +OffsetDateTime created_at
+  }
+  class SearchEmbedding {
+    <<entity>>
+    +String query_hash
+    +String model
+    +String vector_json
+    +OffsetDateTime created_at
+  }
+  class Story {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String title
+    +String status
+  }
+  class StoryEmbedding {
+    <<entity>>
+    +UUID story_id
+    +String model
+    +String content_hash
+    +String vector_json
+    +OffsetDateTime updated_at
+  }
+  AppUser "1" --> "0..*" AiRequest : user_id
+  AppUser "0..1" --> "0..*" AuditEvent : actor_id
+  Chapter "0..1" --> "0..*" ReadingEvent : chapter_id
+  Story "0..1" --> "0..*" ReadingEvent : story_id
+  AppUser "0..1" --> "0..*" ReadingEvent : user_id
+  Story "1" --> "0..*" StoryEmbedding : story_id

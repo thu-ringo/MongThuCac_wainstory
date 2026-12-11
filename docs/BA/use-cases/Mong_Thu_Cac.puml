@@ -23,7 +23,7 @@ actor "Gmail SMTP" as Mail
 actor SePay
 actor OpenAI
 Visitor <|-- Reader
-rectangle "Mộng Thư Các / Đọc truyện" {
+rectangle "Wain Story / Đọc truyện" {
 usecase "Khám phá, tìm kiếm và xếp hạng" as Browse
 usecase "Xem bìa 3D và giới thiệu" as Cover
 usecase "Đọc thử 3 chương" as Preview
@@ -72,7 +72,7 @@ OpenAI -- Chat
 left to right direction
 actor "Tác giả" as Author
 actor "Quản trị nội dung" as Reviewer
-rectangle "Mộng Thư Các / Sáng tác" {
+rectangle "Wain Story / Sáng tác" {
 usecase "Quản lý tác phẩm, bìa và nhân vật" as Works
 usecase "Soạn / sửa bản nháp" as Write
 usecase "Lưu nháp có version" as Save
@@ -106,7 +106,7 @@ Publish .> Review : <<extend>>
 left to right direction
 actor "Tác giả" as Author
 actor "Quản trị tài chính" as Finance
-rectangle "Mộng Thư Các / Thu nhập" {
+rectangle "Wain Story / Thu nhập" {
 usecase "Xem thu nhập và lịch sử" as Income
 usecase "Quản lý ngân hàng nhận tiền" as Bank
 usecase "Xác minh ngân hàng" as Verify

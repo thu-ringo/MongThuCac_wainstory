@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-10",
+  "postgresql_version": "17.12",
+  "tables": 43,
+  "columns": 299,
+  "foreign_keys": 66,
+  "checks": {
+    "flyway_migrate_V1_V17": true,
+    "master_schema_on_empty_database": true,
+    "metadata_identical": true,
+    "flyway_validate_both_databases": true,
+    "bootstrap_rejects_nonempty_database": true,
+    "cross_chapter_revision_rejected": true,
+    "cross_story_progress_rejected": true,
+    "invalid_role_rejected": true,
+    "business_test_data_rolled_back": true,
+    "non_superuser_schema_owner": true,
+    "all_16_diagrams_rendered": true,
+    "html_search_and_zoom": true
+  },
+  "large_text": {
+    "characters": 300000,
+    "bytes": 370000,
+    "shaVerified": true
+  },
+  "h2_suites": [
+    {
+      "suite": "CoreIntegrationTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "SepayIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "WithdrawalIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "LiveEarningsIntegrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "DatabaseContractIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "not_done": [
+    "No existing application database switched or modified",
+    "Native Windows psql/pgAdmin installer not run; bootstrap SQL tested through JDBC",
+    "No live payment, email or paid OpenAI request",
+    "No production load/capacity benchmark"
+  ],
+  "h2_total_tests": 32
+}

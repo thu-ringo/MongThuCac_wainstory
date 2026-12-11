@@ -1,0 +1,48 @@
+erDiagram
+  direction LR
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+    varchar_100 password_hash
+    varchar_120 display_name
+    varchar_20 role
+    text author_bio
+    timestamp created_at
+    varchar_24 user_handle UK
+    timestamptz handle_changed_at
+    varchar_500 avatar_url
+    varchar_80 location
+    integer profile_version
+    text profile_details
+  }
+  avatar_assets {
+    uuid id PK
+    uuid owner_id FK
+    varchar_100 file_name
+    integer width
+    integer height
+    timestamptz created_at
+  }
+  login_limits {
+    varchar_64 key_hash PK
+    timestamptz window_start
+    integer attempts
+  }
+  registration_challenges {
+    uuid id PK
+    varchar_254 email
+    varchar_120 display_name
+    varchar_100 password_hash
+    varchar_64 otp_hash
+    integer attempts
+    timestamptz created_at
+    timestamptz expires_at
+    boolean consumed
+    varchar_64 request_ip_hash
+  }
+  user_interests {
+    uuid user_id PK, FK
+    varchar_50 genre PK
+  }
+  app_users ||..o{ avatar_assets : "owner_id"
+  app_users ||..o{ user_interests : "user_id"

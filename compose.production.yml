@@ -1,0 +1,115 @@
+# Deployment template. Complete provider staging tests and restore drill before real funds.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: wainstory
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?required}
+      APP_DB_PASSWORD: ${DATABASE_PASSWORD:?required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sh:/docker-entrypoint-initdb.d/10-wain-role.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d wainstory"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: deploy/backend.Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres,production
+      SERVER_ADDRESS: 0.0.0.0
+      DATABASE_URL: jdbc:postgresql://postgres:5432/wainstory
+      DATABASE_USER: wainstory
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?required}
+      APP_DEMO: 'false'
+      BACKUP_STATUS_PATH: /backup-status/last-success
+      OTP_SECRET: ${OTP_SECRET:?required}
+      SECURITY_ENCRYPTION_KEY: ${SECURITY_ENCRYPTION_KEY:?required}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_AUTH: ${MAIL_AUTH:-true}
+      MAIL_TLS: ${MAIL_TLS:-true}
+      MAIL_OUTBOX_ENABLED: ${MAIL_OUTBOX_ENABLED:-true}
+      PAYMENT_MODE: ${PAYMENT_MODE:-DISABLED}
+      PAYOUT_MODE: ${PAYOUT_MODE:-DISABLED}
+      PAYOUT_ENCRYPTION_KEY: ${PAYOUT_ENCRYPTION_KEY:-}
+      FINANCE_OWNER_EMAIL: ${FINANCE_OWNER_EMAIL:-}
+      PAYMENT_SEPAY_WEBHOOK_KEY: ${PAYMENT_SEPAY_WEBHOOK_KEY:-}
+      PAYMENT_BANK_ACCOUNT: ${PAYMENT_BANK_ACCOUNT:-}
+      PAYMENT_BANK_CODE: ${PAYMENT_BANK_CODE:-}
+      PAYMENT_ACCOUNT_NAME: ${PAYMENT_ACCOUNT_NAME:-}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-20}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - covers:/app/runtime/covers
+      - backup_status:/backup-status:ro
+    stop_grace_period: 40s
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    depends_on: [api]
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?required}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, api]
+    restart: unless-stopped
+  backup:
+    profiles: [operations]
+    build:
+      context: .
+      dockerfile: deploy/backup.Dockerfile
+    environment:
+      PGHOST: postgres
+      PGUSER: wainstory
+      PGDATABASE: wainstory
+      PGPASSWORD: ${DATABASE_PASSWORD:?required}
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:-}
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+    volumes:
+      - covers:/media:ro
+      - backup_data:/backups
+      - backup_status:/backup-status
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  prometheus:
+    profiles: [operations]
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/wain-alerts.yml:/etc/prometheus/wain-alerts.yml:ro
+      - prometheus_data:/prometheus
+    ports: ['127.0.0.1:9090:9090']
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  postgres_data:
+  covers:
+  caddy_data:
+  caddy_config:
+  backup_data:
+  backup_status:
+  prometheus_data:

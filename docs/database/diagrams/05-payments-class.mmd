@@ -1,0 +1,89 @@
+classDiagram
+  direction LR
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class ChapterUnlock {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID chapter_id
+    +UUID ledger_transaction_id
+    +Long price_paid
+    +LocalDateTime created_at
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class CoinLedgerEntry {
+    <<entity>>
+    +UUID id
+    +UUID transaction_id
+    +String account_key
+    +Long signed_amount
+  }
+  class CoinLedgerTransaction {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +String kind
+    +Long coin_delta
+    +Long balance_after
+    +String reference_key
+    +String description
+    +LocalDateTime created_at
+  }
+  class PaymentWebhookLock {
+    <<entity>>
+    +Integer id
+  }
+  class PaymentWebhookReceipt {
+    <<entity>>
+    +String provider
+    +String transaction_id
+    +String fingerprint
+    +UUID order_id
+    +Long amount_vnd
+    +String bank_reference
+    +String result
+    +LocalDateTime created_at
+  }
+  class TopupOrder {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +String package_id
+    +Long amount_vnd
+    +Long coins
+    +String status
+    +String idempotency_key
+    +LocalDateTime created_at
+    +String provider
+    +String transfer_code
+    +LocalDateTime expires_at
+    +String recipient_account
+    +String recipient_bank
+    +String recipient_name
+  }
+  class ReaderWallet {
+    <<entity>>
+    +UUID user_id
+    +Long balance
+    +Long cash_balance_coins
+  }
+  Chapter "1" --> "0..*" ChapterUnlock : chapter_id
+  CoinLedgerTransaction "1" --> "0..*" ChapterUnlock : ledger_transaction_id
+  AppUser "1" --> "0..*" ChapterUnlock : user_id
+  CoinLedgerTransaction "1" --> "0..*" CoinLedgerEntry : transaction_id
+  AppUser "1" --> "0..*" CoinLedgerTransaction : user_id
+  TopupOrder "0..1" --> "0..*" PaymentWebhookReceipt : order_id
+  AppUser "1" --> "0..*" TopupOrder : user_id
+  AppUser "1" --> "0..1" ReaderWallet : user_id

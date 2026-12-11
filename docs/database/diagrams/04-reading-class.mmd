@@ -1,0 +1,119 @@
+classDiagram
+  direction LR
+  class LegacyAnnotation {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID chapter_id
+    +UUID revision_id
+    +String anchors_json
+    +String note
+    +String color
+    +UUID mutation_id
+    +Boolean deleted
+    +LocalDateTime created_at
+  }
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class AuthorFollow {
+    <<entity>>
+    +UUID user_id
+    +UUID author_id
+    +LocalDateTime created_at
+  }
+  class ChapterRevision {
+    <<entity>>
+    +UUID id
+    +UUID chapter_id
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class StoryComment {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID story_id
+    +String body
+    +LocalDateTime created_at
+  }
+  class FavoriteStory {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+    +LocalDateTime created_at
+  }
+  class LibraryItem {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+    +LocalDateTime created_at
+  }
+  class NotificationRead {
+    <<entity>>
+    +UUID user_id
+    +String event_key
+    +LocalDateTime read_at
+  }
+  class ReadingProgress {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+    +UUID chapter_id
+    +String block_id
+    +Integer version
+    +LocalDateTime updated_at
+  }
+  class Story {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String title
+    +String status
+  }
+  class StoryRating {
+    <<entity>>
+    +UUID user_id
+    +UUID story_id
+    +Integer stars
+    +LocalDateTime updated_at
+  }
+  class SupportTicket {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +String subject
+    +String body
+    +String category
+    +String status
+    +LocalDateTime created_at
+  }
+  Chapter "1" --> "0..*" LegacyAnnotation : chapter_id
+  ChapterRevision "1" --> "0..*" LegacyAnnotation : revision_id
+  ChapterRevision "1" --> "0..*" LegacyAnnotation : chapter_id,revision_id
+  AppUser "1" --> "0..*" LegacyAnnotation : user_id
+  AppUser "1" --> "0..*" AuthorFollow : author_id
+  AppUser "1" --> "0..*" AuthorFollow : user_id
+  Story "1" --> "0..*" StoryComment : story_id
+  AppUser "1" --> "0..*" StoryComment : user_id
+  Story "1" --> "0..*" FavoriteStory : story_id
+  AppUser "1" --> "0..*" FavoriteStory : user_id
+  Story "1" --> "0..*" LibraryItem : story_id
+  AppUser "1" --> "0..*" LibraryItem : user_id
+  AppUser "1" --> "0..*" NotificationRead : user_id
+  Chapter "1" --> "0..*" ReadingProgress : story_id,chapter_id
+  Chapter "1" --> "0..*" ReadingProgress : chapter_id
+  Story "1" --> "0..*" ReadingProgress : story_id
+  AppUser "1" --> "0..*" ReadingProgress : user_id
+  Story "1" --> "0..*" StoryRating : story_id
+  AppUser "1" --> "0..*" StoryRating : user_id
+  AppUser "1" --> "0..*" SupportTicket : user_id

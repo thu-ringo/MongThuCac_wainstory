@@ -1,0 +1,47 @@
+package vn.chamtrang;
+import java.util.*;
+import java.util.concurrent.*;
+import java.io.ByteArrayOutputStream;
+import java.awt.image.BufferedImage;
+import javax.imageio.ImageIO;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockMultipartFile;
+import vn.chamtrang.identity.IdentityService;
+import vn.chamtrang.wallet.*;
+import vn.chamtrang.common.Problem;
+import static org.assertj.core.api.Assertions.*;
+
+@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:refunds;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=20000","app.demo=true","app.payout-mode=DEMO","app.payout-key=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="})
+class RefundIntegrationTest {
+ @Autowired JdbcTemplate db;@Autowired IdentityService users;@Autowired PaymentService payments;@Autowired WalletService wallets;@Autowired WithdrawalService withdrawals;@Autowired RefundService refunds;@Autowired AuthorIncomeController income;
+ IdentityService.Profile person(){return users.register(UUID.randomUUID()+"@example.test","Kiểm thử hoàn tiền","RefundTest!2026");}
+ UUID admin(){var p=person();db.update("UPDATE app_users SET role='ADMIN' WHERE id=?",p.id());return p.id();}
+ UUID bank(UUID user,UUID admin){UUID id=withdrawals.account(user,"VCB","TEST AUTHOR","0123456789");withdrawals.verifyBank(admin,id);return id;}
+ UUID fund(UUID user){var o=payments.create(user,"xu-100",UUID.randomUUID().toString());payments.simulate(user,(UUID)o.get("id"));return (UUID)o.get("id");}
+ UUID story(UUID author){UUID s=UUID.randomUUID();db.update("INSERT INTO stories(id,slug,owner_id,title,author_name,synopsis,genre,cover_url,status) VALUES(?,?,?,'Truyện kiểm thử','Tác giả','Nội dung tổng hợp cho kiểm thử','Văn học','','PUBLISHED')",s,s.toString(),author);return s;}
+ UUID chapter(UUID story,int seq){UUID c=UUID.randomUUID();db.update("INSERT INTO chapters(id,story_id,sequence,title,status,policy,coin_price,draft_html) VALUES(?,?,?,'Chương kiểm thử','PUBLISHED','COIN',2,'<p>Nội dung</p>')",c,story,seq);return c;}
+ UUID proof(UUID admin)throws Exception{var bytes=new ByteArrayOutputStream();ImageIO.write(new BufferedImage(8,8,BufferedImage.TYPE_INT_RGB),"png",bytes);return withdrawals.evidence(admin,new MockMultipartFile("file","proof.png","image/png",bytes.toByteArray()));}
+ UUID unlock(UUID buyer,UUID chapter){wallets.unlock(buyer,chapter,2);return db.queryForObject("SELECT id FROM chapter_unlocks WHERE user_id=? AND chapter_id=?",UUID.class,buyer,chapter);}
+ UUID request(UUID user,UUID order,UUID bank,long coins){return (UUID)((Map<String,Object>)refunds.request(user,order,bank,coins,"Yêu cầu hoàn phần xu chưa sử dụng",UUID.randomUUID().toString())).get("id");}
+ @Test void onlyUnspentCoinsCanBeReservedAndConcurrentRetriesDoNotDoubleReserve()throws Exception{
+  var buyer=person();var author=person();UUID admin=admin(),bank=bank(buyer.id(),admin),order=fund(buyer.id()),c=chapter(story(author.id()),4);unlock(buyer.id(),c);
+  assertThatThrownBy(()->refunds.request(buyer.id(),order,bank,99,"Yêu cầu hoàn phần chưa dùng",UUID.randomUUID().toString())).isInstanceOf(Problem.class);
+  String key=UUID.randomUUID().toString();var pool=Executors.newFixedThreadPool(6);try{var tasks=new ArrayList<Callable<Object>>();for(int i=0;i<6;i++)tasks.add(()->refunds.request(buyer.id(),order,bank,98,"Yêu cầu hoàn phần chưa dùng",key));for(var f:pool.invokeAll(tasks))f.get(30,TimeUnit.SECONDS);}finally{pool.shutdownNow();}
+  UUID id=db.queryForObject("SELECT id FROM refund_requests WHERE user_id=?",UUID.class,buyer.id());assertThat(wallets.balance(buyer.id())).isZero();assertThat(db.queryForObject("SELECT COUNT(*) FROM refund_requests WHERE user_id=?",Integer.class,buyer.id())).isEqualTo(1);
+  refunds.action(buyer.id(),id,0,"CANCEL","Người dùng hủy",false);assertThat(wallets.balance(buyer.id())).isEqualTo(98);assertThatThrownBy(()->refunds.action(buyer.id(),id,0,"CANCEL","Người dùng hủy",false)).isInstanceOf(Problem.class);
+  var old=(Map<String,Object>)refunds.request(buyer.id(),order,bank,98,"Yêu cầu hoàn phần chưa dùng",key);assertThat(old.get("status")).isEqualTo("CANCELLED");
+ }
+ @Test void unknownBankOutcomeCannotReleaseCoinsWithoutReconciliation()throws Exception{var buyer=person();UUID admin=admin(),bank=bank(buyer.id(),admin),order=fund(buyer.id()),id=request(buyer.id(),order,bank,10);refunds.action(admin,id,0,"APPROVE","",true);refunds.action(admin,id,1,"BEGIN","",true);refunds.action(admin,id,2,"UNKNOWN","Chưa rõ kết quả",true);assertThatThrownBy(()->refunds.action(buyer.id(),id,3,"CANCEL","",false)).isInstanceOf(Problem.class);assertThat(wallets.balance(buyer.id())).isEqualTo(90);refunds.reconcile(admin,id,3,"FAILED-REFUND-"+UUID.randomUUID(),0,proof(admin),true,"Ngân hàng xác nhận không có tiền chi");assertThat(wallets.balance(buyer.id())).isEqualTo(100);assertThatThrownBy(()->refunds.reconcile(admin,id,3,"FAILED-REFUND",0,proof(admin),true,"Không có tiền chi sau tra soát")).isInstanceOf(Problem.class);}
+ @Test void chapterRefundCreatesCompensatingEntriesAndRevokesPurchaseOnlyOnce(){var buyer=person();var author=person();UUID admin=admin(),order=fund(buyer.id()),chapter=chapter(story(author.id()),4),unlock=unlock(buyer.id(),chapter);refunds.reverseChapter(admin,unlock,"Quản trị xác minh chương bị tính phí sai");assertThat(wallets.balance(buyer.id())).isEqualTo(100);assertThat(withdrawals.summary(author.id()).get("availableVnd")).isEqualTo(0L);var report=(Map<String,Object>)income.income(()->author.email(),0);assertThat(report.get("reversedVnd")).isEqualTo(1400L);assertThat(db.queryForObject("SELECT refunded_at IS NOT NULL FROM chapter_unlocks WHERE id=?",Boolean.class,unlock)).isTrue();assertThatThrownBy(()->wallets.unlock(buyer.id(),chapter,2)).isInstanceOfSatisfying(Problem.class,p->assertThat(p.code).isEqualTo("PURCHASE_REFUNDED"));refunds.reverseChapter(admin,unlock,"Thử lại yêu cầu sau gián đoạn mạng");assertThat(wallets.balance(buyer.id())).isEqualTo(100);assertThat(db.queryForObject("SELECT remaining_coins FROM coin_lots WHERE topup_order_id=?",Long.class,order)).isEqualTo(100);assertThat(db.queryForObject("SELECT COALESCE(SUM(e.signed_amount_vnd),0) FROM earning_ledger_entries e JOIN earning_ledger_transactions t ON t.id=e.transaction_id WHERE t.author_id=?",Long.class,author.id())).isZero();}
+ @Test void refundedPaidEarningsBecomeRecoverableDebtAndFutureIncomeSettlesIt()throws Exception{
+  var buyer=person();var author=person();UUID admin=admin(),authorBank=bank(author.id(),admin),story=story(author.id());fund(buyer.id());UUID first=null;for(int i=0;i<36;i++){UUID u=unlock(buyer.id(),chapter(story,i+4));if(i==0)first=u;}
+  UUID wd=(UUID)withdrawals.request(author.id(),authorBank,50000,UUID.randomUUID().toString()).get("id");withdrawals.action(admin,wd,0,"APPROVE","",true);withdrawals.action(admin,wd,1,"BEGIN","",true);withdrawals.paid(admin,wd,2,"WITHDRAW-"+UUID.randomUUID(),50000,proof(admin));
+  refunds.reverseChapter(admin,first,"Xác minh nội dung vi phạm và hoàn xu cho độc giả");assertThat(withdrawals.summary(author.id()).get("recoverableDebtVnd")).isEqualTo(1000L);assertThat(withdrawals.summary(author.id()).get("availableVnd")).isEqualTo(0L);
+  unlock(buyer.id(),chapter(story,40));assertThat(withdrawals.summary(author.id()).get("recoverableDebtVnd")).isEqualTo(0L);assertThat(withdrawals.summary(author.id()).get("availableVnd")).isEqualTo(400L);
+ }
+ @Test void reservedAuthorEarningsMustBeResolvedBeforeReversing(){var buyer=person();var author=person();UUID admin=admin(),bank=bank(author.id(),admin),story=story(author.id());fund(buyer.id());UUID first=null;for(int i=0;i<36;i++){UUID u=unlock(buyer.id(),chapter(story,i+4));if(i==0)first=u;}UUID wd=(UUID)withdrawals.request(author.id(),bank,50000,UUID.randomUUID().toString()).get("id");UUID selected=first;assertThatThrownBy(()->refunds.reverseChapter(admin,selected,"Xác minh trường hợp cần hoàn xu")).isInstanceOfSatisfying(Problem.class,p->assertThat(p.code).isEqualTo("EARNING_RESERVED"));withdrawals.action(admin,wd,0,"REJECT","Xử lý đối soát trước khi hoàn chương",true);refunds.reverseChapter(admin,first,"Xác minh trường hợp cần hoàn xu");assertThat(withdrawals.summary(author.id()).get("availableVnd")).isEqualTo(49000L);}
+ @Test void bankReferenceCannotBeReusedBetweenWithdrawalAndRefund()throws Exception{var buyer=person();var author=person();UUID admin=admin(),authorBank=bank(author.id(),admin),buyerBank=bank(buyer.id(),admin),story=story(author.id()),order=fund(buyer.id());for(int i=0;i<36;i++)unlock(buyer.id(),chapter(story,i+4));UUID wd=(UUID)withdrawals.request(author.id(),authorBank,50000,UUID.randomUUID().toString()).get("id");withdrawals.action(admin,wd,0,"APPROVE","",true);withdrawals.action(admin,wd,1,"BEGIN","",true);String ref="SHARED-"+UUID.randomUUID();withdrawals.paid(admin,wd,2,ref,50000,proof(admin));UUID refund=request(buyer.id(),order,buyerBank,10);refunds.action(admin,refund,0,"APPROVE","",true);refunds.action(admin,refund,1,"BEGIN","",true);UUID evidence=proof(admin);assertThatThrownBy(()->refunds.reconcile(admin,refund,2,ref,10000,evidence,false,"")).isInstanceOfSatisfying(Problem.class,p->assertThat(p.code).isEqualTo("BANK_REFERENCE_USED"));assertThat(db.queryForObject("SELECT status FROM refund_requests WHERE id=?",String.class,refund)).isEqualTo("PROCESSING");}
+}

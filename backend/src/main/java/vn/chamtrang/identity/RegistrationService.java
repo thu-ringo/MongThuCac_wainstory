@@ -37,7 +37,7 @@ public class RegistrationService {
   UUID id=UUID.randomUUID();String otp=String.format(Locale.ROOT,"%06d",random.nextInt(1_000_000));
   // No account exists until this challenge is verified. The password is hashed immediately.
   db.update("INSERT INTO registration_challenges(id,email,display_name,password_hash,otp_hash,expires_at,request_ip_hash) VALUES(?,?,?,?,?,?,?)",id,email,name,passwords.encode(password),digest(id+":"+otp),Timestamp.from(now.plusSeconds(300)),ip);
-  SimpleMailMessage message=new SimpleMailMessage();message.setFrom(from);message.setTo(email);message.setSubject("Mộng Thư Các — Mã xác thực đăng ký");message.setText("Chào "+name+",\n\nMã xác thực của bạn là: "+otp+"\n\nMã có hiệu lực trong 5 phút, chỉ dùng một lần. Không chia sẻ mã này với người khác.\nNếu bạn không đăng ký, hãy bỏ qua email này.\n\nMộng Thư Các");
+  SimpleMailMessage message=new SimpleMailMessage();message.setFrom(from);message.setTo(email);message.setSubject("Wain Story — Mã xác thực đăng ký");message.setText("Chào "+name+",\n\nMã xác thực của bạn là: "+otp+"\n\nMã có hiệu lực trong 5 phút, chỉ dùng một lần. Không chia sẻ mã này với người khác.\nNếu bạn không đăng ký, hãy bỏ qua email này.\n\nWain Story");
   try{mail.send(message);}catch(Exception ex){throw new Problem(503,"EMAIL_UNAVAILABLE","Chưa gửi được email xác thực. Vui lòng thử lại sau hoặc kiểm tra cấu hình dịch vụ email.");}
   return new Challenge(id,300,60,"Mã xác thực đã được gửi tới email của bạn.");
  }

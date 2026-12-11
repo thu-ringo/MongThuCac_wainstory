@@ -9,18 +9,18 @@ parser.add_argument('--out', default=str(root.parent / 'Cham_Trang_source.zip'))
 args = parser.parse_args()
 destination = Path(args.out).resolve()
 destination.parent.mkdir(parents=True, exist_ok=True)
-roots = ['backend/src', 'web/src', 'web/public', 'data', 'docs', 'scripts', '.mvn']
+roots = ['backend/src', 'frontend/src', 'frontend/public', 'data', 'docs', 'scripts', 'database', 'deploy', '.mvn']
 top = ['README.md', '.gitignore', '.editorconfig', '.env.example', '.env.local.example',
-       'start.cmd', 'stop.cmd', 'compose.yml', 'backend/pom.xml', 'web/package.json',
-       'web/package-lock.json', 'web/tsconfig.json', 'web/next.config.ts',
-       'web/.prettierrc.json', 'web/AGENTS.md']
+       'start.cmd', 'stop.cmd', 'compose.yml', 'compose.production.yml', '.dockerignore', '.env.production.example', 'backend/pom.xml', 'frontend/package.json',
+       'frontend/package-lock.json', 'frontend/tsconfig.json', 'frontend/next.config.ts',
+       'frontend/.prettierrc.json', 'frontend/AGENTS.md']
 files = [root / name for name in top]
 for name in roots:
     files.extend(path for path in (root / name).rglob('*') if path.is_file())
 files = sorted(set(files))
 with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in files:
-        if not path.is_file() or path.name in {'.env.local', '.env'} or '__pycache__' in path.parts:
+        if path.name.startswith('~$') or not path.is_file() or path.name in {'.env.local', '.env'} or '__pycache__' in path.parts:
             continue
         archive.write(path, 'cham-trang/' + path.relative_to(root).as_posix())
 with zipfile.ZipFile(destination) as archive:

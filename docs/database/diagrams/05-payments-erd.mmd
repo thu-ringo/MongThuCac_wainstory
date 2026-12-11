@@ -1,0 +1,80 @@
+erDiagram
+  direction LR
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  chapter_unlocks {
+    uuid id PK
+    uuid user_id FK
+    uuid chapter_id FK
+    uuid ledger_transaction_id FK
+    bigint price_paid
+    timestamp created_at
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  ledger_entries {
+    uuid id PK
+    uuid transaction_id FK
+    varchar_100 account_key
+    bigint signed_amount
+  }
+  ledger_transactions {
+    uuid id PK
+    uuid user_id FK
+    varchar_24 kind
+    bigint coin_delta
+    bigint balance_after
+    varchar_250 reference_key UK
+    varchar_300 description
+    timestamp created_at
+  }
+  payment_webhook_locks {
+    integer id PK
+  }
+  payment_webhook_receipts {
+    varchar_20 provider PK
+    varchar_100 transaction_id PK
+    varchar_64 fingerprint
+    uuid order_id FK
+    bigint amount_vnd
+    varchar_180 bank_reference UK
+    varchar_40 result
+    timestamp created_at
+  }
+  topup_orders {
+    uuid id PK
+    uuid user_id FK
+    varchar_30 package_id
+    bigint amount_vnd
+    bigint coins
+    varchar_24 status
+    varchar_100 idempotency_key
+    timestamp created_at
+    varchar_12 provider
+    varchar_50 transfer_code UK
+    timestamp expires_at
+    varchar_30 recipient_account
+    varchar_40 recipient_bank
+    varchar_120 recipient_name
+  }
+  wallets {
+    uuid user_id PK, FK
+    bigint balance
+    bigint cash_balance_coins
+  }
+  chapters ||..o{ chapter_unlocks : "chapter_id"
+  ledger_transactions ||..o{ chapter_unlocks : "ledger_transaction_id"
+  app_users ||..o{ chapter_unlocks : "user_id"
+  ledger_transactions ||..o{ ledger_entries : "transaction_id"
+  app_users ||..o{ ledger_transactions : "user_id"
+  topup_orders |o..o{ payment_webhook_receipts : "order_id"
+  app_users ||..o{ topup_orders : "user_id"
+  app_users ||..o| wallets : "user_id"

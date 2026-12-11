@@ -1,0 +1,426 @@
+.security-page {
+  display: grid;
+  gap: 22px;
+  padding: clamp(14px, 2vw, 28px);
+}
+.security-page .ornate-panel {
+  min-width: 0;
+}
+.security-page h2,
+.security-transaction-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.security-page form,
+.security-page section > label,
+.security-transaction-dialog form {
+  display: grid;
+  gap: 14px;
+}
+.security-page label,
+.security-transaction-dialog label {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.security-page input,
+.security-transaction-dialog input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d8b8c5;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffaf6;
+  color: #51334c;
+  font: inherit;
+}
+.security-page select,
+.security-page textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #d8b8c5;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffaf6;
+  color: #51334c;
+  font: inherit;
+}
+.security-page .security-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.security-page .security-check input {
+  width: auto;
+  flex: none;
+  accent-color: #79436d;
+  margin-top: 4px;
+}
+.refund-center .center-banner {
+  padding: 20px;
+  margin: 0;
+}
+.refund-center small {
+  display: block;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+.refund-center td button {
+  display: block;
+  margin: 4px 0;
+  border: 1px solid #d7b5c6;
+  border-radius: 8px;
+  background: #fbf2eb;
+  padding: 7px 10px;
+  color: #673b5d;
+}
+.comment-composer-main,
+.community-comment-main {
+  flex: 1;
+  min-width: 0;
+}
+.community-comment p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.comment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.comment-actions button,
+.comment-reply-target button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: #784b6d;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 13px;
+}
+.comment-actions button[aria-pressed='true'] {
+  color: #a34c83;
+  font-weight: 600;
+}
+.comment-reply-target {
+  font-size: 13px;
+  margin: 0 0 8px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.comment-replies {
+  margin-left: clamp(10px, 3vw, 42px);
+  border-left: 2px solid #ead3dc;
+  padding-left: 12px;
+}
+.comment-replies-toggle {
+  margin: 0 0 12px 38px;
+}
+.content-report-dialog select,
+.content-report-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #d8b8c5;
+  border-radius: 10px;
+  background: #fffaf6;
+  font: inherit;
+  color: #51334c;
+}
+.support-original,
+.support-messages p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.support-messages {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+}
+.support-messages article {
+  border: 1px solid #e3c6cf;
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+.support-messages .staff-message {
+  background: #f5e7ef;
+}
+.support-messages header {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.support-messages small {
+  margin-left: auto;
+}
+.support-management,
+.support-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+}
+.support-management > label {
+  flex: 1;
+  min-width: min(200px, 100%);
+}
+.support-ticket-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.support-ticket-list > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  text-align: left;
+  border: 1px solid #e0becb;
+  background: #fff8ef;
+  color: #63405d;
+  border-radius: 12px;
+  padding: 14px;
+  font: inherit;
+  min-width: 0;
+}
+.support-ticket-list > button.selected {
+  background: #eedce9;
+}
+.support-ticket-list strong {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.support-ticket-list small {
+  margin-left: auto;
+}
+.security-recovery {
+  max-width: 560px;
+}
+.security-enrollment,
+.security-recovery-codes {
+  border: 1px solid #d9b5c8;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 18px 0;
+  background: #f4e7ef;
+}
+.security-enrollment code {
+  display: block;
+  overflow-wrap: anywhere;
+  user-select: all;
+  padding: 12px 0;
+}
+.security-recovery-codes > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.security-recovery-codes code {
+  overflow-wrap: anywhere;
+}
+.security-recovery-codes button {
+  margin: 6px 8px 0 0;
+}
+.security-sessions {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.security-sessions article {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2c4cf;
+  border-radius: 14px;
+  padding: 16px;
+}
+.security-sessions article > div {
+  min-width: 0;
+}
+.security-sessions p {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.security-transaction-dialog {
+  width: min(480px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid #dab77e;
+  border-radius: 22px;
+  padding: 28px;
+  color: #54324b;
+  background: linear-gradient(145deg, #fff9ee, #f6e3e8);
+  box-shadow: 0 20px 90px #2b183b66;
+}
+.security-transaction-dialog::backdrop {
+  background: #21122a99;
+  backdrop-filter: blur(5px);
+}
+.security-transaction-dialog p {
+  overflow-wrap: anywhere;
+}
+.security-close {
+  float: right;
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #754365;
+  color: #fff4df;
+}
+.security-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+@media (max-width: 600px) {
+  .security-sessions article {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .security-transaction-dialog {
+    padding: 20px;
+  }
+}
+
+.income-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.income-summary h2 {
+  font-size: 18px;
+}
+.income-summary strong {
+  font-size: 24px;
+  color: #eed09b;
+}
+.income-daily > div {
+  display: grid;
+  grid-template-columns: 110px 1fr 130px;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 0;
+}
+.income-daily meter {
+  width: 100%;
+  accent-color: #835b90;
+}
+.publication-settings label {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.publication-settings details {
+  margin-top: 18px;
+}
+.volume-management {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+@media (max-width: 900px) {
+  .income-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 500px) {
+  .income-summary {
+    grid-template-columns: 1fr;
+  }
+  .income-daily > div {
+    grid-template-columns: 85px 1fr;
+  }
+  .income-daily span {
+    grid-column: 2;
+  }
+}
+
+/* Account-night panels use cream body text; inputs and inset cards remain readable. */
+.center-night .security-page .ornate-panel :is(p, small, td, label),
+.center-night .support-thread > p {
+  color: #efddcc;
+}
+.center-night
+  .security-page
+  .ornate-panel
+  :is(.security-enrollment, .security-recovery-codes)
+  :is(p, small, label, code) {
+  color: #51334c;
+}
+.center-night .support-messages .staff-message :is(strong, small, p) {
+  color: #51334c;
+}
+.security-page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.security-page :is(th, td) {
+  padding: 14px 12px;
+  border-bottom: 1px solid #b995ad66;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.security-page th {
+  background: #a8759b22;
+  font-weight: 600;
+}
+.security-page .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 4px;
+}
+.security-page .pagination button {
+  border: 1px solid #c7a4b8;
+  border-radius: 10px;
+  padding: 8px 14px;
+  color: #59374f;
+  background: #fff5e9;
+  font: inherit;
+}
+.security-page .pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.support-thread form,
+.support-thread label {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.support-thread form {
+  margin-top: 20px;
+}
+.support-thread textarea {
+  width: 100%;
+  min-height: 74px;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #c7a4b8;
+  border-radius: 12px;
+  background: #fff8ef;
+  color: #51334c;
+  font: inherit;
+}
+.support-thread form > .button {
+  justify-self: end;
+}
+.income-summary .ornate-panel:after {
+  display: none;
+}

@@ -1,0 +1,78 @@
+erDiagram
+  direction LR
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  author_story_notes {
+    uuid story_id PK, FK
+    text characters_text
+    text private_notes
+    integer version
+  }
+  catalog_taxonomy {
+    uuid id PK
+    varchar_10 kind
+    varchar_80 name
+    varchar_1000 description
+    varchar_20 icon
+    varchar_7 color
+    integer version
+  }
+  chapter_revisions {
+    uuid id PK
+    uuid chapter_id FK
+    text html_body
+    text blocks_json
+    integer char_count
+    varchar_64 checksum
+    timestamp created_at
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    varchar_24 review_status
+    varchar_20 policy
+    integer coin_price
+    uuid published_revision FK
+    text draft_html
+    integer draft_version
+    varchar_2000 review_note
+    timestamp created_at
+    timestamp updated_at
+    varchar_200 draft_title
+  }
+  cover_assets {
+    uuid id PK
+    uuid owner_id FK
+    varchar_100 file_name UK
+    integer width
+    integer height
+    timestamp created_at
+  }
+  stories {
+    uuid id PK
+    varchar_220 slug UK
+    uuid owner_id FK
+    varchar_200 title
+    varchar_120 author_name
+    varchar_2000 synopsis
+    varchar_80 genre
+    varchar_300 cover_url
+    varchar_20 status
+    boolean monetized
+    varchar_800 source_url
+    text attribution
+    timestamp created_at
+    timestamp updated_at
+    varchar_500 search_text
+  }
+  stories ||..o| author_story_notes : "story_id"
+  chapters ||..o{ chapter_revisions : "chapter_id"
+  chapter_revisions |o..o{ chapters : "id, published_revision"
+  stories ||..o{ chapters : "story_id"
+  app_users ||..o{ cover_assets : "owner_id"
+  app_users ||..o{ stories : "owner_id"

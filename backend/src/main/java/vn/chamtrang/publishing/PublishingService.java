@@ -8,8 +8,8 @@ import vn.chamtrang.identity.IdentityService.Profile;
 import vn.chamtrang.common.Problem;
 @Service
 public class PublishingService {
- private final JdbcTemplate db;private final CatalogService catalog;private final ContentCodec codec;private final ReviewService reviews;
- public PublishingService(JdbcTemplate db,CatalogService catalog,ContentCodec codec,ReviewService reviews){this.db=db;this.catalog=catalog;this.codec=codec;this.reviews=reviews;}
+ private final JdbcTemplate db;private final CatalogService catalog;private final ContentCodec codec;private final ReviewService reviews;private final PublicationService publication;
+ public PublishingService(JdbcTemplate db,CatalogService catalog,ContentCodec codec,ReviewService reviews,PublicationService publication){this.db=db;this.catalog=catalog;this.codec=codec;this.reviews=reviews;this.publication=publication;}
  public record StoryInput(String title,String synopsis,String genre,UUID coverId){}
  public record DraftInput(String title,String html,int version,String policy,int coinPrice){}
  public void owner(UUID story,Profile user){var row=db.queryForList("SELECT owner_id FROM stories WHERE id=?",story).stream().findFirst().orElseThrow(Problem::missing);if(!user.id().equals(row.get("owner_id")))throw new Problem(403,"NOT_OWNER","Bạn chỉ được chỉnh sửa truyện của mình.");}
@@ -31,7 +31,7 @@ public class PublishingService {
  public Map<String,Object> draft(UUID chapter,Profile user){var c=db.queryForList("SELECT * FROM chapters WHERE id=?",chapter).stream().findFirst().orElseThrow(Problem::missing);owner((UUID)c.get("story_id"),user);return Map.of("id",c.get("id"),"title",c.get("draft_title")==null?c.get("title"):c.get("draft_title"),"html",c.get("draft_html"),"version",c.get("draft_version"),"policy",c.get("policy"),"coinPrice",c.get("coin_price"),"status",c.get("review_status"));}
  @Transactional public Map<String,Object> saveDraft(UUID chapter,Profile user,DraftInput in){
   var c=db.queryForList("SELECT * FROM chapters WHERE id=? FOR UPDATE",chapter).stream().findFirst().orElseThrow(Problem::missing);owner((UUID)c.get("story_id"),user);
-  if("SUBMITTED".equals(c.get("review_status")))throw new Problem(409,"UNDER_REVIEW","Bản nháp đang chờ duyệt, chưa thể chỉnh sửa.");
+  publication.ensureEditable(chapter,c);
   if(((Number)c.get("draft_version")).intValue()!=in.version())throw new Problem(412,"REVISION_CONFLICT","Bản nháp đã thay đổi ở cửa sổ khác. Hãy tải lại trước khi sửa tiếp.");
   if(in.title()==null||in.title().isBlank()||in.title().length()>200)throw Problem.bad("Tên chương từ 1 đến 200 ký tự.");var encoded=codec.encode(chapter,in.html());
   int seq=((Number)c.get("sequence")).intValue();String policy=seq<=3?"PUBLIC_PREVIEW":"COIN".equals(in.policy())?"COIN":"MEMBER_FREE";int price=policy.equals("COIN")?in.coinPrice():0;
@@ -40,7 +40,7 @@ public class PublishingService {
   if("PUBLISHED".equals(c.get("status"))&&(!c.get("policy").equals(policy)||((Number)c.get("coin_price")).intValue()!=price))throw Problem.bad("Bản đã phát hành giữ nguyên chính sách giá. Hãy gửi yêu cầu cho quản trị viên để thay đổi.");
   db.update("UPDATE chapters SET draft_title=?,draft_html=?,draft_version=draft_version+1,policy=?,coin_price=?,updated_at=CURRENT_TIMESTAMP WHERE id=?",in.title().strip(),encoded.html(),policy,price,chapter);return Map.of("version",in.version()+1,"characters",encoded.characters(),"saved",true);
  }
- @Transactional public void submit(UUID chapter,Profile user){var c=db.queryForList("SELECT * FROM chapters WHERE id=? FOR UPDATE",chapter).stream().findFirst().orElseThrow(Problem::missing);owner((UUID)c.get("story_id"),user);if("SUBMITTED".equals(c.get("review_status")))throw new Problem(409,"UNDER_REVIEW","Bản thảo đã được gửi kiểm duyệt.");if(codec.encode(chapter,(String)c.get("draft_html")).characters()<50)throw Problem.bad("Chương cần ít nhất 50 ký tự trước khi gửi duyệt.");reviews.snapshot(c);db.update("UPDATE chapters SET review_status='SUBMITTED',status=CASE WHEN published_revision IS NULL THEN 'SUBMITTED' ELSE status END,review_note=NULL WHERE id=?",chapter);audit(user.id(),"SUBMIT",chapter,"");}
+ @Transactional public void submit(UUID chapter,Profile user){var c=db.queryForList("SELECT * FROM chapters WHERE id=? FOR UPDATE",chapter).stream().findFirst().orElseThrow(Problem::missing);owner((UUID)c.get("story_id"),user);if("SUBMITTED".equals(c.get("review_status")))throw new Problem(409,"UNDER_REVIEW","Bản thảo đã được gửi kiểm duyệt.");publication.ensureEditable(chapter,c);if(codec.encode(chapter,(String)c.get("draft_html")).characters()<50)throw Problem.bad("Chương cần ít nhất 50 ký tự trước khi gửi duyệt.");reviews.snapshot(c);db.update("UPDATE chapters SET review_status='SUBMITTED',status=CASE WHEN published_revision IS NULL THEN 'SUBMITTED' ELSE status END,review_note=NULL WHERE id=?",chapter);audit(user.id(),"SUBMIT",chapter,"");}
  public List<Map<String,Object>> queue(){return db.queryForList("SELECT c.id,COALESCE(c.draft_title,c.title) title,c.sequence,c.policy,c.coin_price,c.draft_html,s.title story_title,s.author_name,s.genre,c.updated_at FROM chapters c JOIN stories s ON c.story_id=s.id WHERE c.review_status='SUBMITTED' ORDER BY c.updated_at LIMIT 100");}
  @Transactional public void decide(UUID chapter,Profile admin,boolean approve,String note){decide(chapter,admin,approve,note,null);}
  @Transactional public void decide(UUID chapter,Profile admin,boolean approve,String note,UUID expectedRound){
@@ -52,7 +52,7 @@ public class PublishingService {
   if(!approve){db.update("UPDATE chapters SET review_status='CHANGES_REQUESTED',status=CASE WHEN published_revision IS NULL THEN 'CHANGES_REQUESTED' ELSE status END,review_note=? WHERE id=?",note==null?"Vui lòng rà soát nội dung.":note,chapter);audit(admin.id(),"REQUEST_CHANGES",chapter,note);return;}
   if(c.get("source_url")!=null&&c.get("policy").equals("COIN"))throw Problem.bad("Nội dung nguồn mở mẫu không được chuyển thành chương tính xu.");
   var encoded=codec.encode(chapter,(String)c.get("draft_html"));UUID rev=UUID.randomUUID();db.update("INSERT INTO chapter_revisions(id,chapter_id,html_body,blocks_json,char_count,checksum) VALUES(?,?,?,?,?,?)",rev,chapter,encoded.html(),codec.stringify(encoded.blocks()),encoded.characters(),encoded.checksum());
-  db.update("UPDATE chapters SET title=COALESCE(draft_title,title),status='PUBLISHED',review_status='APPROVED',published_revision=?,review_note=NULL WHERE id=?",rev,chapter);db.update("UPDATE stories SET status='PUBLISHED',monetized=CASE WHEN EXISTS(SELECT 1 FROM chapters WHERE story_id=? AND policy='COIN' AND status='PUBLISHED') THEN TRUE ELSE FALSE END,updated_at=CURRENT_TIMESTAMP WHERE id=?",c.get("story_id"),c.get("story_id"));audit(admin.id(),"PUBLISH",chapter,note);
+  publication.approved(c,rev,admin);
  }
  private void audit(UUID actor,String action,UUID target,String detail){db.update("INSERT INTO audit_events(id,actor_id,action,target_id,detail) VALUES(?,?,?,?,?)",UUID.randomUUID(),actor,action,target,detail==null?"":detail);}
 }

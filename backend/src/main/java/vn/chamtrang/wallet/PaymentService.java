@@ -13,8 +13,8 @@ import vn.chamtrang.common.Problem;
 public class PaymentService {
  public record CoinPackage(String id,long amountVnd,long coins,String label){}
  public static final List<CoinPackage> PACKAGES=List.of(new CoinPackage("xu-10",10000,10,"Khởi đầu"),new CoinPackage("xu-30",30000,30,"Đọc thảnh thơi"),new CoinPackage("xu-50",50000,50,"Thêm nhiều câu chuyện"),new CoinPackage("xu-100",100000,100,"Tủ truyện của bạn"),new CoinPackage("xu-200",200000,200,"Khám phá dài lâu"),new CoinPackage("xu-500",500000,500,"Hành trình mới"));
- private final JdbcTemplate db;private final WalletService wallets;private final boolean demo;private final String secret;private final SepayService sepay;
- public PaymentService(JdbcTemplate db,WalletService wallets,@Value("${app.demo}")boolean demo,@Value("${app.payment-secret}")String secret,SepayService sepay){this.db=db;this.wallets=wallets;this.demo=demo;this.secret=secret;this.sepay=sepay;}
+ private final JdbcTemplate db;private final WalletService wallets;private final boolean demo;private final String secret;private final SepayService sepay;private final CoinLots lots;
+ public PaymentService(JdbcTemplate db,WalletService wallets,@Value("${app.demo}")boolean demo,@Value("${app.payment-secret}")String secret,SepayService sepay,CoinLots lots){this.db=db;this.wallets=wallets;this.demo=demo;this.secret=secret;this.sepay=sepay;this.lots=lots;}
  public boolean demo(){return demo&&sepay.mockAllowed();}
  public String mode(){return sepay.requested()?(sepay.ready()?"SEPAY":"DISABLED"):demo()?"MOCK":"DISABLED";}
  public Map<String,Object> get(UUID user,UUID id){return order(db.queryForList("SELECT * FROM topup_orders WHERE id=? AND user_id=?",id,user).stream().findFirst().orElseThrow(Problem::missing));}
@@ -33,7 +33,7 @@ public class PaymentService {
   var o=db.queryForList("SELECT * FROM topup_orders WHERE id=? FOR UPDATE",id).stream().findFirst().orElseThrow(Problem::missing);if(!"MOCK".equals(o.get("provider")))throw Problem.bad("Đơn này không phải giao dịch thử nghiệm.");UUID user=(UUID)o.get("user_id");long before=wallets.lock(user);
   if(((Number)o.get("amount_vnd")).longValue()!=amount)throw Problem.bad("Số tiền xác nhận không khớp.");
   if(o.get("status").equals("CREDITED"))return Map.of("status","CREDITED","balance",before,"duplicate",true);
-  long coins=((Number)o.get("coins")).longValue();wallets.post(user,before,coins,"TOPUP","topup:"+id,"Nạp thử "+coins+" xu · "+amount+"đ");db.update("UPDATE topup_orders SET status='CREDITED' WHERE id=?",id);
+  long coins=((Number)o.get("coins")).longValue();lots.mint(user,id,coins,"DEMO");wallets.post(user,before,coins,"TOPUP","topup:"+id,"Nạp thử "+coins+" xu · "+amount+"đ");db.update("UPDATE topup_orders SET status='CREDITED' WHERE id=?",id);
   return Map.of("status","CREDITED","balance",before+coins,"duplicate",false);
  }
 }

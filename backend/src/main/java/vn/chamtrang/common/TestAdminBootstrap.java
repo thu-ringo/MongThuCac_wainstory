@@ -15,7 +15,7 @@ public class TestAdminBootstrap implements ApplicationRunner {
   String email="quantri@mongthucac.local";
   if(db.queryForObject("SELECT COUNT(*) FROM app_users WHERE email=?",Integer.class,email)>0)return;
   UUID id=UUID.randomUUID();
-  db.update("INSERT INTO app_users(id,email,password_hash,display_name,role) VALUES(?,?,?,?,?)",id,email,encoder.encode(password),"Quản trị Mộng Thư Các","ADMIN");
+  db.update("INSERT INTO app_users(id,email,password_hash,display_name,role) VALUES(?,?,?,?,?)",id,email,encoder.encode(password),"Quản trị Wain Story","ADMIN");
   db.update("INSERT INTO wallets(user_id,balance) VALUES(?,0)",id);
  }
 }

@@ -91,3 +91,22 @@ Chưa kiểm tra cổng thanh toán thật (hiện không có), tiền thật, c
 - Build production/TypeScript đạt. Edge headless: 1536×960, 1366×768, 390×844, 320×568 kiểm tra hai tab vừa viewport, cùng cỡ nút tab, không tràn ngang, footer kết thúc sát tài liệu tại /studio, /bang-xep-hang, /tai-khoan, /ho-tro. Kiểm tra hồ sơ/AI ở desktop và mobile với fixture; không có pageerror trong các ca đã chạy.
 
 - Mốc trước khi đẩy front-end: build production/TypeScript đạt; kiểm tra Edge desktop/mobile hai mô tả banner khớp font/cỡ/style/line-height/căn lề và tọa độ, bình luận tự giãn/thu lại, không gửi bình luận. Hai công cụ AI/ghi chú cá nhân đã bỏ khỏi trang đọc; mục lục/cài đặt đọc vẫn mở/đóng bình thường.
+
+
+## Mốc 10/12/2026 — hợp đồng PostgreSQL v1 / V17
+
+- Chốt 43 bảng nghiệp vụ, 299 trường, 66 FK; Flyway schema history là bảng kỹ thuật thứ 44. V17 thêm FK ghép/ràng buộc và index, không seed truyện/tài khoản mẫu.
+- PostgreSQL 17.12 chạy riêng cổng QA: migrate 17 bản và SQL tổng trên hai DB trống cho metadata giống nhau; Flyway validate cả hai đạt. SQL tổng cũng chạy bằng role owner không-superuser, đủ quyền tạo/sở hữu bảng.
+- TEXT round-trip 300.000 ký tự/370.000 byte UTF8 trực tiếp qua JDBC, rollback dữ liệu thử; chặn sai chương của revision, sai truyện của tiến độ, role sai. SQL tổng dừng trên schema đã có bảng.
+- Sửa DemoSeeder theo thứ tự Chapter → Revision → con trỏ công bố để khớp FK mới. 27 kiểm thử Core/SePay/Withdrawal/LiveEarnings và 5 DatabaseContractIntegrationTest đều đạt. Không đổi DB đang chạy của ứng dụng.
+- 16 sơ đồ Mermaid render SVG, HTML tra cứu đủ 43 bảng/299 trường, đổi sơ đồ/phóng to và desktop/mobile đạt, không pageerror. Native installer/pgAdmin/psql chưa được chạy vì máy chưa cài bản hệ thống; SQL thực tế đã kiểm tra qua PostgreSQL/JDBC/Flyway. Không kiểm tra tải production hoặc giao dịch ngoài.
+- Tài liệu và SQL: docs/database/index.html, database/01_schema.sql, scripts/init-postgres.ps1. SQL snapshot được kiểm tra bằng scripts/export-db-bootstrap.py --check.
+
+## Wain Story: thư mục frontend, quyền tài chính và đo tải
+
+- Đã chuyển web thành frontend, cùng cấp backend; cập nhật launcher, source packaging, gitignore, tài liệu và package metadata. Next.js production/standalone build đạt sau đổi thư mục.
+- Maven package đầy đủ: 100 test được phát hiện, 68 chạy đạt, 32 skipped (các ca PostgreSQL yêu cầu bật môi trường); 0 failures/errors. Sau chỉnh quyền xem ngân hàng, chạy lại FinancePermissionIntegrationTest: 6/6 đạt. Không gọi OpenAI trả phí hoặc ngân hàng thật.
+- SQL snapshot xuất lại V1–V19 và --check đạt. Kiểm chứng PostgreSQL V17 lịch sử không thay thế test PostgreSQL V19. Compose production config --no-interpolate --no-env-resolution --quiet đạt; Docker daemon chưa chạy nên chưa build/run container hay kiểm chứng TLS.
+- API loopback H2 riêng: 1.000 truyện, 20.000 chương, khoảng 13.350 ký tự/chương; 100 virtual users, 30,57 giây, 4.501 request, 0 lỗi, p95 465 ms, 147,2 req/s. Chỉ GET, không kiểm chứng login/ghi/tiền thật/browser hoặc PostgreSQL. Xem docs/validation/load-read-100-h2.json và PRODUCTION.md.
+- Đã dừng API test cổng 8091, xóa fixture H2 tổng hợp nặng, giữ script và báo cáo; website local đã mở lại trên 3000/8090 qua launcher mới. Có backup trước migration V19.
+- Edge UI fixtures: luồng rút tiền desktop/mobile đạt; biểu mẫu phân quyền owner grant/VIEW tự kèm/ADMIN thường không cấp quyền đạt, không pageerror và không tràn ngang ở 390px. Các kiểm tra UI không thay đổi tài khoản hoặc tiền thật.

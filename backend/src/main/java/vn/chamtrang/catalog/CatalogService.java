@@ -11,7 +11,7 @@ import vn.chamtrang.identity.IdentityService.Profile;
 @Service
 public class CatalogService {
  public record Story(UUID id,String slug,String title,String authorName,UUID ownerId,String synopsis,String genre,String coverUrl,String status,boolean monetized,String sourceUrl,String attribution,long chapterCount,boolean paid,String updatedAt){}
- public record Chapter(UUID id,UUID storyId,int sequence,String title,String status,String policy,int coinPrice,UUID revisionId,boolean unlocked,boolean accessible,int draftVersion,String reviewNote){}
+ public record Chapter(UUID id,UUID storyId,int sequence,String title,String status,String policy,int coinPrice,UUID revisionId,boolean unlocked,boolean accessible,int draftVersion,String reviewNote,UUID volumeId,String volumeTitle){}
  public record Content(Chapter chapter,UUID revisionId,List<ContentCodec.Block> blocks,String attribution,String storyTitle,String storySlug){}
  private final JdbcTemplate db;private final ContentCodec codec;
  public CatalogService(JdbcTemplate db,ContentCodec codec){this.db=db;this.codec=codec;}
@@ -41,8 +41,14 @@ public class CatalogService {
  }
  public Story story(String id,Profile user){Story s=db.query(BASE+"WHERE CAST(s.id AS VARCHAR)=? OR s.slug=?",this::map,id,id).stream().findFirst().orElseThrow(Problem::missing);if(!s.status().equals("PUBLISHED")&&!privileged(s,user))throw Problem.missing();return s;}
  public List<Story> owned(UUID user){return db.query(BASE+"WHERE s.owner_id=? ORDER BY s.updated_at DESC",this::map,user);}
+ public Map<UUID,Story> publicStories(List<UUID> ids){
+  if(ids.isEmpty())return Map.of();if(ids.size()>100)throw Problem.bad("Quá nhiều tác phẩm trong một lần đọc.");
+  String placeholders=String.join(",",Collections.nCopies(ids.size(),"?"));var result=new HashMap<UUID,Story>();
+  for(var story:db.query(BASE+"WHERE s.status='PUBLISHED' AND s.id IN ("+placeholders+")",this::map,ids.toArray()))result.put(story.id(),story);
+  return result;
+ }
  public boolean privileged(Story s,Profile user){return user!=null&&(s.ownerId().equals(user.id())||user.role().equals("ADMIN"));}
- public List<Chapter> chapters(Story story,Profile user){UUID uid=user==null?null:user.id();boolean own=privileged(story,user);return db.query("SELECT c.*,u.id unlock_id FROM chapters c LEFT JOIN chapter_unlocks u ON u.chapter_id=c.id AND u.user_id=? WHERE c.story_id=? ORDER BY c.sequence",(r,n)->{boolean unlocked=r.getObject("unlock_id")!=null;String policy=r.getString("policy");boolean accessible=own||(r.getString("status").equals("PUBLISHED")&&(r.getInt("sequence")<=3||(user!=null&&(!policy.equals("COIN")||unlocked))));return new Chapter(Sql.uuid(r,"id"),story.id(),r.getInt("sequence"),r.getString("title"),r.getString("status"),policy,r.getInt("coin_price"),Sql.uuid(r,"published_revision"),unlocked,accessible,own?r.getInt("draft_version"):0,own?r.getString("review_note"):null);},uid,story.id()).stream().filter(c->own||c.status().equals("PUBLISHED")).toList();}
+ public List<Chapter> chapters(Story story,Profile user){UUID uid=user==null?null:user.id();boolean own=privileged(story,user);return db.query("SELECT c.*,(SELECT v.title FROM story_volumes v WHERE v.id=c.volume_id) volume_title,u.id unlock_id FROM chapters c LEFT JOIN chapter_unlocks u ON u.chapter_id=c.id AND u.refunded_at IS NULL AND u.user_id=? WHERE c.story_id=? ORDER BY c.sequence",(r,n)->{boolean unlocked=r.getObject("unlock_id")!=null;String policy=r.getString("policy");boolean accessible=own||(r.getString("status").equals("PUBLISHED")&&(r.getInt("sequence")<=3||(user!=null&&(!policy.equals("COIN")||unlocked))));return new Chapter(Sql.uuid(r,"id"),story.id(),r.getInt("sequence"),r.getString("title"),r.getString("status"),policy,r.getInt("coin_price"),Sql.uuid(r,"published_revision"),unlocked,accessible,own?r.getInt("draft_version"):0,own?r.getString("review_note"):null,Sql.uuid(r,"volume_id"),r.getString("volume_title"));},uid,story.id()).stream().filter(c->own||c.status().equals("PUBLISHED")).toList();}
  public Content content(UUID chapterId,Profile user){
   UUID sid=db.query("SELECT story_id FROM chapters WHERE id=?",(r,n)->Sql.uuid(r,"story_id"),chapterId).stream().findFirst().orElseThrow(Problem::missing);Story s=story(sid.toString(),user);
   Chapter c=chapters(s,user).stream().filter(x->x.id().equals(chapterId)).findFirst().orElseThrow(Problem::missing);

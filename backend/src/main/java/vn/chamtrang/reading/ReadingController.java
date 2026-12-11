@@ -12,7 +12,5 @@ public class ReadingController {
  @DeleteMapping("/me/annotations/{id}") Object delete(Principal p,@PathVariable UUID id){reading.delete(users.profile(p.getName()).id(),id);return Map.of("deleted",true);}
  @GetMapping("/me/progress/{story}") Object progress(Principal p,@PathVariable UUID story){return reading.progress(users.profile(p.getName()).id(),story);}
  @PutMapping("/me/progress/{story}") Object progress(Principal p,@PathVariable UUID story,@RequestBody ReadingService.ProgressInput input){return reading.saveProgress(users.profile(p.getName()),story,input);}
- @GetMapping("/stories/{id}/comments") Object comments(@PathVariable UUID id){return Map.of("data",reading.comments(id),"total",reading.commentCount(id));}
  public record CommentInput(String body){}
- @PostMapping("/stories/{id}/comments") Object comment(Principal p,@PathVariable UUID id,@RequestBody CommentInput input){reading.comment(users.profile(p.getName()),id,input.body());return Map.of("ok",true);}
 }

@@ -1,0 +1,143 @@
+classDiagram
+  direction LR
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class AuthorBankAccount {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +String environment
+    +String bank_code
+    +String holder_name
+    +String account_ciphertext
+    +String account_masked
+    +String status
+    +UUID verified_by
+    +OffsetDateTime created_at
+  }
+  class AuthorEarning {
+    <<entity>>
+    +UUID id
+    +UUID unlock_id
+    +UUID author_id
+    +UUID chapter_id
+    +String environment
+    +Long coins_spent
+    +Long coin_value_vnd
+    +Long gross_vnd
+    +Integer author_rate_bp
+    +Integer platform_rate_bp
+    +Long author_vnd
+    +Long platform_vnd
+    +OffsetDateTime created_at
+  }
+  class AuthorWallet {
+    <<entity>>
+    +UUID user_id
+    +String environment
+    +Long available_vnd
+    +Long reserved_vnd
+    +Long total_paid_vnd
+    +Long version
+  }
+  class ChapterUnlock {
+    <<entity>>
+    +UUID id
+    +UUID user_id
+    +UUID chapter_id
+    +UUID ledger_transaction_id
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class EarningLedgerEntry {
+    <<entity>>
+    +UUID id
+    +UUID transaction_id
+    +String account_key
+    +Long signed_amount_vnd
+  }
+  class EarningLedgerTransaction {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +String environment
+    +String kind
+    +String reference_key
+    +UUID actor_id
+    +OffsetDateTime created_at
+  }
+  class PayoutAttempt {
+    <<entity>>
+    +UUID id
+    +UUID withdrawal_id
+    +UUID operator_id
+    +String status
+    +String bank_reference
+    +UUID evidence_asset_id
+    +Long actual_amount_vnd
+    +UUID confirmed_by
+    +OffsetDateTime created_at
+    +OffsetDateTime confirmed_at
+  }
+  class PrivateAsset {
+    <<entity>>
+    +UUID id
+    +UUID owner_id
+    +String environment
+    +String ciphertext
+    +String mime_type
+    +String checksum
+    +OffsetDateTime created_at
+  }
+  class WithdrawalAllocation {
+    <<entity>>
+    +UUID withdrawal_id
+    +UUID earning_id
+    +Long amount_vnd
+    +String status
+  }
+  class WithdrawalRequest {
+    <<entity>>
+    +UUID id
+    +UUID author_id
+    +String environment
+    +UUID bank_account_id
+    +Long amount_vnd
+    +String idempotency_key
+    +String status
+    +String reason
+    +UUID approved_by
+    +Long version
+    +OffsetDateTime created_at
+    +OffsetDateTime paid_at
+  }
+  AppUser "1" --> "0..*" AuthorBankAccount : author_id
+  AppUser "0..1" --> "0..*" AuthorBankAccount : verified_by
+  AppUser "1" --> "0..*" AuthorEarning : author_id
+  Chapter "1" --> "0..*" AuthorEarning : chapter_id
+  ChapterUnlock "1" --> "0..1" AuthorEarning : unlock_id
+  AppUser "1" --> "0..*" AuthorWallet : user_id
+  EarningLedgerTransaction "1" --> "0..*" EarningLedgerEntry : transaction_id
+  AppUser "0..1" --> "0..*" EarningLedgerTransaction : actor_id
+  AppUser "1" --> "0..*" EarningLedgerTransaction : author_id
+  AppUser "0..1" --> "0..*" PayoutAttempt : confirmed_by
+  PrivateAsset "0..1" --> "0..*" PayoutAttempt : evidence_asset_id
+  AppUser "1" --> "0..*" PayoutAttempt : operator_id
+  WithdrawalRequest "1" --> "0..1" PayoutAttempt : withdrawal_id
+  AppUser "1" --> "0..*" PrivateAsset : owner_id
+  AuthorEarning "1" --> "0..*" WithdrawalAllocation : earning_id
+  WithdrawalRequest "1" --> "0..*" WithdrawalAllocation : withdrawal_id
+  AuthorBankAccount "1" --> "0..*" WithdrawalRequest : author_id,environment,bank_account_id
+  AppUser "0..1" --> "0..*" WithdrawalRequest : approved_by
+  AppUser "1" --> "0..*" WithdrawalRequest : author_id
+  AuthorBankAccount "1" --> "0..*" WithdrawalRequest : bank_account_id

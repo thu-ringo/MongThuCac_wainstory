@@ -1,0 +1,268 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chốt cấu trúc database · Wain Story</title><style>:root{color-scheme:light;--ink:#39263c;--plum:#704864;--gold:#bf9b65;--paper:#fffaf3}*{box-sizing:border-box}body{margin:0;background:#f5efeb;color:var(--ink);font:15px/1.75 Arial,sans-serif}header{background:#39283f;color:#f9ead1;padding:28px max(24px,calc((100% - 1180px)/2));border-bottom:3px solid var(--gold)}header p{margin:5px 0 0;color:#d9c7d5}header h1{font:32px/1.25 Georgia,serif;margin:0}nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;background:#f3e4ea;border-bottom:1px solid #d4bbc6;position:sticky;top:0;z-index:5}nav a,.button,button{border:1px solid #c8a5b8;border-radius:8px;padding:7px 12px;color:var(--plum);text-decoration:none;background:#fffaf5;cursor:pointer;font:inherit}a{color:#80516d}main{max-width:1240px;padding:28px;margin:auto;background:var(--paper)}h1,h2,h3{line-height:1.35}main h1{font-size:28px}h2{color:#6e445e;margin-top:36px;padding-bottom:8px;border-bottom:1px solid #d8bdc9}h3{font-size:18px;margin-top:26px}p{margin:12px 0}pre{padding:18px;background:#31283a;color:#f5e8d4;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace}code{font-family:Consolas,monospace;font-size:.92em}p code,li code,td code{background:#efe3e9;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0}th{text-align:left;background:#eee0e7;color:#523249}td,th{padding:10px;border:1px solid #e3ced7;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#fbf2ed}blockquote{margin:20px 0;padding:14px 20px;background:#f2e7ec;border-left:4px solid var(--gold)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}.cards a{padding:22px;border:1px solid #ceb1be;border-radius:12px;background:linear-gradient(130deg,#fffaf5,#f0e0e8);text-decoration:none}.cards strong{display:block;font:22px Georgia;margin-bottom:5px}.muted{color:#816c7c}.search{display:flex;gap:12px;align-items:center;padding:16px 0}.search input{width:100%;max-width:650px;padding:12px;border:1px solid #c8a5b8;border-radius:9px;background:white;font:inherit}.entity{scroll-margin-top:90px}.entity summary{font-size:19px;font-weight:bold;cursor:pointer;padding:12px 16px;background:#eee0e7;border:1px solid #ceb3c0;border-radius:9px}.entity{margin:18px 0}.entity>div{padding:10px 12px;border:1px solid #e0c8d3;border-radius:0 0 9px 9px;overflow:auto}.entity table{min-width:950px}.badge{font-size:11px;background:#e6d4df;border-radius:5px;padding:3px 6px;white-space:nowrap}footer{max-width:1240px;margin:auto;padding:20px 28px;color:#796173;font-size:12px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;background:#eee0e7}.toolbar select{padding:10px;font:inherit;color:var(--ink);max-width:100%;border:1px solid #c6a4b6;border-radius:8px}.canvas{height:75vh;overflow:auto;background:white;padding:20px;border:1px solid #d8c3ce}.canvas svg{max-width:none!important;display:block}.legend{padding:12px 0;font-size:13px}.diagram-view{max-width:none;padding:20px}.diagram-view h2{margin-top:0}@media(max-width:650px){header h1{font-size:25px}main{padding:18px}nav{position:static;padding:10px}table{font-size:12px}.table-wrap{overflow:auto}.toolbar{align-items:stretch}.toolbar select{width:100%}}@media print{nav,.toolbar,.search{display:none}body,main{background:white}header{background:white;color:#38273e;padding:0 0 20px}header p{color:#65475b}main{padding:0}pre{background:#f2edf0;color:#38273e}h2,h3{break-after:avoid}tr{break-inside:avoid}.canvas{height:auto;overflow:visible}.entity>div{overflow:visible}.entity table{min-width:0}}.entity table{min-width:1250px}.entity :is(th,td):nth-child(1){min-width:180px;white-space:nowrap}.entity :is(th,td):nth-child(2){min-width:210px}.entity :is(th,td):nth-child(3){min-width:140px;white-space:nowrap}.entity :is(th,td):nth-child(4){min-width:65px;white-space:nowrap}.entity :is(th,td):nth-child(5){min-width:70px}.entity :is(th,td):nth-child(6){min-width:180px}.entity :is(th,td):nth-child(7){min-width:340px}header h1,.cards strong{font-family:'Segoe UI',Arial,sans-serif}</style></head><body><header><h1>Chốt cấu trúc database</h1><p>Wain Story · Database v1 / V17 · PostgreSQL 17 · 10/12/2026</p></header><nav><a href="index.html">Tổng quan</a><a href="contract.html">Bản chốt DB</a><a href="data-dictionary.html">43 bảng / 299 trường</a><a href="diagrams.html">ERD & Class</a><a href="beginner.html">Hướng dẫn PostgreSQL</a><a href="../../database/01_schema.sql">SQL tổng</a></nav><main class=""><h1>Wain Story — Chốt cấu trúc dữ liệu v1</h1>
+<p>Ngày chốt: <strong>10/12/2026</strong>. Nền tảng: <strong>PostgreSQL 17, UTF-8, public schema</strong>. Phạm vi: <strong>43 bảng nghiệp vụ, 299 trường, 66 khóa ngoại</strong>, cộng bảng kỹ thuật <code>flyway_schema_history</code>. Phiên bản migration: <strong>V1–V17</strong>.</p>
+<p>Đây là cấu trúc thống nhất để tiếp tục phát triển source hiện có. Không phải phương án 58 bảng từng được nêu trong tài liệu BA ban đầu; không tạo thêm bảng chỉ để mô phỏng một mục giao diện. Chưa chốt/tạo dữ liệu truyện, người dùng hay giao dịch thật.</p>
+<h2>1. Bộ tài liệu và nguồn đối chiếu</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Vai trò</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>backend/src/main/resources/db/migration/V1…V17</code></td>
+<td>Nguồn chuẩn để nâng cấp schema theo thời gian</td>
+</tr>
+<tr>
+<td><code>database/01_schema.sql</code></td>
+<td>Toàn bộ lệnh tạo cấu trúc cho một database trống; gồm lịch sử migration hợp lệ</td>
+</tr>
+<tr>
+<td><code>DATA_DICTIONARY.md</code></td>
+<td>Đủ 299 trường, kiểu PostgreSQL, class type, NULL, mặc định, PK/FK/UNIQUE/CHECK và index</td>
+</tr>
+<tr>
+<td><code>schema-registry.json</code></td>
+<td>Ánh xạ máy đọc được giữa 43 bảng và 43 class thực thể thiết kế</td>
+</tr>
+<tr>
+<td><code>RELATIONSHIPS.md</code></td>
+<td>Đủ 66 FK, cột cha/con và bội số</td>
+</tr>
+<tr>
+<td><code>diagrams.html</code></td>
+<td>Xem/phóng to ERD và class diagram tổng quan, cùng 7 phân hệ chi tiết</td>
+</tr>
+</tbody></table></div>
+<p>Các tài liệu cấu trúc được sinh từ metadata PostgreSQL sau khi chạy migration, không viết tên trường dựa vào ảnh giao diện. Khi cần thay đổi, thêm migration V18 trở lên rồi cập nhật snapshot/tài liệu; không sửa các migration đã chạy trên database dùng chung.</p>
+<h2>2. Quyết định thiết kế đã chốt</h2>
+<ol>
+<li>Dùng cơ sở dữ liệu quan hệ; mỗi truyện có nhiều chương, mỗi chương có nhiều phiên bản công bố và nhiều vòng duyệt.</li>
+<li>Dùng UUID làm định danh nghiệp vụ. Các quan hệ nhiều–nhiều dùng bảng nối, khóa ghép và UNIQUE chống trùng.</li>
+<li>Nội dung dài dùng <code>TEXT</code>. Không dùng <code>VARCHAR(255)</code> cho chương, không gộp cả truyện vào một dòng và không biến văn bản thành ảnh/PDF để lưu.</li>
+<li>Bản nháp, bản gửi duyệt và bản công bố là các dữ liệu khác nhau. Người đọc không được nhận bản nháp đang sửa.</li>
+<li>Giữ tên bảng/cột đang được Spring JDBC sử dụng. Chưa đổi các cột JSON text sang JSONB hoặc thêm JPA chỉ để vẽ sơ đồ.</li>
+<li>Hai loại tiền được tách riêng: ví xu tiêu dùng và ví thu nhập tác giả tính bằng VNĐ nguyên. Không dùng FLOAT/DOUBLE để tính tiền.</li>
+<li>Tỷ giá: <strong>1 xu = 1.000 VNĐ</strong>. Chia doanh thu: <strong>tác giả 70%, nền tảng 30%</strong>. Rút tối thiểu <strong>50.000 VNĐ</strong>, tương đương <strong>50 xu thu nhập</strong>.</li>
+<li>Rút tiền qua quản trị duyệt, chuyển khoản thủ công, lưu chứng từ và đối soát. Đủ số dư không có nghĩa tự chuyển khoản ngay.</li>
+<li>DEMO và LIVE tách bằng <code>environment</code>; số dư demo không biến thành khoản được chi tiền thật.</li>
+<li>Không xóa dây chuyền lịch sử tài chính. V1 giữ <code>NO ACTION</code> theo FK; ẩn tác phẩm bằng trạng thái thay vì xóa các hàng đã phát sinh giao dịch.</li>
+</ol>
+<h2>3. Các phân hệ và bảng</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phân hệ</th>
+<th align="right">Số bảng</th>
+<th>Bảng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tài khoản/hồ sơ</td>
+<td align="right">5</td>
+<td>app_users, registration_challenges, login_limits, user_interests, avatar_assets</td>
+</tr>
+<tr>
+<td>Truyện/nội dung</td>
+<td align="right">6</td>
+<td>stories, cover_assets, chapters, chapter_revisions, author_story_notes, catalog_taxonomy</td>
+</tr>
+<tr>
+<td>Kiểm duyệt</td>
+<td align="right">2</td>
+<td>review_rounds, review_comments</td>
+</tr>
+<tr>
+<td>Đọc/cộng đồng</td>
+<td align="right">9</td>
+<td>library_items, reading_progress, annotations, comments, author_follows, notification_reads, favorite_stories, support_tickets, story_ratings</td>
+</tr>
+<tr>
+<td>Nạp xu/mở chương</td>
+<td align="right">7</td>
+<td>wallets, topup_orders, ledger_transactions, ledger_entries, chapter_unlocks, payment_webhook_receipts, payment_webhook_locks</td>
+</tr>
+<tr>
+<td>Thu nhập/rút tiền</td>
+<td align="right">9</td>
+<td>author_wallets, author_earnings, earning_ledger_transactions, earning_ledger_entries, author_bank_accounts, withdrawal_requests, withdrawal_allocations, private_assets, payout_attempts</td>
+</tr>
+<tr>
+<td>Theo dõi/AI/audit</td>
+<td align="right">5</td>
+<td>reading_events, ai_requests, story_embeddings, search_embeddings, audit_events</td>
+</tr>
+</tbody></table></div>
+<p><code>annotations</code> giữ dữ liệu ghi chú độc giả cũ để tương thích; giao diện chức năng này đã bỏ theo yêu cầu. Nó khác <code>review_comments</code>, chức năng highlight/feedback quản trị vẫn giữ. <code>payment_webhook_locks</code> là bảng kỹ thuật có 16 slot khóa, không phải 16 giao dịch mẫu.</p>
+<h2>4. Actor, class và bảng không phải một khái niệm</h2>
+<p><strong>Độc giả và Tác giả không phải hai người dùng bị nhân đôi trong DB.</strong> Cùng một tài khoản <code>app_users</code> có quyền kỹ thuật <code>USER</code>, có thể đọc và sở hữu tác phẩm. <code>stories.owner_id</code> xác định tác giả/chủ tác phẩm. <code>ADMIN</code> là quyền quản trị; source chặn quản trị truy cập phòng sáng tác theo yêu cầu.</p>
+<p>Không tạo bảng <code>readers</code>, <code>authors</code>, <code>administrators</code> có email/mật khẩu riêng. Nếu sau này cần phân quyền nhân viên tài chính/biên tập độc lập, thêm RBAC bằng migration riêng; v1 chưa có bảng roles/permissions đa vai trò.</p>
+<p>43 class trong sơ đồ là <strong>class thực thể thiết kế</strong> ánh xạ vào 43 bảng, không phải tuyên bố source đã có 43 JPA Entity. Backend hiện dùng Spring JDBC, service và record DTO. Ví dụ <code>AppUser ↔ app_users</code>, <code>Chapter ↔ chapters</code>, <code>ReviewRound ↔ review_rounds</code>, <code>AuthorWallet ↔ author_wallets</code>.</p>
+<h2>5. Quan hệ cốt lõi</h2>
+<ul>
+<li>AppUser <strong>1 — 0..n</strong> Story: tác giả sở hữu nhiều truyện; một truyện chỉ có một owner ở v1.</li>
+<li>Story <strong>1 — 0..n</strong> Chapter: <code>(story_id, sequence)</code> duy nhất; số thứ tự không trùng trong cùng truyện.</li>
+<li>Chapter <strong>1 — 0..n</strong> ChapterRevision: lưu lịch sử công bố. <code>chapters.published_revision</code> là <strong>0..1</strong> phiên bản hiện hành và bắt buộc thuộc chính chương đó.</li>
+<li>Chapter <strong>1 — 0..n</strong> ReviewRound; ReviewRound <strong>1 — 0..n</strong> ReviewComment. Một chương được gửi lại nhiều lần sau khi sửa.</li>
+<li>AppUser <strong>n — n</strong> Story qua LibraryItem, FavoriteStory và StoryRating; ba mục đích này không nhập chung một cờ.</li>
+<li>AppUser <strong>n — n</strong> Chapter qua ChapterUnlock; một cặp người dùng/chương chỉ mở khóa một lần.</li>
+<li>AppUser <strong>1 — 0..1</strong> ReaderWallet. AppUser <strong>1 — 0..2</strong> AuthorWallet theo cặp <code>(user_id, environment)</code> hiện có hai môi trường DEMO/LIVE.</li>
+<li>ChapterUnlock <strong>1 — 0..1</strong> AuthorEarning: một lần mua tạo tối đa một khoản thu nhập; không phải mọi lần đọc đều sinh tiền.</li>
+<li>WithdrawalRequest <strong>n — n</strong> AuthorEarning qua WithdrawalAllocation: một lệnh rút có thể lấy từ nhiều khoản thu; một khoản thu có thể được rút dần qua nhiều lệnh.</li>
+<li>WithdrawalRequest <strong>1 — 0..1</strong> PayoutAttempt ở v1. Thử chuyển lại sau khi thất bại cần yêu cầu mới; chưa mô hình hóa nhiều attempt trên cùng yêu cầu.</li>
+</ul>
+<p>Các FK kép được vẽ để biểu diễn điều kiện “đúng truyện/đúng chương/đúng chủ/môi trường”, không phải quan hệ nghiệp vụ mới. Chi tiết cả 66 FK ở <code>RELATIONSHIPS.md</code>.</p>
+<h2>6. Lưu và xử lý nhiều văn bản</h2>
+<h3>Các nơi lưu văn bản</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nơi lưu</th>
+<th>Nội dung</th>
+<th>Cách sử dụng</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>chapters.draft_html</td>
+<td>Bản nháp mới nhất</td>
+<td>Cập nhật có draft_version</td>
+</tr>
+<tr>
+<td>review_rounds.html_body, blocks_json</td>
+<td>Snapshot lúc gửi duyệt</td>
+<td>Không sửa snapshot khi tác giả sửa bản nháp</td>
+</tr>
+<tr>
+<td>chapter_revisions.html_body, blocks_json</td>
+<td>Snapshot đã công bố</td>
+<td>Người đọc lấy phiên bản được published_revision trỏ tới</td>
+</tr>
+<tr>
+<td>review_comments.anchors_json, body</td>
+<td>Đoạn highlight và nhận xét</td>
+<td>Gắn snapshot một vòng duyệt</td>
+</tr>
+<tr>
+<td>author_story_notes.characters_text, private_notes</td>
+<td>Ghi chú sáng tác riêng</td>
+<td>Không trả cho người đọc</td>
+</tr>
+</tbody></table></div>
+<p><code>blocks_json</code> đang là <code>TEXT</code> chứa JSON array các <code>{id,type,text}</code>. Đây là một biểu diễn phục vụ DOM/định vị đoạn, không phải một bảng riêng cho mỗi chữ. Anchor dùng <code>{blockId,start,end,quote}</code> với offset UTF-16 phù hợp DOM/Java; <code>char_count</code> đếm Unicode code point. Hai đại lượng này không đồng nhất với số byte UTF-8 hoặc số từ.</p>
+<p>PostgreSQL dùng TOAST để nén/lưu ngoài trang cho giá trị lớn. <code>TEXT</code> không cần đặt chiều dài tùy tiện; giới hạn kỹ thuật một giá trị không phải mục tiêu để thiết kế một chương cực lớn. Xem <a href="https://www.postgresql.org/docs/17/storage-toast.html">TOAST</a> và <a href="https://www.postgresql.org/docs/17/datatype-character.html">character types</a>.</p>
+<h3>Giới hạn ứng dụng và tải nội dung</h3>
+<ul>
+<li>Source hiện giới hạn <strong>100.000 Unicode code point/chương</strong> sau làm sạch. HTML đầu vào bị giới hạn <strong>1.000.000 đơn vị UTF-16 của Java String</strong>, không chính xác là “1 MB”. Đây là giới hạn ứng dụng, không phải sức chứa tối đa của kiểu TEXT.</li>
+<li>Autosave ghi bản nháp hiện tại; không tạo một revision công bố mới cho mỗi phím gõ. Chỉ snapshot khi gửi duyệt hoặc công bố.</li>
+<li>API danh sách chỉ lấy metadata; không <code>SELECT *</code> chứa body chương cho trang chủ, thư viện hay xếp hạng.</li>
+<li>Mở một chương mới kiểm tra quyền/entitlement rồi mới trả body. Chưa cho phép thì không tải body rồi chỉ che bằng CSS.</li>
+<li>Frontend chỉ tải nội dung chương đang đọc, không tải toàn bộ truyện dài trong một lần.</li>
+<li>Ảnh bìa/ảnh đại diện nằm ở filesystem/object storage, DB giữ metadata/path. Không nhúng ảnh base64 vào HTML chương. Chứng từ riêng là ngoại lệ nhỏ đã mã hóa; phải kiểm soát dung lượng và quyền đọc.</li>
+</ul>
+<h3>Ước lượng dung lượng để lập kế hoạch</h3>
+<p>Ví dụ giả định: bản nháp HTML 30 KiB/chương, mỗi snapshot HTML + blocks 55 KiB, trung bình 3 bản công bố và 2 bản gửi duyệt. Khi đó khoảng <strong>305 KiB/chương</strong>, trước nén, index, log và backup.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quy mô</th>
+<th align="right">Dung lượng nội dung thô theo giả định</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.000 chương</td>
+<td align="right">khoảng 0,29 GiB</td>
+</tr>
+<tr>
+<td>100.000 chương</td>
+<td align="right">khoảng 29,1 GiB</td>
+</tr>
+<tr>
+<td>1.000.000 chương</td>
+<td align="right">khoảng 290,9 GiB</td>
+</tr>
+</tbody></table></div>
+<p>Đây là công thức dự trù, không phải benchmark hoặc cam kết dung lượng. Revision và snapshot khiến dung lượng lớn hơn chỉ đếm văn bản gốc. Đo bằng <code>pg_total_relation_size</code>, thống kê số revision và kích thước thật rồi điều chỉnh. TOAST có thể giảm dung lượng tùy nội dung.</p>
+<p>V1 chưa partition toàn bộ bảng: lượng bảng lớn hơn không tự làm hệ thống nhanh hơn. Khi có số đo, ưu tiên partition theo thời gian cho reading_events/audit; giữ khóa và kế hoạch lưu trữ lịch sử. Không xóa các revision đang được con trỏ/anchor tham chiếu. Cần chính sách backup/retention trước khi vận hành thật.</p>
+<h2>7. Luồng dữ liệu theo nghiệp vụ</h2>
+<h3>Đăng ký</h3>
+<p>Tạo registration_challenge với password_hash, otp_hash và thời hạn → người dùng nhập OTP → kiểm tra hạn/số lần/thông tin khớp → tạo app_users và reader wallet trong transaction → đánh dấu challenge consumed. Không lưu OTP/mật khẩu rõ; không nối FK email challenge sang user vì user chưa tồn tại.</p>
+<h3>Tác giả → quản trị → công bố</h3>
+<p>Tạo Story → tạo Chapter ở trạng thái nháp → lưu draft_version → gửi duyệt: tạo ReviewRound snapshot → quản trị tạo ReviewComment gắn anchors của snapshot → trả CHANGES_REQUESTED → tác giả phản hồi/sửa bản nháp → gửi vòng mới → quản trị duyệt đúng version/checksum → tạo ChapterRevision → cập nhật published_revision, trạng thái chương/truyện và audit trong một transaction.</p>
+<p>V17 buộc thứ tự ghi <strong>Chapter trước → ChapterRevision sau → cập nhật published_revision cuối</strong>. Seed demo đã được sửa theo thứ tự này. V1 chưa có cột review_round_id trong chapter_revisions; đối chiếu lịch sử bằng chương, checksum và audit, không giả định có FK 1–1 chưa được khai báo.</p>
+<h3>Nạp tiền qua QR</h3>
+<p>Tạo TopupOrder có amount_vnd, coins, transfer_code, hạn và snapshot tài khoản nhận → hiển thị QR theo đơn → SePay gửi webhook → xác minh secret, mã đơn, tiền, trạng thái, biên nhận trùng → ghi PaymentWebhookReceipt → khóa hàng đơn/ví → cộng xu, ghi CoinLedgerTransaction + CoinLedgerEntry → cập nhật đơn. Tất cả phần ghi tiền/cấp xu phải nằm trong transaction; không cộng xu vì người dùng bấm “đã chuyển khoản”.</p>
+<p>Không cần lưu bitmap QR trong DB; sinh QR từ thông tin đơn. MOCK dùng thử, SEPAY cần cấu hình thật và endpoint HTTPS. Script cấu trúc không mở thanh toán thật.</p>
+<h3>Mua chương và phân chia doanh thu</h3>
+<p>Khóa ví → kiểm tra chapter_unlocks đã có chưa → kiểm tra giá/policy chương đang công bố → trừ xu → ghi ledger → tạo unlock → tạo author_earnings/earning ledger theo nguồn tiền và môi trường → cập nhật author_wallets → commit.</p>
+<p>Ví dụ 10 người khác nhau, mỗi người trả 2 xu: <strong>20 xu = 20.000đ</strong> doanh thu gộp; tác giả <strong>14.000đ</strong>, nền tảng <strong>6.000đ</strong>. Đọc lại bởi người đã mở không cộng thêm doanh thu. 1 xu được chia thành 700đ/300đ, nên lưu tiền bằng VNĐ nguyên tránh làm tròn mất 0,7 xu.</p>
+<p>Thu nhập không tự trở thành xu tiêu dùng trong wallets. Giao diện có thể hiển thị xu thu nhập tương đương <code>available_vnd / 1000</code>; database vẫn giữ số VNĐ chính xác. Phần xu được tặng/demo không mặc nhiên tạo thu nhập LIVE có thể rút.</p>
+<h3>Rút tiền</h3>
+<p>Tác giả chọn AuthorBankAccount đã VERIFIED, nhập ít nhất 50.000đ và bội số 1.000đ → xác thực lại → khóa AuthorWallet và nguồn thu → giữ available sang reserved, tạo WithdrawalRequest + WithdrawalAllocation và ledger → quản trị APPROVED → PROCESSING khi bắt đầu chuyển ngân hàng → ghi PayoutAttempt/evidence → đối soát đúng số tiền/tham chiếu → PAID.</p>
+<p>Không rõ kết quả chuyển: RECONCILIATION_REQUIRED/UNKNOWN, giữ tiền chờ tra soát. Chỉ giải phóng tiền khi xác nhận không chi hoặc từ chối/hủy theo trạng thái hợp lệ. Không tự trả lại số dư vì request timeout, không chuyển lại mù khi chưa biết ngân hàng đã chi chưa.</p>
+<h2>8. Ràng buộc: DB bảo vệ gì, service bảo vệ gì</h2>
+<p><strong>DB:</strong> PK/UNIQUE, FK đơn/ghép, số dư không âm, giới hạn giá 0–2 xu hiện hành, số sao 1–5, tỷ giá/tỷ lệ doanh thu, tổng gross bằng author + platform, môi trường hợp lệ, yêu cầu rút ít nhất 50.000đ và bội số 1.000, khóa idempotency duy nhất.</p>
+<p><strong>Service trong transaction:</strong> quyền ADMIN/chủ sở hữu, chuyển trạng thái, không tự duyệt, không tự mua để tạo doanh thu, kiểm tra số dư khi giữ/trừ, tổng các ledger entries bằng 0, tổng allocation không vượt nguồn thu, kiểm tra chữ ký webhooks, bank_reference/proof/số tiền trước PAID, làm sạch HTML và xác minh anchor. CHECK một hàng không thể tự chứng minh tổng nhiều dòng ledger hoặc quyền của người gọi HTTP.</p>
+<p><strong>V17 bổ sung:</strong> con trỏ published_revision đúng chương, reading_progress đúng truyện, annotation revision đúng chương, tài khoản rút đúng tác giả/môi trường, USER/ADMIN hợp lệ và các index đọc/đối soát thường dùng.</p>
+<p>Không lưu khóa AES, khóa SMTP/AI, session cookie hay OTP rõ trong bảng nghiệp vụ. DB giữ ciphertext nhưng ứng dụng phải giữ khóa mã hóa ngoài DB và sao lưu khóa an toàn để có thể giải mã sau phục hồi.</p>
+<h2>9. Kiểu thời gian, JSON và tìm kiếm</h2>
+<ul>
+<li>Schema hiện có cả TIMESTAMP và TIMESTAMPTZ để tương thích code/migration đã có. V1 không âm thầm đổi kiểu hàng loạt. Đặt database/JVM UTC khi triển khai mới; hiển thị múi giờ người dùng ở frontend. TIMESTAMP không tự mang thông tin múi giờ.</li>
+<li>JSON text được service parse/validate; v1 chưa có GIN JSONB hoặc ràng buộc JSON schema ở PostgreSQL. Chuyển sang JSONB là migration và thay đổi JDBC riêng, không chỉ sửa hình ERD.</li>
+<li><code>search_text</code> lưu metadata không dấu. Index B-tree không giải quyết hiệu quả LIKE <code>%từ%</code> trên toàn văn truyện. Khi corpus lớn, đo EXPLAIN và cân nhắc pg_trgm hoặc full-text tiếng Việt theo cấu hình đã kiểm chứng.</li>
+<li>Chưa thêm pgvector, Redis hay Elasticsearch như thể chúng đã được triển khai. Embeddings hiện lưu vector_json + model/hash và được tính ở service.</li>
+</ul>
+<h2>10. Những giới hạn cấu trúc v1 cần biết</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Điểm hiện có</th>
+<th>Quyết định v1 / hướng mở rộng có kiểm soát</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>stories.genre, user_interests.genre là tên</td>
+<td>Một thể loại chính; chưa hỗ trợ bảng nối nhiều thể loại/thẻ. Khi mở rộng thêm story_taxonomy và chuyển code cùng migration</td>
+</tr>
+<tr>
+<td>profile_details là JSON text</td>
+<td>Dùng cho thuộc tính tùy chọn nhỏ; thuộc tính cần lọc/thống kê lớn sẽ tách cột rõ ràng</td>
+</tr>
+<tr>
+<td>comments ở cấp story</td>
+<td>Không tuyên bố có comment thread/chapter/like/attachment. Mở rộng bằng migration sau</td>
+</tr>
+<tr>
+<td>notification_reads chỉ giữ cờ đã đọc</td>
+<td>Thông báo tổng hợp ở v1; outbox/notifications bền vững là giai đoạn thêm sau</td>
+</tr>
+<tr>
+<td>audit_events.target_id, account_key, block_id, event_key</td>
+<td>Reference logic có kiểm tra service; không vẽ thành FK vật lý không tồn tại</td>
+</tr>
+<tr>
+<td>session đăng nhập ở bộ nhớ backend</td>
+<td>Không tạo bảng sessions giả. Muốn nhiều instance cần Spring Session/Redis hoặc JDBC session và cấu hình riêng</td>
+</tr>
+<tr>
+<td>payout_attempts unique withdrawal_id</td>
+<td>Một attempt/yêu cầu ở v1; nhiều lần thử phải có thiết kế tránh chi trùng trước khi nới UNIQUE</td>
+</tr>
+<tr>
+<td>Foreign keys NO ACTION</td>
+<td>Không xóa lịch sử có tham chiếu. Kế hoạch ẩn danh/xóa tài khoản cần nghiệp vụ và migration riêng</td>
+</tr>
+</tbody></table></div>
+<p>Những mục này được công khai để phạm vi được hiểu đúng, không phải danh sách tính năng âm thầm thêm vào bản chốt. Chỉ thay cấu trúc sau khi có yêu cầu nghiệp vụ cụ thể và migration tương ứng.</p>
+<h2>11. Kiểm chứng bản chốt</h2>
+<ul>
+<li>Đã chạy 17 migration trên PostgreSQL <strong>17.12</strong> độc lập tại cổng loopback thử nghiệm; không đổi H2/database của website đang chạy.</li>
+<li>Đã chạy SQL tổng trên một database PostgreSQL trống khác. Metadata bảng/cột/constraint/index hai cách <strong>giống hệt nhau</strong>; Flyway validate cả hai đều đạt.</li>
+<li>Đã kiểm tra ghi/đọc đúng văn bản tiếng Việt <strong>300.000 ký tự, 370.000 byte UTF-8</strong> trực tiếp qua TEXT trong transaction rồi rollback. Đây là thử sức chứa cột, không đi qua giới hạn 100.000 ký tự/chương của API.</li>
+<li>Đã thử FK chặn trỏ revision sang chương khác, tiến độ sang chương của truyện khác và CHECK chặn role ngoài USER/ADMIN.</li>
+<li>Đã kiểm tra SQL tổng bằng role owner không-superuser: tạo và sở hữu đủ 44 bảng gồm lịch sử Flyway, không cần quyền superuser/tạo role/tạo database ở tài khoản ứng dụng.</li>
+<li>Script tổng từ chối database không trống thay vì ghi đè. Không để lại user/story/chapter thử nghiệm; chỉ có 16 lock slot kỹ thuật và lịch sử Flyway.</li>
+<li>Bộ Core/SePay/Withdrawal/LiveEarnings H2 gồm 27 kiểm thử đã chạy lại sau sửa thứ tự seed. Thêm 5 kiểm thử hồi quy riêng cho hợp đồng DB, tổng 32 kiểm thử H2 đạt. Kết quả được tổng hợp trong <code>VALIDATION.json</code>.</li>
+</ul>
+<h2>12. Quy tắc thay đổi sau ngày chốt</h2>
+<p>Thêm yêu cầu mới → cập nhật use case/luồng dữ liệu → xác định bảng/cột/quan hệ thay đổi → tạo migration tiếp theo → kiểm tra dữ liệu cũ → chạy migration và test trên PostgreSQL → cập nhật SQL tổng, registry, ERD/class và từ điển dữ liệu trong cùng một thay đổi. Không chỉ sửa sơ đồ rồi để code/database dùng tên khác.</p>
+</main><footer>Tài liệu cấu trúc, không chứa dữ liệu người dùng hay khóa bí mật. Mô hình thực thể thiết kế bám schema Spring JDBC hiện có.</footer></body></html>

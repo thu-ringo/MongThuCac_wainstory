@@ -1,6 +1,8 @@
-# Mộng Thư Các
+# Wain Story
 
-Website đọc và sáng tác truyện với giao diện tím – vàng – giấy kem, bìa sách 3D, phòng sáng tác tự lưu, kiểm duyệt theo đoạn và ví xu mở khóa chương. Dự án khóa luận ngành Kỹ thuật phần mềm. Tên package nội bộ `cham-trang` được giữ để tương thích source; thương hiệu hiển thị là **Mộng Thư Các**.
+**Chuyến hành trình qua những câu chuyện.**
+
+Website đọc và sáng tác truyện với giao diện tím – vàng – giấy kem, bìa sách 3D, phòng sáng tác tự lưu, kiểm duyệt theo đoạn và ví xu mở khóa chương. Dự án khóa luận ngành Kỹ thuật phần mềm. Tên package nội bộ `cham-trang` được giữ để tương thích source; thương hiệu hiển thị là **Wain Story**.
 
 ## Giao diện thực tế
 
@@ -43,6 +45,12 @@ Trạng thái và giới hạn: [FEATURES.md](docs/FEATURES.md). Đã có thu nh
 - Mã API ghi chú và dữ liệu cũ vẫn được giữ; highlight/feedback của quản trị khi duyệt bản thảo là chức năng riêng.
 - Luồng rút tiền và giới hạn dịch vụ thật được ghi rõ trong tài liệu bên dưới.
 
+## Database đã chốt — cấu trúc v1 / V17
+
+[Mở tài liệu HTML](docs/database/index.html) · [ERD và class có phóng to](docs/database/diagrams.html) · [43 bảng/299 trường](docs/database/DATA_DICTIONARY.md) · [Hướng dẫn PostgreSQL từ đầu](docs/database/POSTGRESQL_BEGINNER.md).
+
+Database PostgreSQL mới có 43 bảng nghiệp vụ, 299 trường, 66 FK. [SQL tổng](database/01_schema.sql) chạy trên database trống; [init-postgres.ps1](scripts/init-postgres.ps1) tạo role/database và hỏi mật khẩu qua psql. Không tự chuyển dữ liệu H2, không tạo tài khoản/truyện mẫu. Các lần nâng cấp tiếp theo dùng Flyway; [export-db-bootstrap.py](scripts/export-db-bootstrap.py) kiểm tra/tái tạo snapshot từ migration.
+
 ## Công nghệ và cấu trúc
 
 - Frontend: Next.js 16, React 19, TypeScript, CSS, Lucide, Tiptap, react-easy-crop; font phục vụ từ dự án.
@@ -54,7 +62,7 @@ Trạng thái và giới hạn: [FEATURES.md](docs/FEATURES.md). Đã có thu nh
 ```text
 KLTN_MongThuCac/
   backend/           API, nghiệp vụ, migrations, JUnit
-  web/               Next.js, React, tài sản giao diện
+  frontend/               Next.js, React, tài sản giao diện
   data/              Truyện mẫu và nguồn văn bản/bìa
   docs/              Kiến trúc, API, tích hợp, ảnh giao diện
   scripts/           Launcher, cấu hình local, SMTP thử nghiệm
@@ -165,7 +173,7 @@ Mặc định H2 file, SMTP 127.0.0.1:1025, AI tắt, ví MOCK.
 **Terminal 3, từ gốc — frontend:**
 
 ```powershell
-cd web
+cd frontend
 npm.cmd ci
 npm.cmd run dev
 ```
@@ -181,7 +189,7 @@ Frontend gọi `http://127.0.0.1:8090`. Nếu đổi cổng API, đặt `API_INT
 mvn.cmd -s ../.mvn/settings.xml "-Dmaven.repo.local=../.cache/m2" package
 java -jar target/cham-trang-api-0.1.0.jar --server.port=8090
 
-# Terminal riêng từ web/
+# Terminal riêng từ frontend/
 npm.cmd ci
 npm.cmd run build
 npm.cmd start -- --port 3000
@@ -267,7 +275,7 @@ mvn.cmd -s ../.mvn/settings.xml "-Dmaven.repo.local=../.cache/m2" test
 # Hoặc kiểm tra cốt lõi, gồm tổng bình luận > 50.
 mvn.cmd -s ../.mvn/settings.xml "-Dmaven.repo.local=../.cache/m2" "-Dtest=CoreIntegrationTest" test
 
-# Từ web/
+# Từ frontend/
 npm.cmd run typecheck
 npm.cmd run build
 ```
@@ -287,7 +295,7 @@ Kiểm chứng gần nhất: frontend build đạt; 11 CoreIntegrationTest đạ
 | AI chưa sẵn sàng | Kiểm tra biến/model/quyền API; AI tắt vẫn đọc/tìm từ khóa/viết được. |
 | Không tải API | Xem .cache/api-stderr.log và web-stderr.log; kiểm tra API_INTERNAL_URL/backend health. Dùng cùng localhost khi đăng nhập. |
 | Không có ADMIN trên máy mới | H2 mới seed mặc định; PostgreSQL cần APP_DEMO=true khi database chưa có người dùng. |
-| Không nghe nhạc | Bấm bật/chọn nhạc trực tiếp; kiểm tra âm lượng web/tab/thiết bị. Không phát trước thao tác người dùng. |
+| Không nghe nhạc | Bấm bật/chọn nhạc trực tiếp; kiểm tra âm lượng frontend/tab/thiết bị. Không phát trước thao tác người dùng. |
 | Muốn sao lưu | Sao lưu database và backend/runtime/covers; không commit runtime. |
 
 ## Dữ liệu và tài liệu
@@ -306,3 +314,10 @@ Nguồn văn bản/ghi công: [sources.json](data/sources.json), [SOURCES.txt](d
 - [Lộ trình](docs/ROADMAP.md)
 
 Chỉ source, dữ liệu mẫu, tài sản giao diện và cấu hình mẫu được commit. API key, Gmail App Password, OTP, database cá nhân, log, build và dependencies không thuộc repository.
+
+## Bổ sung vận hành Wain Story
+
+Source giao diện: `frontend/`; API Java: `backend/`, hai thư mục cùng cấp. Tên cũ `web/` đã được đổi, launcher vẫn là `start.cmd`. Tham khảo [triển khai và kiểm thử tải](docs/PRODUCTION.md), [cập nhật phân quyền database V19](docs/database/EVOLUTION_V19.md). `scripts/start.ps1 -Production` chỉ chọn bản build frontend cho local; không tự bật profile production của backend.
+
+
+Bổ sung 11/12/2026: [bảo mật và nghiệp vụ V20–V24](docs/SECURITY_AND_COMMUNITY.md), [trạng thái nghiệm thu](docs/RELEASE-READINESS.md). Đã có quên/đổi mật khẩu, quản lý phiên, MFA tài chính, hoàn/đối soát, phản hồi ticket, báo cáo nội dung, lịch công bố/tập và thu nhập tác giả. Các backlog cũ là lịch sử; dùng báo cáo nghiệm thu để xác định phần còn cần cấu hình thật.

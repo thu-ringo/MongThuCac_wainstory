@@ -18,8 +18,8 @@ import vn.chamtrang.catalog.ContentCodec;
 
 /** VietQR bank transfer, confirmed exclusively by an authenticated SePay webhook. */
 @Service public class SepayService {
- private final JdbcTemplate db;private final WalletService wallets;private final String mode,key,account,bank,name;private final int ttl;
- public SepayService(JdbcTemplate db,WalletService wallets,@Value("${app.payment-mode:MOCK}")String mode,@Value("${app.sepay.webhook-key:}")String key,@Value("${app.sepay.account:}")String account,@Value("${app.sepay.bank:}")String bank,@Value("${app.sepay.name:}")String name,@Value("${app.sepay.ttl-minutes:30}")int ttl){this.db=db;this.wallets=wallets;this.mode=mode;this.key=key;this.account=account;this.bank=bank;this.name=name;this.ttl=Math.max(5,Math.min(60,ttl));}
+ private final JdbcTemplate db;private final WalletService wallets;private final String mode,key,account,bank,name;private final int ttl;private final CoinLots lots;private final vn.chamtrang.reading.UserNotifications notices;
+ public SepayService(JdbcTemplate db,WalletService wallets,@Value("${app.payment-mode:MOCK}")String mode,@Value("${app.sepay.webhook-key:}")String key,@Value("${app.sepay.account:}")String account,@Value("${app.sepay.bank:}")String bank,@Value("${app.sepay.name:}")String name,@Value("${app.sepay.ttl-minutes:30}")int ttl,CoinLots lots,vn.chamtrang.reading.UserNotifications notices){this.db=db;this.lots=lots;this.notices=notices;this.wallets=wallets;this.mode=mode;this.key=key;this.account=account;this.bank=bank;this.name=name;this.ttl=Math.max(5,Math.min(60,ttl));}
  public boolean requested(){return "SEPAY".equalsIgnoreCase(mode);}
  public boolean ready(){return requested()&&key.length()>=32&&account.matches("[A-Za-z0-9]{5,19}")&&bank.matches("[A-Za-z0-9]{2,40}")&&!name.isBlank()&&name.length()<=120;}
  public boolean mockAllowed(){return "MOCK".equalsIgnoreCase(mode);}
@@ -55,12 +55,13 @@ import vn.chamtrang.catalog.ContentCodec;
      else if(((Number)o.get("amount_vnd")).longValue()!=amount)result="AMOUNT_MISMATCH";
      else if(when==null||when.isAfter(Instant.now().plusSeconds(300))||when.isBefore(((Timestamp)o.get("created_at")).toInstant().minusSeconds(120)))result="INVALID_DATE";
      else if(when.isAfter(((Timestamp)o.get("expires_at")).toInstant()))result="LATE_PAYMENT";
-     else {UUID user=(UUID)o.get("user_id");long before=wallets.lock(user),coins=((Number)o.get("coins")).longValue();wallets.post(user,before,coins,"TOPUP","topup:"+orderId,"Nạp "+coins+" xu qua SePay · "+amount+"đ");db.update("UPDATE wallets SET cash_balance_coins=cash_balance_coins+? WHERE user_id=?",coins,user);db.update("UPDATE topup_orders SET status='CREDITED' WHERE id=?",orderId);result="CREDITED";}
+     else {UUID user=(UUID)o.get("user_id");long before=wallets.lock(user),coins=((Number)o.get("coins")).longValue();lots.mint(user,orderId,coins,"LIVE");wallets.post(user,before,coins,"TOPUP","topup:"+orderId,"Nạp "+coins+" xu qua SePay · "+amount+"đ");db.update("UPDATE wallets SET cash_balance_coins=cash_balance_coins+? WHERE user_id=?",coins,user);db.update("UPDATE topup_orders SET status='CREDITED' WHERE id=?",orderId);result="CREDITED";}
      if(Set.of("ACCOUNT_MISMATCH","AMOUNT_MISMATCH","INVALID_DATE","LATE_PAYMENT").contains(result))db.update("UPDATE topup_orders SET status='REVIEW_REQUIRED' WHERE id=? AND status='PENDING'",orderId);
     }else result="UNMATCHED";
    }else result=codes.isEmpty()?"UNMATCHED":"AMBIGUOUS_CONTENT";
   }
   db.update("INSERT INTO payment_webhook_receipts(provider,transaction_id,fingerprint,order_id,amount_vnd,bank_reference,result) VALUES('SEPAY',?,?,?,?,?,?)",String.valueOf(in.id()),fingerprint,orderId,amount,ref,result);
+  if(!Set.of("CREDITED","ALREADY_CREDITED","IGNORED").contains(result))for(UUID staff:db.queryForList("SELECT DISTINCT u.id FROM app_users u JOIN finance_permissions f ON f.user_id=u.id WHERE u.role='ADMIN' AND f.permission='RECONCILE' ORDER BY u.id LIMIT 100",UUID.class))notices.push(staff,"payment-exception:"+in.id(),"wallet","Có giao dịch nạp xu cần tra soát","Kiểm tra giao dịch trong hàng đợi đối soát.","/quan-tri/doi-soat");
   return Map.of("success",true,"result",result);
  }
 }

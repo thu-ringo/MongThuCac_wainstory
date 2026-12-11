@@ -1,4 +1,4 @@
-# Trạng thái chức năng — Mộng Thư Các
+# Trạng thái chức năng — Wain Story
 
 Cập nhật 10/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa phải dịch vụ vận hành công khai. Khi khác biệt, trạng thái này thay thế các ghi chép cũ.
 
@@ -39,7 +39,7 @@ Cập nhật 10/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa
 - OAuth Google/Facebook/Apple; nút giao diện chưa đăng nhập thật.
 - Lịch tự công bố, phân tập/quyển theo mẫu mới, ảnh minh họa trong nội dung chương, feed cộng đồng và báo cáo vi phạm đầy đủ.
 - Quy trình quên/đổi mật khẩu qua email hoàn chỉnh; thích/trả lời/đính ảnh bình luận.
-- Kiểm chứng chi trả với ngân hàng thật, hoàn tiền/reversal sau chi, MFA và RBAC tài chính riêng; Redis/session phân tán, CDN/object storage/monitoring và đo tải lớn.
+- Kiểm chứng chi trả với ngân hàng thật, hoàn tiền/reversal sau chi, MFA; Redis/session phân tán, CDN/object storage/monitoring và đo tải staging. RBAC tài chính riêng đã bổ sung ở V19.
 - Corpus truyện được cấp quyền đủ lớn. Embeddings hiện cosine scan tối đa 100 truyện công bố, chưa ANN quy mô lớn.
 - Bình luận hiện trả 50 dòng mới nhất kèm tổng; chưa phân trang để đọc các bình luận cũ.
 
@@ -51,3 +51,6 @@ Cập nhật 10/12/2026. Bản chạy cục bộ phục vụ khóa luận, chưa
 - Test PostgreSQL/provider khác có trong source; kết quả lịch sử ở VALIDATION.md. Không tuyên bố đã chạy lại toàn bộ suite trong mốc giao diện này.
 
 Ảnh `screenshots/` minh họa giao diện/dữ liệu demo, không phải lượng người dùng hoặc doanh thu thực.
+
+
+Bổ sung 11/12/2026: [bảo mật và nghiệp vụ V20–V24](SECURITY_AND_COMMUNITY.md), [trạng thái nghiệm thu](RELEASE-READINESS.md). Đã có quên/đổi mật khẩu, quản lý phiên, MFA tài chính, hoàn/đối soát, phản hồi ticket, báo cáo nội dung, lịch công bố/tập và thu nhập tác giả. Các backlog cũ là lịch sử; dùng báo cáo nghiệm thu để xác định phần còn cần cấu hình thật.

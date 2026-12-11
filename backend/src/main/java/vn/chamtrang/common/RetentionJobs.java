@@ -14,5 +14,10 @@ public class RetentionJobs {
   db.update("DELETE FROM registration_challenges WHERE expires_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(1))));
   db.update("DELETE FROM ai_requests WHERE created_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(1))));
   db.update("DELETE FROM search_embeddings WHERE created_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(1))));
+  db.update("DELETE FROM password_resets WHERE expires_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(1))));
+  db.update("DELETE FROM transaction_authorizations WHERE expires_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(1))));
+  db.update("DELETE FROM account_sessions WHERE expires_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(30))));
+  db.update("DELETE FROM mail_outbox WHERE status='SENT' AND sent_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(7))));
+  db.update("DELETE FROM mail_outbox WHERE status='FAILED' AND created_at<?",Timestamp.from(Instant.now().minus(Duration.ofDays(30))));
  }
 }

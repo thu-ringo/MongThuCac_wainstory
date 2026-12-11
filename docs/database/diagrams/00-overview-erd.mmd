@@ -1,0 +1,275 @@
+erDiagram
+  direction LR
+  ai_requests {
+    uuid id PK
+    uuid user_id FK
+  }
+  annotations {
+    uuid id PK
+    uuid user_id FK
+    uuid chapter_id FK
+    uuid revision_id FK
+  }
+  app_users {
+    uuid id PK
+    varchar_320 email UK
+  }
+  audit_events {
+    uuid id PK
+    uuid actor_id FK
+  }
+  author_bank_accounts {
+    uuid id PK
+    uuid author_id FK
+    varchar_20 status
+    uuid verified_by FK
+  }
+  author_earnings {
+    uuid id PK
+    uuid unlock_id FK, UK
+    uuid author_id FK
+    uuid chapter_id FK
+  }
+  author_follows {
+    uuid user_id PK, FK
+    uuid author_id PK, FK
+  }
+  author_story_notes {
+    uuid story_id PK, FK
+  }
+  author_wallets {
+    uuid user_id PK, FK
+    varchar_8 environment PK
+  }
+  avatar_assets {
+    uuid id PK
+    uuid owner_id FK
+  }
+  catalog_taxonomy {
+    uuid id PK
+  }
+  chapter_revisions {
+    uuid id PK
+    uuid chapter_id FK
+  }
+  chapter_unlocks {
+    uuid id PK
+    uuid user_id FK
+    uuid chapter_id FK
+    uuid ledger_transaction_id FK
+  }
+  chapters {
+    uuid id PK, FK
+    uuid story_id FK
+    integer sequence
+    varchar_200 title
+    varchar_24 status
+    uuid published_revision FK
+  }
+  comments {
+    uuid id PK
+    uuid user_id FK
+    uuid story_id FK
+  }
+  cover_assets {
+    uuid id PK
+    uuid owner_id FK
+  }
+  earning_ledger_entries {
+    uuid id PK
+    uuid transaction_id FK
+  }
+  earning_ledger_transactions {
+    uuid id PK
+    uuid author_id FK
+    uuid actor_id FK
+  }
+  favorite_stories {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+  }
+  ledger_entries {
+    uuid id PK
+    uuid transaction_id FK
+  }
+  ledger_transactions {
+    uuid id PK
+    uuid user_id FK
+  }
+  library_items {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+  }
+  login_limits {
+    varchar_64 key_hash PK
+  }
+  notification_reads {
+    uuid user_id PK, FK
+    varchar_180 event_key PK
+  }
+  payment_webhook_locks {
+    integer id PK
+  }
+  payment_webhook_receipts {
+    varchar_20 provider PK
+    varchar_100 transaction_id PK
+    uuid order_id FK
+    bigint amount_vnd
+  }
+  payout_attempts {
+    uuid id PK
+    uuid withdrawal_id FK, UK
+    uuid operator_id FK
+    varchar_20 status
+    uuid evidence_asset_id FK
+    uuid confirmed_by FK
+  }
+  private_assets {
+    uuid id PK
+    uuid owner_id FK
+  }
+  reading_events {
+    uuid id PK
+    uuid user_id FK
+    uuid story_id FK
+    uuid chapter_id FK
+  }
+  reading_progress {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+    uuid chapter_id FK
+  }
+  registration_challenges {
+    uuid id PK
+    varchar_254 email
+  }
+  review_comments {
+    uuid id PK
+    uuid round_id FK
+    uuid reviewer_id FK
+  }
+  review_rounds {
+    uuid id PK
+    uuid chapter_id FK
+    varchar_200 title
+    varchar_30 status
+    uuid reviewer_id FK
+  }
+  search_embeddings {
+    varchar_64 query_hash PK
+    varchar_120 model PK
+  }
+  stories {
+    uuid id PK
+    uuid owner_id FK
+    varchar_200 title
+    varchar_20 status
+  }
+  story_embeddings {
+    uuid story_id PK, FK
+    varchar_120 model PK
+  }
+  story_ratings {
+    uuid user_id PK, FK
+    uuid story_id PK, FK
+  }
+  support_tickets {
+    uuid id PK
+    uuid user_id FK
+    varchar_30 status
+  }
+  topup_orders {
+    uuid id PK
+    uuid user_id FK
+    bigint amount_vnd
+    varchar_24 status
+  }
+  user_interests {
+    uuid user_id PK, FK
+    varchar_50 genre PK
+  }
+  wallets {
+    uuid user_id PK, FK
+    bigint balance
+  }
+  withdrawal_allocations {
+    uuid withdrawal_id PK, FK
+    uuid earning_id PK, FK
+    bigint amount_vnd
+    varchar_12 status
+  }
+  withdrawal_requests {
+    uuid id PK
+    uuid author_id FK
+    varchar_8 environment FK
+    uuid bank_account_id FK
+    bigint amount_vnd
+    varchar_32 status
+    uuid approved_by FK
+  }
+  app_users ||..o{ ai_requests : "user_id"
+  chapters ||..o{ annotations : "chapter_id"
+  chapter_revisions ||..o{ annotations : "revision_id"
+  chapter_revisions ||..o{ annotations : "chapter_id, revision_id"
+  app_users ||..o{ annotations : "user_id"
+  app_users |o..o{ audit_events : "actor_id"
+  app_users ||..o{ author_bank_accounts : "author_id"
+  app_users |o..o{ author_bank_accounts : "verified_by"
+  app_users ||..o{ author_earnings : "author_id"
+  chapters ||..o{ author_earnings : "chapter_id"
+  chapter_unlocks ||..o| author_earnings : "unlock_id"
+  app_users ||..o{ author_follows : "author_id"
+  app_users ||..o{ author_follows : "user_id"
+  stories ||..o| author_story_notes : "story_id"
+  app_users ||..o{ author_wallets : "user_id"
+  app_users ||..o{ avatar_assets : "owner_id"
+  chapters ||..o{ chapter_revisions : "chapter_id"
+  chapters ||..o{ chapter_unlocks : "chapter_id"
+  ledger_transactions ||..o{ chapter_unlocks : "ledger_transaction_id"
+  app_users ||..o{ chapter_unlocks : "user_id"
+  chapter_revisions |o..o{ chapters : "id, published_revision"
+  stories ||..o{ chapters : "story_id"
+  stories ||..o{ comments : "story_id"
+  app_users ||..o{ comments : "user_id"
+  app_users ||..o{ cover_assets : "owner_id"
+  earning_ledger_transactions ||..o{ earning_ledger_entries : "transaction_id"
+  app_users |o..o{ earning_ledger_transactions : "actor_id"
+  app_users ||..o{ earning_ledger_transactions : "author_id"
+  stories ||..o{ favorite_stories : "story_id"
+  app_users ||..o{ favorite_stories : "user_id"
+  ledger_transactions ||..o{ ledger_entries : "transaction_id"
+  app_users ||..o{ ledger_transactions : "user_id"
+  stories ||..o{ library_items : "story_id"
+  app_users ||..o{ library_items : "user_id"
+  app_users ||..o{ notification_reads : "user_id"
+  topup_orders |o..o{ payment_webhook_receipts : "order_id"
+  app_users |o..o{ payout_attempts : "confirmed_by"
+  private_assets |o..o{ payout_attempts : "evidence_asset_id"
+  app_users ||..o{ payout_attempts : "operator_id"
+  withdrawal_requests ||..o| payout_attempts : "withdrawal_id"
+  app_users ||..o{ private_assets : "owner_id"
+  chapters |o..o{ reading_events : "chapter_id"
+  stories |o..o{ reading_events : "story_id"
+  app_users |o..o{ reading_events : "user_id"
+  chapters ||..o{ reading_progress : "story_id, chapter_id"
+  chapters ||..o{ reading_progress : "chapter_id"
+  stories ||..o{ reading_progress : "story_id"
+  app_users ||..o{ reading_progress : "user_id"
+  app_users ||..o{ review_comments : "reviewer_id"
+  review_rounds ||..o{ review_comments : "round_id"
+  chapters ||..o{ review_rounds : "chapter_id"
+  app_users |o..o{ review_rounds : "reviewer_id"
+  app_users ||..o{ stories : "owner_id"
+  stories ||..o{ story_embeddings : "story_id"
+  stories ||..o{ story_ratings : "story_id"
+  app_users ||..o{ story_ratings : "user_id"
+  app_users ||..o{ support_tickets : "user_id"
+  app_users ||..o{ topup_orders : "user_id"
+  app_users ||..o{ user_interests : "user_id"
+  app_users ||..o| wallets : "user_id"
+  author_earnings ||..o{ withdrawal_allocations : "earning_id"
+  withdrawal_requests ||..o{ withdrawal_allocations : "withdrawal_id"
+  author_bank_accounts ||..o{ withdrawal_requests : "author_id, environment, bank_account_id"
+  app_users |o..o{ withdrawal_requests : "approved_by"
+  app_users ||..o{ withdrawal_requests : "author_id"
+  author_bank_accounts ||..o{ withdrawal_requests : "bank_account_id"

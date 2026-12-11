@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11T08:44:02.581017+07:00",
+  "fullSuite": {
+    "tests": 159,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "postgresTests": 60
+  },
+  "nextProductionBuild": true,
+  "dockerSourceImagesBuilt": true,
+  "localTlsWithTestCa": true,
+  "publicDomainTlsVerified": false,
+  "liveBankTransactionTested": false,
+  "liveSmtpDeliveryTested": false,
+  "paidAiCalled": false,
+  "databaseSchema": {
+    "flywayVersion": 24,
+    "tables": 64,
+    "columns": 485,
+    "foreignKeys": 116
+  },
+  "scope": "Synthetic fixtures only in isolated Docker project; local app DB backed up before V20-V24 migration.",
+  "finalTargetedRegression": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "includesAdministrativeHideCancellingSchedules": true
+  },
+  "isolatedTestServicesStopped": true,
+  "packagedJarSha256": "a3a78114406ed26c8f59f4d3ac7aedc04c23290df904cf0b5d99db784298e2b8",
+  "finalLocalBackendUp": true,
+  "finalLocalFrontendApiUp": true
+}

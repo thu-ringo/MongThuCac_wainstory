@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "https": true,
+  "secureHttpOnlySession": true,
+  "mfaEnrollment": true,
+  "oneUseTransactionProof": true,
+  "commentsComposer": true,
+  "supportStaffReply": true,
+  "contentReport": true,
+  "incomePage": true,
+  "browserErrors": 0
+}

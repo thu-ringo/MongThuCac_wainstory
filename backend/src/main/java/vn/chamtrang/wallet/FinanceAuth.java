@@ -8,7 +8,9 @@ import vn.chamtrang.common.Problem;
 /** Called outside the financial transaction so failed-attempt limits always commit. */
 @Service public class FinanceAuth {
  private final JdbcTemplate db;private final PasswordEncoder encoder;private final LoginProtection limits;
- public FinanceAuth(JdbcTemplate db,PasswordEncoder encoder,LoginProtection limits){this.db=db;this.encoder=encoder;this.limits=limits;}
+ private final TransactionAuthorization transactions;private final boolean required;
+ public FinanceAuth(JdbcTemplate db,PasswordEncoder encoder,LoginProtection limits,TransactionAuthorization transactions,@org.springframework.beans.factory.annotation.Value("${app.finance-mfa-required:true}")boolean required){this.db=db;this.encoder=encoder;this.limits=limits;this.transactions=transactions;this.required=required;}
+ public void bound(UUID user,String password,String intent,java.util.Map<String,String> data){verify(user,password);if(required){var attributes=(org.springframework.web.context.request.ServletRequestAttributes)org.springframework.web.context.request.RequestContextHolder.currentRequestAttributes();transactions.consume(user,intent,data,attributes.getRequest());}}
  public void verify(UUID user,String password){
   var row=db.queryForMap("SELECT email,password_hash FROM app_users WHERE id=?",user);
   String key="finance:"+row.get("email");limits.reserve(key,"finance");

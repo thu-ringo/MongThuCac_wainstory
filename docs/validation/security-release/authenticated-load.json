@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-11T01:27:43.607Z",
+  "scope": "Isolated local Docker HTTPS + PostgreSQL17 production profile; synthetic 1000 stories/20000 text chapters; authenticated read/write API operations; not a public hosting capacity guarantee; no bank, AI, SMTP calls.",
+  "concurrency": 100,
+  "seconds": 30,
+  "thinkMs": 800,
+  "elapsedSeconds": 30.81,
+  "operations": 3325,
+  "p50ms": 45,
+  "p95ms": 399,
+  "p99ms": 922,
+  "maxMs": 1211,
+  "errors": 0,
+  "operationsPerSecond": 107.9,
+  "endpoints": [
+    {
+      "path": "/stories",
+      "kind": "GET",
+      "operations": 556,
+      "p50ms": 35,
+      "p95ms": 403,
+      "p99ms": 882,
+      "maxMs": 1035,
+      "errors": 0
+    },
+    {
+      "path": "/stories/discover?q=fixture&sort=updated",
+      "kind": "GET",
+      "operations": 558,
+      "p50ms": 36,
+      "p95ms": 277,
+      "p99ms": 963,
+      "maxMs": 1033,
+      "errors": 0
+    },
+    {
+      "path": "/stories/rankings?period=week",
+      "kind": "GET",
+      "operations": 552,
+      "p50ms": 49,
+      "p95ms": 428,
+      "p99ms": 1030,
+      "maxMs": 1084,
+      "errors": 0
+    },
+    {
+      "path": "/stories/43d620db-6e88-3b79-97d5-1fab36b1ebea",
+      "kind": "GET",
+      "operations": 558,
+      "p50ms": 33,
+      "p95ms": 294,
+      "p99ms": 853,
+      "maxMs": 944,
+      "errors": 0
+    },
+    {
+      "path": "/chapters/f32943a4-3dd4-f956-a91f-c4b86f3008b8/content",
+      "kind": "GET",
+      "operations": 552,
+      "p50ms": 38,
+      "p95ms": 370,
+      "p99ms": 909,
+      "maxMs": 1004,
+      "errors": 0
+    },
+    {
+      "path": "/me/progress/43d620db-6e88-3b79-97d5-1fab36b1ebea",
+      "kind": "PUT progress (includes CSRF GET)",
+      "operations": 549,
+      "p50ms": 82,
+      "p95ms": 556,
+      "p99ms": 1059,
+      "maxMs": 1211,
+      "errors": 0
+    }
+  ],
+  "failures": []
+}

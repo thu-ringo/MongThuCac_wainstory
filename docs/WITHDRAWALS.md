@@ -113,10 +113,10 @@ mvn -Dtest=WithdrawalIntegrationTest,LiveEarningsIntegrationTest,CoreIntegration
 Giao diện (chạy source ở localhost:3000 trước; dùng Edge đã cài):
 
 ```powershell
-cd web
+cd frontend
 npm run test:finance-ui
 ```
 
-Kết quả và ảnh tại `web/test-results/finance-ui/` (đã gitignore). Script UI dùng fixtures cho API tài chính và chặn mutation ngoài fixtures, không tạo tài khoản ngân hàng hay giao dịch tiền thật. Có thể đặt FINANCE_UI_BASE_URL khi đổi cổng; PLAYWRIGHT_CHANNEL khi dùng browser Playwright khác đã cài. Bộ backend và UI là hai lớp kiểm chứng riêng, không giả định fixture là kiểm thử ngân hàng thật.
+Kết quả và ảnh tại `frontend/test-results/finance-ui/` (đã gitignore). Script UI dùng fixtures cho API tài chính và chặn mutation ngoài fixtures, không tạo tài khoản ngân hàng hay giao dịch tiền thật. Có thể đặt FINANCE_UI_BASE_URL khi đổi cổng; PLAYWRIGHT_CHANNEL khi dùng browser Playwright khác đã cài. Bộ backend và UI là hai lớp kiểm chứng riêng, không giả định fixture là kiểm thử ngân hàng thật.
 
 Ảnh kiểm tra hiện tại (API fixtures có nhãn thử nghiệm, không phải giao dịch thật): [Tác giả](screenshots/withdrawal-author.png), [Quản trị](screenshots/withdrawal-admin.png), [Nền tài khoản](screenshots/account-background.png), [Từ khóa hot](screenshots/hot-keywords.png).

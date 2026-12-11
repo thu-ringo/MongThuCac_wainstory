@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-10T16:23:58.034Z",
+  "scope": "Loopback read-only API probe. Virtual users are not real browsers. No authenticated writes, chapter purchases, AI, SMTP, bank operations or production capacity guarantee.",
+  "base": "http://127.0.0.1:8091/api/v1",
+  "database": "H2 file isolated; 1000 stories; 20000 chapters; 13350 Vietnamese characters/chapter; Java heap max 1536 MB; not PostgreSQL",
+  "returnedCatalogRows": 24,
+  "concurrency": 100,
+  "requestedSeconds": 30,
+  "thinkMs": 500,
+  "elapsedSeconds": 30.57,
+  "requests": 4501,
+  "p50ms": 53,
+  "p95ms": 465,
+  "p99ms": 1137,
+  "maxMs": 1863,
+  "errors": 0,
+  "errorRate": 0,
+  "requestsPerSecond": 147.2,
+  "endpoints": [
+    {
+      "path": "/stories",
+      "requests": 756,
+      "p50ms": 48,
+      "p95ms": 445,
+      "p99ms": 1160,
+      "maxMs": 1863,
+      "errors": 0
+    },
+    {
+      "path": "/stories/discover?q=thach&sort=updated",
+      "requests": 752,
+      "p50ms": 180,
+      "p95ms": 664,
+      "p99ms": 1200,
+      "maxMs": 1857,
+      "errors": 0
+    },
+    {
+      "path": "/stories/rankings?period=week",
+      "requests": 744,
+      "p50ms": 36,
+      "p95ms": 386,
+      "p99ms": 1129,
+      "maxMs": 1314,
+      "errors": 0
+    },
+    {
+      "path": "/stories/ffa67a83-c6dd-4f02-8f12-4c4be90db377",
+      "requests": 748,
+      "p50ms": 24,
+      "p95ms": 353,
+      "p99ms": 1110,
+      "maxMs": 1294,
+      "errors": 0
+    },
+    {
+      "path": "/stories/ffa67a83-c6dd-4f02-8f12-4c4be90db377/chapters",
+      "requests": 752,
+      "p50ms": 27,
+      "p95ms": 413,
+      "p99ms": 1109,
+      "maxMs": 1301,
+      "errors": 0
+    },
+    {
+      "path": "/chapters/a3835e72-d56f-4ac9-8f54-d5e395310753/content",
+      "requests": 749,
+      "p50ms": 31,
+      "p95ms": 419,
+      "p99ms": 1118,
+      "maxMs": 1348,
+      "errors": 0
+    }
+  ],
+  "failures": []
+}

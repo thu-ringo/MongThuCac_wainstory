@@ -1,0 +1,48 @@
+classDiagram
+  direction LR
+  class AppUser {
+    <<entity>>
+    +UUID id
+    +String email
+  }
+  class Chapter {
+    <<entity>>
+    +UUID id
+    +UUID story_id
+    +Integer sequence
+    +String title
+    +String status
+    +UUID published_revision
+  }
+  class ReviewComment {
+    <<entity>>
+    +UUID id
+    +UUID round_id
+    +UUID reviewer_id
+    +String anchors_json
+    +String body
+    +String color
+    +String author_reply
+    +Boolean addressed
+    +LocalDateTime created_at
+  }
+  class ReviewRound {
+    <<entity>>
+    +UUID id
+    +UUID chapter_id
+    +Integer round_number
+    +Integer draft_version
+    +String title
+    +String html_body
+    +String blocks_json
+    +String checksum
+    +String status
+    +String summary
+    +UUID reviewer_id
+    +LocalDateTime created_at
+    +LocalDateTime decided_at
+  }
+  AppUser "1" --> "0..*" ReviewComment : reviewer_id
+  ReviewRound "1" --> "0..*" ReviewComment : round_id
+  Chapter "1" --> "0..*" ReviewRound : chapter_id
+  AppUser "0..1" --> "0..*" ReviewRound : reviewer_id

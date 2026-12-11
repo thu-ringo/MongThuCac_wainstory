@@ -42,11 +42,17 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
   endpoint:
     health:
       show-details: never
 app:
+  backup-status-path: ${BACKUP_STATUS_PATH:}
+  security-key: ${SECURITY_ENCRYPTION_KEY:}
+  mail-outbox-enabled: ${MAIL_OUTBOX_ENABLED:true}
+  finance-mfa-required: ${FINANCE_MFA_REQUIRED:true}
+  finance-owner-email: ${FINANCE_OWNER_EMAIL:}
+  finance-separation: ${FINANCE_REQUIRE_SEPARATION:false}
   ai:
     embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
     enabled: ${AI_ENABLED:false}
